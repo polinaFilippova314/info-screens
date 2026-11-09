@@ -1,143 +1,183 @@
 # Contract (#2)
 
-This file is our agreement about **data** and **messages**.
-Both A and B follow it, so we can work in parallel without waiting for each other.
-If something here must change → discuss first, then update this file.
+Our agreement about **data**, **messages** and **files**.
+Both A and B follow it, so we can work in parallel.
+If something must change → discuss first, then update this file.
 
-Fill in every `TBD`.
+Status: **proposal** — tick `[x]` when we both agree.
 
 ---
 
 ## 1. General rules
 
-- [ ] **Event naming style.** Examples: `addDriver`, `add-driver`, `driver:add`.
-      Pick one and use it everywhere.
-      Decision: TBD
-
-- [ ] **One big state event or many small events?**
-  - One big: server always sends the whole state (`state:update`). Simple, every page
-    gets everything and shows what it needs. More data sent, but our data is small.
-  - Many small: separate events (`timer:update`, `mode:update`, `laps:update`...).
-    Less data, but more events to agree on and more places for bugs.
-    Decision: TBD
-
-- [ ] **Page opened in the middle of a race.** How does it get the current state?
-      (Example: the leader board screen is restarted during a race. It must show the race
-      immediately, not wait for the next change.)
-      Decision: TBD
+- [ ] **Event names:** `topic:action`, lowercase. Examples: `session:add`, `race:start`, `lap:cross`.
+- [ ] **One big state event.** On every change the server sends the **whole state** to everyone
+      in one event: `state`. Each page takes only what it needs.
+      Why: our data is small (max 8 cars), and we only need to agree on one update event.
+- [ ] **On connect:** the server immediately sends `state` to the new page,
+      so a page opened in the middle of a race shows everything right away.
+- [ ] **Timer:** while a race is running, the server also sends `state` **every second**.
+      Pages never calculate time themselves (device clocks can be different from the server clock).
 
 ---
 
 ## 2. State
 
-What the server stores in memory. Write the fields and their types.
+The server keeps one object in memory:
 
-### Session
+```js
+state = {
+  sessions: [
+    // upcoming sessions, in order. sessions[0] = next to brief
+    {
+      id: 1,
+      drivers: [
+        { car: 1, name: "Anna" },
+        { car: 2, name: "Peter" },
+      ],
+    },
+  ],
+  race: null, // the race on the track, or the last race (see below)
+  mode: "danger", // current flag
+};
+```
 
-- [ ] How is a session identified? (id number? something else?)
-- [ ] What does a session contain?
-      Decision: TBD
+`race` (when not null):
 
-### Driver
+```js
+race = {
+  session: { id: 1, drivers: [...] },  // the session that is racing / raced
+  status: "running",                   // "running" | "finished" | "ended"
+  endsAt: 1731150000000,               // server time (ms) when the timer ends
+  laps: {
+    1: { lapCount: 2, lastCrossAt: 1731149500000, fastestLapMs: 41230 },
+    2: { lapCount: 1, lastCrossAt: 1731149510000, fastestLapMs: null },
+  },
+};
+```
 
-- [ ] Is a driver identified by name or by an id?
-      (Name must be unique in a session, but the receptionist can **edit** the name.
-      What happens to references to that driver after the edit?)
-- [ ] Which car numbers exist? (1–8? any number?)
-- [ ] How are cars assigned automatically?
-      Decision: TBD
+- [ ] **Session id:** a number that only grows (1, 2, 3...). Never reused.
+- [ ] **Driver is identified by car number** inside a session (car numbers are unique in a session).
+      The name can be edited freely — nothing else points to the name.
+- [ ] **Cars:** numbers 1–8. A new driver gets the **lowest free number**.
+- [ ] **Max 8 drivers** per session. **Names unique** inside a session.
+- [ ] **Mode values:** `"safe"`, `"hazard"`, `"danger"`, `"finish"`. Start value: `"danger"` (nobody drives).
+- [ ] **Status values** (stage of the race, not the flag):
+  - `"running"` — timer is going, laps are counted
+  - `"finished"` — Finish mode, cars are returning, laps are still counted
+  - `"ended"` — Safety Official ended the session, laps are **not** counted
+- [ ] **The last race stays in `race`** with status `"ended"` until the next race starts.
+      This is how the leader board keeps showing the last results.
+- [ ] **Timer:** store `endsAt`, not the remaining time. The server adds `remainingMs`
+      to the `state` it sends (`endsAt - now`, never below 0).
 
-### Race
+### Laps
 
-- [ ] Which sessions does the server need to know about at the same time?
-      Think about: upcoming sessions, the next one to brief, the one running now,
-      the last finished one (the leader board keeps showing it).
-- [ ] Race mode values (exact strings): TBD
-- [ ] Race status (not the same as mode!). Example: not started → running → finished → ended.
-      Values: TBD
-- [ ] **Timer:** store remaining time, or the time when the race ends?
-      (Hint: if we store the end time, remaining time can always be calculated,
-      and nothing has to be updated every second.)
-      Decision: TBD
+- [ ] First crossing: `lapCount = 1`, `lastCrossAt = now`, `fastestLapMs = null` (lap 1 just started).
+- [ ] Every next crossing: `lapTime = now - lastCrossAt` → `lapCount + 1`,
+      update `fastestLapMs` if `lapTime` is smaller, `lastCrossAt = now`.
+- [ ] No completed lap yet → show `—`. On the leader board these cars are at the bottom.
 
-### Laps (per car)
+### Race flow
 
-- [ ] What do we need to store to calculate a lap time?
-      (Hint: a lap time = time between two crossings.)
-- [ ] Fields: TBD (lap count, fastest lap, ...?)
-- [ ] What is shown for a car that has no completed lap yet?
+| Action          | Allowed when                                                  | What happens                                                                     |
+| --------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Start race      | `sessions` not empty AND (`race` is null OR status `"ended"`) | `sessions[0]` moves into `race`, status `"running"`, mode `"safe"`, timer starts |
+| Change mode     | status `"running"`                                            | mode changes (choosing `"finish"` = finish the race)                             |
+| Timer reaches 0 | status `"running"`                                            | mode `"finish"`, status `"finished"`                                             |
+| Finish button   | status `"running"`                                            | same as timer reaching 0                                                         |
+| End session     | status `"finished"`                                           | status `"ended"`, mode `"danger"`                                                |
+
+### What each page shows
+
+| Page             | Shows                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------- |
+| front-desk       | `sessions`                                                                               |
+| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`          |
+| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button |
+| lap-line-tracker | buttons for cars in `race`; disabled + message when status `"ended"`                     |
+| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                              |
+| race-countdown   | `remainingMs`                                                                            |
+| race-flags       | `mode`                                                                                   |
 
 ---
 
 ## 3. Events
 
-### Client → server (actions)
+### Client → server
 
-Fill in the name and the data each event sends.
+| Action               | Page             | Event            | Data                       |
+| -------------------- | ---------------- | ---------------- | -------------------------- |
+| Add session          | front-desk       | `session:add`    | —                          |
+| Remove session       | front-desk       | `session:remove` | `{ sessionId }`            |
+| Add driver           | front-desk       | `driver:add`     | `{ sessionId, name }`      |
+| Edit driver          | front-desk       | `driver:edit`    | `{ sessionId, car, name }` |
+| Remove driver        | front-desk       | `driver:remove`  | `{ sessionId, car }`       |
+| Start race           | race-control     | `race:start`     | —                          |
+| Change mode          | race-control     | `race:mode`      | `{ mode }`                 |
+| End session          | race-control     | `race:end`       | —                          |
+| Car crossed the line | lap-line-tracker | `lap:cross`      | `{ car }`                  |
 
-| Action               | Sent by          | Event name | Data |
-| -------------------- | ---------------- | ---------- | ---- |
-| Add session          | front-desk       | TBD        | TBD  |
-| Remove session       | front-desk       | TBD        | TBD  |
-| Add driver           | front-desk       | TBD        | TBD  |
-| Edit driver          | front-desk       | TBD        | TBD  |
-| Remove driver        | front-desk       | TBD        | TBD  |
-| Start race           | race-control     | TBD        | TBD  |
-| Change mode          | race-control     | TBD        | TBD  |
-| End session          | race-control     | TBD        | TBD  |
-| Car crossed the line | lap-line-tracker | TBD        | TBD  |
+### Server → client
 
-### Server → client (updates)
+| Event          | To whom                                                            | Data                        |
+| -------------- | ------------------------------------------------------------------ | --------------------------- |
+| `state`        | everyone (on every change, on connect, every second during a race) | whole state + `remainingMs` |
+| `action:error` | only the page that sent a wrong action                             | `{ message }`               |
 
-| What changed            | Who needs it                                     | Event name | Data |
-| ----------------------- | ------------------------------------------------ | ---------- | ---- |
-| Sessions / drivers list | front-desk, next-race, race-control              | TBD        | TBD  |
-| Race mode               | race-flags, leader-board, race-control, lap-line | TBD        | TBD  |
-| Timer                   | race-countdown, leader-board, race-control       | TBD        | TBD  |
-| Laps                    | leader-board                                     | TBD        | TBD  |
-| Session ended           | lap-line, next-race, race-control                | TBD        | TBD  |
-
-- [ ] **Errors.** If an action is invalid (duplicate driver name, 9th driver, changing mode
-      after Finish), how does the server tell the page?
-      Decision: TBD
-
-- [ ] **Timer updates.** Send remaining time every second, or send the end time once and
-      let each page count down by itself?
-      Decision: TBD
+- [ ] **Invalid action** (duplicate name, 9th driver, mode change after finish...):
+      the server does **not** change anything and sends `action:error` only to that page.
+      The page shows the message.
 
 ---
 
 ## 4. Authentication
 
-- [ ] How does a page send its access key? (when connecting, or as a separate event?)
-- [ ] How does the server know which page/role is connecting?
-- [ ] What does the server send back on wrong key? (remember: wait 500ms)
-- [ ] Which events are allowed for which role?
-      (Example: only race-control may change the mode.)
-      Decision: TBD
+- [ ] The page sends its role and key **when connecting**:
+      `io({ auth: { role: "receptionist", key: "..." } })`
+- [ ] Roles: `receptionist` (front-desk), `safety` (race-control), `observer` (lap-line-tracker).
+      Public pages connect with no role and no key.
+- [ ] The server checks the key in Socket.IO middleware (`io.use`) **before** the connection is accepted.
+- [ ] Wrong key → server waits **500ms**, then rejects with an error
+      ("Invalid access key"). The page catches `connect_error`, shows the message and asks again.
+- [ ] The server stores the role in `socket.data.role` and **checks it for every action**:
+
+| Role             | Allowed events                 |
+| ---------------- | ------------------------------ |
+| `receptionist`   | `session:*`, `driver:*`        |
+| `safety`         | `race:*`                       |
+| `observer`       | `lap:cross`                    |
+| public (no role) | nothing, only receives `state` |
 
 ---
 
 ## 5. Edge cases
 
-Decide what should happen:
-
-- [ ] "Start race" pressed but there are no sessions: TBD
-- [ ] Receptionist removes the session that is currently running: TBD
-- [ ] Receptionist edits drivers of the session that is currently running: TBD
-- [ ] Lap button pressed before the race started: TBD
-- [ ] A session has 0 drivers and is started: TBD
+- [ ] Start race with no sessions → `action:error` "No sessions to start"
+- [ ] Start race when the current race is not ended → `action:error`
+- [ ] Remove/edit a session that is racing → impossible: it is no longer in `sessions`, it is in `race`
+- [ ] `lap:cross` when `race` is null or status `"ended"` → ignored, `action:error`
+- [ ] `lap:cross` for a car that is not in the race → `action:error`
+- [ ] Start a session with 0 drivers → allowed (empty race, timer still works)
+- [ ] Mode change after `"finish"` → `action:error`
 
 ---
 
 ## 6. File structure
 
-- [ ] Where does the shared state live, and who may change which part?
-- [ ] Where does each part's server code live? (so `server.js` stays small)
-- [ ] Where does browser code live? (inline in HTML or separate files in `public/`?)
+| File                   | Owner             | What's inside                                                               |
+| ---------------------- | ----------------- | --------------------------------------------------------------------------- |
+| `server.js`            | together          | express, Socket.IO, routes, connects the modules below                      |
+| `config.js`            | together          | `--dev` flag, race duration, access keys                                    |
+| `src/state.js`         | together          | the `state` object + `broadcastState()` (adds `remainingMs`, sends `state`) |
+| `src/auth.js`          | A                 | `io.use` middleware, role checks                                            |
+| `src/sessions.js`      | A                 | `session:*` and `driver:*` handlers                                         |
+| `src/laps.js`          | A                 | `lap:cross` handler                                                         |
+| `src/race.js`          | B                 | `race:*` handlers, timer                                                    |
+| `public/<page>.html`   | owner of the page | page markup                                                                 |
+| `public/js/<page>.js`  | owner of the page | browser code for the page                                                   |
+| `public/css/style.css` | together          | shared styles                                                               |
 
-| File        | Owner    | What's inside |
-| ----------- | -------- | ------------- |
-| `server.js` | together | TBD           |
-| TBD         | A        | TBD           |
-| TBD         | B        | TBD           |
+- [ ] Browser code goes into `public/js/`, not inline in HTML.
+      The server needs `express.static` for `public/` so these files can be loaded.
+- [ ] Rule: change `src/state.js` only together (it's shared by everyone).
