@@ -95,11 +95,11 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [ ] Remaining time is broadcast in real time
   - [ ] At 0 → Finish mode
 
-- [ ] **#11 Race modes & lifecycle (server)**
-  - [ ] Start race → Safe mode
-  - [ ] Modes: Safe / Hazard / Danger / Finish
-  - [ ] Finish cannot be changed to another mode
-  - [ ] End session (only after Finish) → Danger, next session is queued
+- [x] **#11 Race modes & lifecycle (server)**
+  - [x] Start race → Safe mode
+  - [x] Modes: Safe / Hazard / Danger / Finish
+  - [x] Finish cannot be changed to another mode
+  - [x] End session (only after Finish) → Danger, next session is queued
 
 - [x] **#12 Race Flags page**
   - [x] Full screen: green / yellow / red / chequered

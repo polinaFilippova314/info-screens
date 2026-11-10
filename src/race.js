@@ -1,0 +1,61 @@
+import { broadcastState, state } from "./state.js";
+
+const modes = ["safe", "hazard", "danger", "finish"];
+export function registerRaceHandlers(io, socket) {
+	socket.on("race:start", () => {
+		if (state.sessions.length === 0) {
+			socket.emit("action:error", { message: "There are no sessions now" });
+			return;
+		}
+		if (state.race !== null && state.race.status !== "ended") {
+			socket.emit("action:error", {
+				message: "There is a race now. Try later.",
+			});
+			return;
+		}
+		const session = state.sessions.shift();
+		state.race = {
+			session,
+			status: "running",
+			endsAt: null,
+			laps: {},
+		};
+		state.mode = "safe";
+		broadcastState(io);
+	});
+	socket.on("race:mode", (data) => {
+		if (state.race === null || state.race.status !== "running") {
+			socket.emit("action:error", {
+				message: "There is no race now. Try later.",
+			});
+			return;
+		}
+		if (!modes.includes(data?.mode)) {
+			socket.emit("action:error", {
+				message: `There is no such a mode as ${data?.mode}`,
+			});
+			return;
+		}
+		state.mode = data.mode;
+		if (data.mode === "finish") {
+			state.race.status = "finished";
+		}
+		broadcastState(io);
+	});
+	socket.on("race:end", () => {
+		if (state.race === null) {
+			socket.emit("action:error", {
+				message: "There is no race now. Try later.",
+			});
+			return;
+		} else if (state.race.status !== "finished") {
+			socket.emit("action:error", {
+				message: "The race isn't finished yet. Try later.",
+			});
+			return;
+		}
+		state.mode = "danger";
+		state.race.status = "ended";
+		broadcastState(io);
+	});
+}
