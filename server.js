@@ -9,7 +9,10 @@ import { addTestSessions } from "./dev/test-sessions.js";
 import { registerRaceHandlers } from "./src/race.js";
 import { getStateForClients } from "./src/state.js";
 
+import { authenticateEmployee } from "./src/authenticate.js";
+
 const app = express();
+app.use(express.static(path.join(import.meta.dirname, "public")));
 const server = http.createServer(app);
 
 const PORT = process.env.PORT || 3000;
@@ -24,6 +27,10 @@ const pages = [
 ];
 
 const io = new Server(server);
+
+// authenticate the key for corresponding endpoint
+authenticateEmployee(io)
+
 if (testFlag) {
 	cycleMode(io);
 }
