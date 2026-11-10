@@ -33,6 +33,7 @@ function Authentication(endpoint,title, onSuccess){
             sessionStorage.removeItem(storageName)
             error.textContent = "Incorrect Access Key"
             input.value = ""
+            if (!diolog.open) diolog.showModal()
             input.focus()
         })
         
