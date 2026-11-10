@@ -6,8 +6,11 @@
     <title>Info screens/race countdown</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body>
-    <h1>Race countdown</h1>
-    <!-- <script src="grow-and-shrink.js"></script> -->
+  <body
+    class="bg-black text-white min-h-screen flex items-center justify-center"
+  >
+    <div id="timer" class="text-[25vw] font-bold tabular-nums"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/race-countdown.js"></script>
   </body>
 </html>
