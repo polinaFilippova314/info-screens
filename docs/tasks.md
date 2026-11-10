@@ -96,7 +96,7 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [ ] At 0 → Finish mode
 
 - [ ] **#11 Race modes & lifecycle (server)**
-  - [ ] Start race → Safe mode
+  - [x] Start race → Safe mode
   - [ ] Modes: Safe / Hazard / Danger / Finish
   - [ ] Finish cannot be changed to another mode
   - [ ] End session (only after Finish) → Danger, next session is queued
