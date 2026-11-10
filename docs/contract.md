@@ -133,23 +133,32 @@ race = {
 
 ## 4. Authentication
 
-- [ ] The page sends its role and key **when connecting**:
-  `io({ auth: { role: "receptionist", key: "..." } })`
-- [ ] Roles: `receptionist` (front-desk), `safety` (race-control), `observer` (lap-line-tracker).
-  Public pages connect with no role and no key.
-- [ ] The server checks the key in Socket.IO middleware (`io.use`) **before** the connection is accepted.
-- [ ] Wrong key → server waits **500ms**, then rejects with an error
-  ("Invalid access key"). The page catches `connect_error`, shows the message and asks again.
-- [ ] The server stores the role in `socket.data.role` and **checks it for every action**:
+- [x] Each employee page has its **own Socket.IO namespace**:
 
-| Role             | Allowed events                 |
-| ---------------- | ------------------------------ |
-| `receptionist`   | `session:*`, `driver:*`        |
-| `safety`         | `race:*`                       |
-| `observer`       | `lap:cross`                    |
-| public (no role) | nothing, only receives `state` |
+| Page             | Namespace           | Role         | Key                |
+| ---------------- | ------------------- | ------------ | ------------------ |
+| front-desk       | `/front-desk`       | receptionist | `RECEPTIONIST_KEY` |
+| race-control     | `/race-control`     | safety       | `SAFETY_KEY`       |
+| lap-line-tracker | `/lap-line-tracker` | observer     | `OBSERVER_KEY`     |
+| public pages     | `/`                 | —            | no key             |
 
----
+- [x] The page connects with `io("/<page>", { auth: { key } })`
+- [x] The server checks the key in the namespace middleware (`np.use`) **before** the connection is accepted
+- [x] Wrong key → server waits **500ms**, then rejects with an error.
+  The page catches `connect_error`, shows the message and asks again.
+- [x] **Permissions come from the namespace:** each namespace only has its own handlers.
+
+| Namespace           | Handlers                    |
+| ------------------- | --------------------------- |
+| `/front-desk`       | `session:*`, `driver:*`     |
+| `/race-control`     | `race:*`                    |
+| `/lap-line-tracker` | `lap:cross`                 |
+| `/`                 | none, only receives `state` |
+
+Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
+
+- [x] `broadcastState` sends `state` to **all** namespaces (list in `src/state.js`)
+- [x] Every namespace sends `state` on connect
 
 ## 5. Edge cases
 
@@ -177,6 +186,8 @@ race = {
 | `public/<page>.html`   | owner of the page | page markup                                                                 |
 | `public/js/<page>.js`  | owner of the page | browser code for the page                                                   |
 | `public/css/style.css` | together          | shared styles                                                               |
+| `src/authenticate.js`  | A                 | namespaces for employee pages, key check                                    |
+| `public/js/auth.js`    | A                 | key dialog, connects to the page's namespace                                |
 
 - [ ] Browser code goes into `public/js/`, not inline in HTML.
   The server needs `express.static` for `public/` so these files can be loaded.
