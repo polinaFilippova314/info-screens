@@ -2,7 +2,9 @@ import http from "node:http";
 import path from "node:path";
 import express from "express";
 import { Server } from "socket.io";
-import { isDev, RACE_DURATION_MS } from "./config.js";
+import { isDev, RACE_DURATION_MS, testFlag } from "./config.js";
+//import of test file
+import { cycleMode } from "./dev/cycle-modes.js";
 import { state } from "./src/state.js";
 
 const app = express();
@@ -20,6 +22,9 @@ const pages = [
 ];
 
 const io = new Server(server);
+if (testFlag) {
+	cycleMode(io);
+}
 io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);
 	socket.emit("state", state);

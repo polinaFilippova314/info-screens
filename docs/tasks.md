@@ -101,9 +101,9 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [ ] Finish cannot be changed to another mode
   - [ ] End session (only after Finish) → Danger, next session is queued
 
-- [ ] **#12 Race Flags page**
-  - [ ] Full screen: green / yellow / red / chequered
-  - [ ] Nothing else on the screen
+- [x] **#12 Race Flags page**
+  - [x] Full screen: green / yellow / red / chequered
+  - [x] Nothing else on the screen
 
 - [ ] **#13 Race Countdown page**
   - [ ] Big timer with remaining time, updates in real time
