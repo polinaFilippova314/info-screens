@@ -4,7 +4,10 @@ import path from "node:path";
 import { isDev, RACE_DURATION_MS } from "./config.js";
 import { Server } from "socket.io";
 
+import { authenticateEmployee } from "./src/authenticate.js";
+
 const app = express();
+app.use(express.static(path.join(import.meta.dirname, "public")));
 const server = http.createServer(app);
 
 const PORT = process.env.PORT || 3000;
@@ -19,6 +22,10 @@ const pages = [
 ];
 
 const io = new Server(server);
+
+// authenticate the key for corresponding endpoint
+authenticateEmployee(io)
+
 io.on("connection", (socket) => {
   console.log(`connection success, ${socket.id}`);
 });

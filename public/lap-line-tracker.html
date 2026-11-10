@@ -7,7 +7,16 @@
     <!-- <link rel="stylesheet" href="style.css" /> -->
   </head>
   <body>
-    <h1>Lap-line tracker</h1>
-    <!-- <script src="grow-and-shrink.js"></script> -->
+    
+    <div id="lap-line-tracker">
+    </div>
+  
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+      Authentication("lap-line-tracker","lap line tracker access",(socket)=>{
+        document.getElementById("lap-line-tracker").innerHTML = "<h1>Lap-line tracker</h1>"
+      });
+      </script>
   </body>
 </html>
