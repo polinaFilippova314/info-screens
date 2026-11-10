@@ -10,7 +10,7 @@ import { registerRaceHandlers } from "./src/race.js";
 import { getStateForClients } from "./src/state.js";
 
 import { authenticateEmployee } from "./src/authenticate.js";
-
+import { raceSessionHandler } from "./src/race-session.js";
 const app = express();
 app.use(express.static(path.join(import.meta.dirname, "public")));
 const server = http.createServer(app);
@@ -30,6 +30,7 @@ const io = new Server(server);
 
 // authenticate the key for corresponding endpoint
 authenticateEmployee(io)
+raceSessionHandler(io)
 
 if (testFlag) {
 	cycleMode(io);

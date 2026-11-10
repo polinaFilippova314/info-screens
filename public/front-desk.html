@@ -10,13 +10,26 @@
   <body>
   
     <div id="front-desk">
+      <h1>Front desk</h1>
+      <button type="button" id="new-session">+ new session</button>
+      <div id="session-list"></div>
+      
     </div>
   
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/session-handlers.js"></script>
     <script>
       Authentication("front-desk","Front desk access",(socket)=>{
-        document.getElementById("front-desk").innerHTML = "<h1>Front desk</h1>"
+        socket.on("state",(state)=>{
+          renderSessions(state.sessions, socket)
+        });
+       
+        // document.getElementById("front-desk").innerHTML = "<h1>Front desk</h1>"
+        document.getElementById("new-session").onclick = ()=>{
+          createNewSession(socket);
+        }
+
       });
       </script>
   </body>
