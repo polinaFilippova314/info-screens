@@ -52,10 +52,10 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
 
 ### A: People & laps
 
-- [ ] **#3 Authentication for employee pages** (do first)
-  - [ ] Each employee page asks for its own access key before connecting
-  - [ ] Wrong key → server waits 500ms, sends an error
-  - [ ] Page shows the error and asks again
+- [x] **#3 Authentication for employee pages** (do first)
+  - [x] Each employee page asks for its own access key before connecting
+  - [x] Wrong key → server waits 500ms, sends an error
+  - [x] Page shows the error and asks again
 
 - [ ] **#4 Sessions & drivers logic (server)**
   - [ ] Add/remove sessions

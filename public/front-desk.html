@@ -6,11 +6,19 @@
     <title>Info screens/front desk</title>
     <!-- <link rel="stylesheet" href="style.css" /> -->
   </head>
+
   <body>
-    <h1>Front desk</h1>
+  
+    <div id="front-desk">
+    </div>
+  
     <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/auth.js"></script>
     <script>
-      const socket = io();
-    </script>
+      Authentication("front-desk","Front desk access",(socket)=>{
+        document.getElementById("front-desk").innerHTML = "<h1>Front desk</h1>"
+      });
+      </script>
   </body>
 </html>
+

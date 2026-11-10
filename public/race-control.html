@@ -7,7 +7,16 @@
     <!-- <link rel="stylesheet" href="style.css" /> -->
   </head>
   <body>
-    <h1>Race control</h1>
-    <!-- <script src="grow-and-shrink.js"></script> -->
+   
+    <div id="race-control">
+    </div>
+  
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+      Authentication("race-control","Race control access",(socket)=>{
+        document.getElementById("race-control").innerHTML = "<h1>Race control</h1>"
+      });
+      </script>
   </body>
 </html>
