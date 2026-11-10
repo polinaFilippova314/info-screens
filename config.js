@@ -1,4 +1,5 @@
 const isDev = process.argv.includes("--dev");
+const testFlag = process.argv.includes("--test-flags");
 const REQUIRED_KEYS = ["RECEPTIONIST_KEY", "SAFETY_KEY", "OBSERVER_KEY"];
 
 const RACE_DURATION_MS = isDev ? 60 * 1000 : 10 * 60 * 1000;
@@ -28,4 +29,4 @@ const keys = {
 	safety: process.env.SAFETY_KEY,
 };
 
-export { isDev, keys, RACE_DURATION_MS };
+export { isDev, keys, RACE_DURATION_MS, testFlag };
