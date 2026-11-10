@@ -1,4 +1,4 @@
-import { state } from "./state.js";
+import { broadcastState, state } from "./state.js";
 export function registerRaceHandlers(io, socket) {
   socket.on("race:start", () => {
     if (state.sessions.length === 0) {
@@ -11,6 +11,14 @@ export function registerRaceHandlers(io, socket) {
       });
       return;
     }
-    console.log("can start");
+    const session = state.sessions.shift();
+    state.race = {
+      session,
+      status: "running",
+      endsAt: null,
+      laps: {},
+    };
+    state.mode = "safe";
+    broadcastState(io);
   });
 }
