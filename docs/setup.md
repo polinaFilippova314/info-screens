@@ -84,3 +84,19 @@ npm start
 - Socket.IO serves its client library automatically at `/socket.io/socket.io.js`
 - Use a relative path (not `localhost`) so it works from other devices
 - `server.js` runs in Node, never load it in the browser
+
+## Step 9: Tailwind CSS
+
+- Installed as dev dependencies: `tailwindcss`, `@tailwindcss/cli`
+- Input file: `styles/input.css` (contains `@import "tailwindcss";`)
+- Output file: `public/css/style.css` — generated, not committed (in `.gitignore`)
+- Link it in every page: `<link rel="stylesheet" href="/css/style.css">`
+- Tailwind puts only the classes it finds in our HTML/JS into the output file
+  → after adding new classes the CSS must be rebuilt
+
+### Commands
+
+- `npm start` / `npm run dev` → CSS is built automatically before the server starts
+- `npm run watch:css` → run in a second terminal while working on pages,
+  rebuilds CSS on every save (then just refresh the browser)
+- `npm run build:css` → build CSS once by hand

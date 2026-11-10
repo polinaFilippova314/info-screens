@@ -12,12 +12,12 @@ Status: **proposal** — tick `[x]` when we both agree.
 
 - [ ] **Event names:** `topic:action`, lowercase. Examples: `session:add`, `race:start`, `lap:cross`.
 - [ ] **One big state event.** On every change the server sends the **whole state** to everyone
-      in one event: `state`. Each page takes only what it needs.
-      Why: our data is small (max 8 cars), and we only need to agree on one update event.
+  in one event: `state`. Each page takes only what it needs.
+  Why: our data is small (max 8 cars), and we only need to agree on one update event.
 - [ ] **On connect:** the server immediately sends `state` to the new page,
-      so a page opened in the middle of a race shows everything right away.
+  so a page opened in the middle of a race shows everything right away.
 - [ ] **Timer:** while a race is running, the server also sends `state` **every second**.
-      Pages never calculate time themselves (device clocks can be different from the server clock).
+  Pages never calculate time themselves (device clocks can be different from the server clock).
 
 ---
 
@@ -27,18 +27,18 @@ The server keeps one object in memory:
 
 ```js
 state = {
-  sessions: [
-    // upcoming sessions, in order. sessions[0] = next to brief
-    {
-      id: 1,
-      drivers: [
-        { car: 1, name: "Anna" },
-        { car: 2, name: "Peter" },
-      ],
-    },
-  ],
-  race: null, // the race on the track, or the last race (see below)
-  mode: "danger", // current flag
+	sessions: [
+		// upcoming sessions, in order. sessions[0] = next to brief
+		{
+			id: 1,
+			drivers: [
+				{ car: 1, name: "Anna" },
+				{ car: 2, name: "Peter" },
+			],
+		},
+	],
+	race: null, // the race on the track, or the last race (see below)
+	mode: "danger", // current flag
 };
 ```
 
@@ -58,7 +58,7 @@ race = {
 
 - [ ] **Session id:** a number that only grows (1, 2, 3...). Never reused.
 - [ ] **Driver is identified by car number** inside a session (car numbers are unique in a session).
-      The name can be edited freely — nothing else points to the name.
+  The name can be edited freely — nothing else points to the name.
 - [ ] **Cars:** numbers 1–8. A new driver gets the **lowest free number**.
 - [ ] **Max 8 drivers** per session. **Names unique** inside a session.
 - [ ] **Mode values:** `"safe"`, `"hazard"`, `"danger"`, `"finish"`. Start value: `"danger"` (nobody drives).
@@ -67,15 +67,15 @@ race = {
   - `"finished"` — Finish mode, cars are returning, laps are still counted
   - `"ended"` — Safety Official ended the session, laps are **not** counted
 - [ ] **The last race stays in `race`** with status `"ended"` until the next race starts.
-      This is how the leader board keeps showing the last results.
+  This is how the leader board keeps showing the last results.
 - [ ] **Timer:** store `endsAt`, not the remaining time. The server adds `remainingMs`
-      to the `state` it sends (`endsAt - now`, never below 0).
+  to the `state` it sends (`endsAt - now`, never below 0).
 
 ### Laps
 
 - [ ] First crossing: `lapCount = 1`, `lastCrossAt = now`, `fastestLapMs = null` (lap 1 just started).
 - [ ] Every next crossing: `lapTime = now - lastCrossAt` → `lapCount + 1`,
-      update `fastestLapMs` if `lapTime` is smaller, `lastCrossAt = now`.
+  update `fastestLapMs` if `lapTime` is smaller, `lastCrossAt = now`.
 - [ ] No completed lap yet → show `—`. On the leader board these cars are at the bottom.
 
 ### Race flow
@@ -126,20 +126,20 @@ race = {
 | `action:error` | only the page that sent a wrong action                             | `{ message }`               |
 
 - [ ] **Invalid action** (duplicate name, 9th driver, mode change after finish...):
-      the server does **not** change anything and sends `action:error` only to that page.
-      The page shows the message.
+  the server does **not** change anything and sends `action:error` only to that page.
+  The page shows the message.
 
 ---
 
 ## 4. Authentication
 
 - [ ] The page sends its role and key **when connecting**:
-      `io({ auth: { role: "receptionist", key: "..." } })`
+  `io({ auth: { role: "receptionist", key: "..." } })`
 - [ ] Roles: `receptionist` (front-desk), `safety` (race-control), `observer` (lap-line-tracker).
-      Public pages connect with no role and no key.
+  Public pages connect with no role and no key.
 - [ ] The server checks the key in Socket.IO middleware (`io.use`) **before** the connection is accepted.
 - [ ] Wrong key → server waits **500ms**, then rejects with an error
-      ("Invalid access key"). The page catches `connect_error`, shows the message and asks again.
+  ("Invalid access key"). The page catches `connect_error`, shows the message and asks again.
 - [ ] The server stores the role in `socket.data.role` and **checks it for every action**:
 
 | Role             | Allowed events                 |
@@ -179,5 +179,5 @@ race = {
 | `public/css/style.css` | together          | shared styles                                                               |
 
 - [ ] Browser code goes into `public/js/`, not inline in HTML.
-      The server needs `express.static` for `public/` so these files can be loaded.
+  The server needs `express.static` for `public/` so these files can be loaded.
 - [ ] Rule: change `src/state.js` only together (it's shared by everyone).
