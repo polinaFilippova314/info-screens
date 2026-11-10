@@ -1,6 +1,9 @@
+import { RACE_DURATION_MS } from "../config.js";
 import { broadcastState, state } from "./state.js";
 
 const modes = ["safe", "hazard", "danger", "finish"];
+
+let timerID = null;
 export function registerRaceHandlers(io, socket) {
 	socket.on("race:start", () => {
 		if (state.sessions.length === 0) {
@@ -17,11 +20,18 @@ export function registerRaceHandlers(io, socket) {
 		state.race = {
 			session,
 			status: "running",
-			endsAt: null,
+			endsAt: Date.now() + RACE_DURATION_MS,
 			laps: {},
 		};
 		state.mode = "safe";
 		broadcastState(io);
+		timerID = setInterval(() => {
+			if (state.race.endsAt - Date.now() < 0) {
+				finishRace(io);
+				return;
+			}
+			broadcastState(io);
+		}, 1000);
 	});
 	socket.on("race:mode", (data) => {
 		if (state.race === null || state.race.status !== "running") {
@@ -38,7 +48,8 @@ export function registerRaceHandlers(io, socket) {
 		}
 		state.mode = data.mode;
 		if (data.mode === "finish") {
-			state.race.status = "finished";
+			finishRace(io);
+			return;
 		}
 		broadcastState(io);
 	});
@@ -58,4 +69,11 @@ export function registerRaceHandlers(io, socket) {
 		state.race.status = "ended";
 		broadcastState(io);
 	});
+}
+function finishRace(io) {
+	state.mode = "finish";
+	state.race.status = "finished";
+	clearInterval(timerID);
+	timerID = null;
+	broadcastState(io);
 }

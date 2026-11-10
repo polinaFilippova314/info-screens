@@ -7,7 +7,7 @@ import { isDev, RACE_DURATION_MS, testFlag, testSessions } from "./config.js";
 import { cycleMode } from "./dev/cycle-modes.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { registerRaceHandlers } from "./src/race.js";
-import { state } from "./src/state.js";
+import { getStateForClients } from "./src/state.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -32,15 +32,15 @@ if (testSessions) {
 }
 io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);
-	socket.emit("state", state);
+	socket.emit("state", getStateForClients());
 	registerRaceHandlers(io, socket);
 });
 
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
 	res.send("Server works");
 });
 for (const page of pages) {
-	app.get(`/${page}`, (req, res) => {
+	app.get(`/${page}`, (_req, res) => {
 		res.sendFile(path.join(import.meta.dirname, "public", `${page}.html`));
 	});
 }
