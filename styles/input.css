@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* styles for race flags squares */
+.chequered {
+	background-image: repeating-conic-gradient(#000 0% 25%, #fff 0% 50%);
+	background-size: 120px 120px;
+}

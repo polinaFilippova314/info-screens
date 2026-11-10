@@ -10,7 +10,13 @@
 		"lint": "biome check .",
 		"format": "biome check --write .",
 		"start": "node server.js",
-		"dev": "node server.js --dev"
+		"dev": "node server.js --dev",
+		"build:css": "tailwindcss -i ./styles/input.css -o ./public/css/style.css",
+		"watch:css": "tailwindcss -i ./styles/input.css -o ./public/css/style.css --watch",
+		"prestart": "npm run build:css",
+		"predev": "npm run build:css",
+		"test:flags": "node server.js --dev --test-flags",
+		"test:race": "node server.js --dev --test-sessions"
 	},
 	"repository": {
 		"type": "git",
@@ -29,6 +35,8 @@
 		"socket.io": "^4.8.4"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.5"
+		"@biomejs/biome": "^2.6.5",
+		"@tailwindcss/cli": "^4.3.5",
+		"tailwindcss": "^4.3.5"
 	}
 }

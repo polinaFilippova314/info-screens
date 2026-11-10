@@ -1,8 +1,13 @@
-import express from "express";
 import http from "node:http";
 import path from "node:path";
-import { isDev, RACE_DURATION_MS } from "./config.js";
+import express from "express";
 import { Server } from "socket.io";
+import { isDev, RACE_DURATION_MS, testFlag, testSessions } from "./config.js";
+//import of test file
+import { cycleMode } from "./dev/cycle-modes.js";
+import { addTestSessions } from "./dev/test-sessions.js";
+import { registerRaceHandlers } from "./src/race.js";
+import { getStateForClients } from "./src/state.js";
 
 import { authenticateEmployee } from "./src/authenticate.js";
 
@@ -12,13 +17,13 @@ const server = http.createServer(app);
 
 const PORT = process.env.PORT || 3000;
 const pages = [
-  "front-desk",
-  "race-control",
-  "lap-line-tracker",
-  "leader-board",
-  "next-race",
-  "race-countdown",
-  "race-flags",
+	"front-desk",
+	"race-control",
+	"lap-line-tracker",
+	"leader-board",
+	"next-race",
+	"race-countdown",
+	"race-flags",
 ];
 
 const io = new Server(server);
@@ -26,22 +31,31 @@ const io = new Server(server);
 // authenticate the key for corresponding endpoint
 authenticateEmployee(io)
 
+if (testFlag) {
+	cycleMode(io);
+}
+if (testSessions) {
+	addTestSessions();
+}
 io.on("connection", (socket) => {
-  console.log(`connection success, ${socket.id}`);
+	console.log(`connection success, ${socket.id}`);
+	socket.emit("state", getStateForClients());
+	registerRaceHandlers(io, socket);
 });
 
-app.get("/", (req, res) => {
-  res.send("Server works");
+app.get("/", (_req, res) => {
+	res.send("Server works");
 });
 for (const page of pages) {
-  app.get(`/${page}`, (req, res) => {
-    res.sendFile(path.join(import.meta.dirname, "public", `${page}.html`));
-  });
+	app.get(`/${page}`, (_req, res) => {
+		res.sendFile(path.join(import.meta.dirname, "public", `${page}.html`));
+	});
 }
+app.use(express.static(path.join(import.meta.dirname, "public")));
 
 server.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-  console.log(
-    `Mode: ${isDev ? "dev" : "production"}, race duration: ${RACE_DURATION_MS / 1000}s`,
-  );
+	console.log(`Server running on http://localhost:${PORT}`);
+	console.log(
+		`Mode: ${isDev ? "dev" : "production"}, race duration: ${RACE_DURATION_MS / 1000}s`,
+	);
 });

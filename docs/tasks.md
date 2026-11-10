@@ -91,19 +91,19 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
 ### B: Race & time
 
 - [ ] **#10 Race timer (server)**
-  - [ ] Countdown starts with the race (10 min / 1 min with `npm run dev`)
-  - [ ] Remaining time is broadcast in real time
-  - [ ] At 0 → Finish mode
+  - [x] Countdown starts with the race (10 min / 1 min with `npm run dev`)
+  - [x] Remaining time is broadcast in real time
+  - [x] At 0 → Finish mode
 
-- [ ] **#11 Race modes & lifecycle (server)**
-  - [ ] Start race → Safe mode
-  - [ ] Modes: Safe / Hazard / Danger / Finish
-  - [ ] Finish cannot be changed to another mode
-  - [ ] End session (only after Finish) → Danger, next session is queued
+- [x] **#11 Race modes & lifecycle (server)**
+  - [x] Start race → Safe mode
+  - [x] Modes: Safe / Hazard / Danger / Finish
+  - [x] Finish cannot be changed to another mode
+  - [x] End session (only after Finish) → Danger, next session is queued
 
-- [ ] **#12 Race Flags page**
-  - [ ] Full screen: green / yellow / red / chequered
-  - [ ] Nothing else on the screen
+- [x] **#12 Race Flags page**
+  - [x] Full screen: green / yellow / red / chequered
+  - [x] Nothing else on the screen
 
 - [ ] **#13 Race Countdown page**
   - [ ] Big timer with remaining time, updates in real time
