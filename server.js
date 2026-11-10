@@ -6,10 +6,9 @@ import { isDev, RACE_DURATION_MS, testFlag, testSessions } from "./config.js";
 //import of test file
 import { cycleMode } from "./dev/cycle-modes.js";
 import { addTestSessions } from "./dev/test-sessions.js";
+import { authenticateEmployee } from "./src/authenticate.js";
 import { registerRaceHandlers } from "./src/race.js";
 import { getStateForClients } from "./src/state.js";
-
-import { authenticateEmployee } from "./src/authenticate.js";
 
 const app = express();
 app.use(express.static(path.join(import.meta.dirname, "public")));
@@ -29,7 +28,7 @@ const pages = [
 const io = new Server(server);
 
 // authenticate the key for corresponding endpoint
-authenticateEmployee(io)
+authenticateEmployee(io);
 
 if (testFlag) {
 	cycleMode(io);
@@ -37,8 +36,14 @@ if (testFlag) {
 if (testSessions) {
 	addTestSessions();
 }
+//for all users
 io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);
+	socket.emit("state", getStateForClients());
+});
+//only for registered
+io.of("/race-control").on("connection", (socket) => {
+	console.log(`race-control connected`);
 	socket.emit("state", getStateForClients());
 	registerRaceHandlers(io, socket);
 });

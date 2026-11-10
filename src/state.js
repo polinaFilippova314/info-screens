@@ -3,8 +3,12 @@ export const state = {
 	race: null, // the race on the track, or the last race
 	mode: "danger", // current flag
 };
+const namespaces = ["/", "/front-desk", "/race-control", "/lap-line-tracker"];
 export function broadcastState(io) {
-	io.emit("state", getStateForClients());
+	const newState = getStateForClients();
+	for (const ns of namespaces) {
+		io.of(ns).emit("state", newState);
+	}
 }
 
 // for new var for timer
