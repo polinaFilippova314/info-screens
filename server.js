@@ -6,11 +6,11 @@ import { isDev, RACE_DURATION_MS, testFlag, testSessions } from "./config.js";
 //import of test file
 import { cycleMode } from "./dev/cycle-modes.js";
 import { addTestSessions } from "./dev/test-sessions.js";
+import { authenticateEmployee } from "./src/authenticate.js";
 import { registerRaceHandlers } from "./src/race.js";
+import { raceSessionHandler } from "./src/race-session.js";
 import { getStateForClients } from "./src/state.js";
 
-import { authenticateEmployee } from "./src/authenticate.js";
-import { raceSessionHandler } from "./src/race-session.js";
 const app = express();
 app.use(express.static(path.join(import.meta.dirname, "public")));
 const server = http.createServer(app);
@@ -29,8 +29,8 @@ const pages = [
 const io = new Server(server);
 
 // authenticate the key for corresponding endpoint
-authenticateEmployee(io)
-raceSessionHandler(io)
+authenticateEmployee(io);
+raceSessionHandler(io);
 
 if (testFlag) {
 	cycleMode(io);

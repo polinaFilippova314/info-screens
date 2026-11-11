@@ -57,16 +57,16 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [x] Wrong key → server waits 500ms, sends an error
   - [x] Page shows the error and asks again
 
-- [ ] **#4 Sessions & drivers logic (server)**
-  - [ ] Add/remove sessions
-  - [ ] Add/edit/remove drivers (max 8, unique names in a session)
-  - [ ] Automatic car assignment
-  - [ ] Broadcast changes to everyone
+- [x] **#4 Sessions & drivers logic (server)**
+  - [x] Add/remove sessions
+  - [x] Add/edit/remove drivers (max 8, unique names in a session)
+  - [x] Automatic car assignment
+  - [x] Broadcast changes to everyone
 
-- [ ] **#5 Front Desk page**
-  - [ ] List of upcoming sessions
-  - [ ] Add/remove sessions
-  - [ ] Add/edit/remove drivers
+- [x] **#5 Front Desk page**
+  - [x] List of upcoming sessions
+  - [x] Add/remove sessions
+  - [x] Add/edit/remove drivers
 
 - [ ] **#6 Next Race page**
   - [ ] Drivers and cars of the next session

@@ -4,9 +4,11 @@ export const state = {
 	mode: "danger", // current flag
 };
 export function broadcastState(io) {
-	const states = getStateForClients()
+	const states = getStateForClients();
 	io.emit("state", states);
 	io.of("/front-desk").emit("state", states);
+	io.of("/race-control").emit("state", states);
+	io.of("/lap-line-tracker").emit("state", states);
 }
 
 // for new var for timer
