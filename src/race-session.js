@@ -4,35 +4,40 @@ import { broadcastState, state } from "./state.js";
 export function raceSessionHandler(io) {
 	io.of("/front-desk").on("connection", (socket) => {
 		broadcastState(io);
-		socket.on("session:create", () => {
+		socket.on("session:add", () => {
 			addNewSession();
 			broadcastState(io);
 		});
-		socket.on("session:delete", (sessionid) => {
+		socket.on("session:remove", (sessionid) => {
 			deleteSession(sessionid);
 			broadcastState(io);
 		});
-		socket.on("add:driver", (sessionid, value, handle) => {
-			const err = addDriver(sessionid, value);
-			console.log(err);
-			handle(err);
-			if (!err.error) {
-				broadcastState(io);
+		socket.on("driver:add", (sessionid, value, handle) => {
+			const result = addDriver(sessionid, value);
+			if (result.error) {
+				socket.emit("action:error", { message: result.error });
+				return;
 			}
+			handle(result);
+			broadcastState(io);
 		});
-		socket.on("edit:driver", (sessionid, driverName, value, handle) => {
-			const err = editDriver(sessionid, driverName, value);
-			handle(err);
-			if (!err.error) {
-				broadcastState(io);
+		socket.on("driver:edit", (sessionid, car, value, handle) => {
+			const result = editDriver(sessionid, car, value);
+			if (result.error) {
+				socket.emit("action:error", { message: result.error });
+				return;
 			}
+			handle(result);
+			broadcastState(io);
 		});
-		socket.on("remove:driver", (sessionid, driverName, handle) => {
-			const err = deleteDriver(sessionid, driverName);
-			handle(err);
-			if (!err.error) {
-				broadcastState(io);
+		socket.on("driver:remove", (sessionid, car, handle) => {
+			const result = deleteDriver(sessionid, car);
+			if (result.error) {
+				socket.emit("action:error", { message: result.error });
+				return;
 			}
+			handle(result);
+			broadcastState(io);
 		});
 	});
 }
@@ -83,31 +88,27 @@ export function addDriver(sessionid, driverName) {
 	session.drivers.push(driver);
 	return driver;
 }
-export function editDriver(sessionid, driverName, value) {
+export function editDriver(sessionid, car, value) {
 	const session = getSession(sessionid);
 	if (!session) return { error: "Session is not found." };
 
 	if (value === "") return { error: "Name can't be empty." };
-	if (driverName.toLowerCase() !== value.toLowerCase()) {
-		const validDriver = isValidDriver(session, value);
-		if (!validDriver) return { error: "Driver is already in session." };
-	}
-
-	const index = session.drivers.findIndex(
-		(driver) => driver.name === driverName,
-	);
+	const index = session.drivers.findIndex((driver) => driver.car === car);
 	if (index === -1) return { error: "Driver not found." };
+	const taken = session.drivers.some(
+		(driver) =>
+			driver.car !== car && driver.name.toLowerCase() === value.toLowerCase(),
+	);
+	if (taken) return { error: "Driver is already in session." };
 	if (index > -1) {
 		session.drivers[index].name = value;
 	}
 	return session.drivers[index];
 }
-export function deleteDriver(sessionid, driverName) {
+export function deleteDriver(sessionid, car) {
 	const session = getSession(sessionid);
 	if (!session) return { error: "Session is not found." };
-	const index = session.drivers.findIndex(
-		(driver) => driver.name === driverName,
-	);
+	const index = session.drivers.findIndex((driver) => driver.car === car);
 	if (index === -1) return { error: "Driver not found." };
 	if (index > -1) {
 		session.drivers.splice(index, 1);

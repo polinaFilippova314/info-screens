@@ -20,7 +20,7 @@ function Authentication(endpoint, title, onSuccess) {
 		error.textContent = "";
 
 		const socket = io("/" + endpoint, { auth: { key } });
-		socket.on("connect", () => {
+		socket.once("connect", () => {
 			sessionStorage.setItem(storageName, key);
 			diolog.close();
 			diolog.remove();

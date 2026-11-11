@@ -11,11 +11,11 @@ function renderSessions(sessions, socket) {
 	const list = document.getElementById("session-list");
 	list.replaceChildren();
 
-	for (const session of sessions) {
+	for (const [index, session] of sessions.entries()) {
 		const item = document.createElement("div");
 
 		const title = document.createElement("h2");
-		title.textContent = `Session (${session.drivers.length}/8 drivers)`;
+		title.textContent = `Session ${index + 1} (${session.drivers.length}/8 drivers)`;
 
 		const del = document.createElement("button");
 		del.type = "button";
@@ -39,13 +39,16 @@ function showDrivers(session, socket) {
 	const input = document.createElement("input");
 	const addBtn = document.createElement("button");
 	const error = document.createElement("p");
+	function showError({ message }) {
+		error.textContent = message;
+	}
+	socket.on("action:error", showError);
 
 	addBtn.textContent = "Add driver";
 	addBtn.onclick = () => {
 		error.textContent = "";
-		socket.emit("add:driver", session.id, input.value.trim(), (err) => {
-			if (err.error) error.textContent = err.error;
-			else input.value = "";
+		socket.emit("driver:add", session.id, input.value.trim(), () => {
+			input.value = "";
 		});
 	};
 
@@ -63,13 +66,12 @@ function showDrivers(session, socket) {
 			edit.onclick = () => {
 				error.textContent = "";
 				socket.emit(
-					"edit:driver",
+					"driver:edit",
 					session.id,
-					driver.name,
+					driver.car,
 					input.value.trim(),
-					(err) => {
-						if (err.error) error.textContent = err.error;
-						else input.value = "";
+					() => {
+						input.value = "";
 					},
 				);
 			};
@@ -79,9 +81,8 @@ function showDrivers(session, socket) {
 			remove.textContent = "Delete";
 			remove.onclick = () => {
 				error.textContent = "";
-				socket.emit("remove:driver", session.id, driver.name, (err) => {
-					if (err.error) error.textContent = err.error;
-					else input.value = "";
+				socket.emit("driver:remove", session.id, driver.car, () => {
+					input.value = "";
 				});
 			};
 
@@ -104,6 +105,7 @@ function showDrivers(session, socket) {
 	close.onclick = () => dialog.close();
 	dialog.addEventListener("close", () => {
 		socket.off("state", updateList);
+		socket.off("action:error", showError);
 		dialog.remove();
 	});
 
@@ -113,8 +115,8 @@ function showDrivers(session, socket) {
 }
 
 function createNewSession(socket) {
-	socket.emit("session:create");
+	socket.emit("session:add");
 }
 function deleteSession(socket, sessionID) {
-	socket.emit("session:delete", sessionID);
+	socket.emit("session:remove", sessionID);
 }
