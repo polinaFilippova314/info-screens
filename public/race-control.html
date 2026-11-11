@@ -4,18 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Info screens/Race control</title>
-    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
-    <div id="race-control"></div>
+    <div id="race-control">
+      <div id="before-race" class="hidden">
+        <ul id="list-of-drivers"></ul>
+        <button id="start" type="button">Start race</button>
+      </div>
+      <div id="during-race" class="hidden">
+        <button data-mode="safe" type="button">Safe</button>
+        <button data-mode="hazard" type="button">Hazard</button>
+        <button data-mode="danger" type="button">Danger</button>
+        <button data-mode="finish" type="button">Finish</button>
+      </div>
+      <div id="after-race" class="hidden">
+        <button id="end" type="button">End race</button>
+      </div>
+    </div>
+    <p id="error" class="text-red-600"></p>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
-    <script>
-      Authentication("race-control", "Race control access", (socket) => {
-        document.getElementById("race-control").innerHTML =
-          "<h1>Race control</h1>";
-      });
-    </script>
+    <script src="/js/race-control.js"></script>
   </body>
 </html>
