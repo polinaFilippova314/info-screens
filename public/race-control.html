@@ -6,23 +6,62 @@
     <title>Info screens/Race control</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body>
-    <div id="race-control">
+  <body class="bg-gray-100 min-h-screen p-4">
+    <div id="race-control" class="max-w-md mx-auto flex flex-col gap-4">
       <div id="before-race" class="hidden">
-        <ul id="list-of-drivers"></ul>
-        <button id="start" type="button">Start race</button>
+        <ul
+          id="list-of-drivers"
+          class="bg-white rounded-xl p-4 text-lg space-y-2"
+        ></ul>
+        <button
+          id="start"
+          type="button"
+          class="w-full py-6 text-2xl font-bold rounded-xl bg-green-600 text-white"
+        >
+          Start race
+        </button>
       </div>
-      <div id="during-race" class="hidden">
-        <button data-mode="safe" type="button">Safe</button>
-        <button data-mode="hazard" type="button">Hazard</button>
-        <button data-mode="danger" type="button">Danger</button>
-        <button data-mode="finish" type="button">Finish</button>
+      <div id="during-race" class="hidden grid grid-cols-2 gap-3">
+        <button
+          data-mode="safe"
+          type="button"
+          class="py-10 text-2xl font-bold rounded-xl bg-green-600 text-white"
+        >
+          Safe
+        </button>
+        <button
+          data-mode="hazard"
+          type="button"
+          class="py-10 text-2xl font-bold rounded-xl bg-yellow-400 text-black"
+        >
+          Hazard
+        </button>
+        <button
+          data-mode="danger"
+          type="button"
+          class="py-10 text-2xl font-bold rounded-xl bg-red-600 text-white"
+        >
+          Danger
+        </button>
+        <button
+          data-mode="finish"
+          type="button"
+          class="py-10 text-2xl font-bold rounded-xl bg-black text-white"
+        >
+          Finish
+        </button>
       </div>
       <div id="after-race" class="hidden">
-        <button id="end" type="button">End race</button>
+        <button
+          id="end"
+          type="button"
+          class="w-full py-6 text-2xl font-bold rounded-xl bg-gray-800 text-white"
+        >
+          End race
+        </button>
       </div>
     </div>
-    <p id="error" class="text-red-600"></p>
+    <p id="error" class="text-red-600 text-lg font-semibold text-center"></p>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
