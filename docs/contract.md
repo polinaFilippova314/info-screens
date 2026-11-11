@@ -147,27 +147,39 @@ Front Desk also triggers a broadcast on connection to load existing sessions.
 
 ## 4. Authentication
 
-- [ ] Employee pages send a key **when connecting** to their own namespace:
-  `io("/front-desk", { auth: { key: "..." } })`.
+- [x] Each employee page has its **own Socket.IO namespace**:
+
+| Page             | Namespace           | Role         | Key                |
+| ---------------- | ------------------- | ------------ | ------------------ |
+| front-desk       | `/front-desk`       | receptionist | `RECEPTIONIST_KEY` |
+| race-control     | `/race-control`     | safety       | `SAFETY_KEY`       |
+| lap-line-tracker | `/lap-line-tracker` | observer     | `OBSERVER_KEY`     |
+| public pages     | `/`                 | —            | no key             |
+
+- [x] The page connects with `io("/<page>", { auth: { key } })`.
   The namespace selects the role; clients do not send a role field.
-- [ ] Roles: `receptionist` (front-desk), `safety` (race-control), `observer` (lap-line-tracker).
-  Public pages connect with no role and no key.
-- [ ] The server checks the key in namespace middleware (`io.of(page).use`) **before** accepting the connection.
-- [ ] Wrong key → server waits **500ms**, then rejects with an error
-  (`"the provided key is Invalid"`). The page catches `connect_error`, shows
-  `"Incorrect Access Key"` and asks again. Valid keys are reused from per-page `sessionStorage`.
-- [ ] Session and driver handlers are registered only on `/front-desk` after key validation.
-  The role permissions below remain the intended policy: current race handlers are still
-  registered on `/` in `server.js`; moving them to authenticated `/race-control` is pending.
+  Valid keys are reused from per-page `sessionStorage`.
+- [x] The server checks the key in the namespace middleware (`np.use`) **before** the connection is accepted
+- [x] Wrong key → server waits **500ms**, then rejects with an error.
+  The server error is `"the provided key is Invalid"`; the page catches `connect_error`,
+  shows `"Incorrect Access Key"` and asks again.
+- [x] Authentication setup runs once per client socket (`once("connect", ...)`),
+  so automatic reconnection keeps existing page listeners without registering them again.
+- [x] **Permissions come from the namespace:** each namespace only has its own handlers.
 
-| Role             | Allowed events                                                                |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `receptionist`   | `session:add`, `session:remove`, `driver:add`, `driver:edit`, `driver:remove` |
-| `safety`         | `race:*`                                                                      |
-| `observer`       | `lap:cross`                                                                   |
-| public (no role) | nothing, only receives `state`                                                |
+| Namespace           | Handlers                    |
+| ------------------- | --------------------------- |
+| `/front-desk`       | `session:*`, `driver:*`     |
+| `/race-control`     | `race:*`                    |
+| `/lap-line-tracker` | `lap:cross` (planned; not implemented yet) |
+| `/`                 | none, only receives `state` |
 
----
+Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
+
+- [x] `broadcastState` sends `state` to **all** namespaces (list in `src/state.js`)
+- [ ] Every namespace sends `state` on connect. Currently `/` and `/race-control`
+  send directly; `/front-desk` triggers a broadcast. Initial state for `/lap-line-tracker`
+  remains to be implemented.
 
 ## 5. Edge cases
 

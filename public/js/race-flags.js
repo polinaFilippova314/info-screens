@@ -6,7 +6,6 @@ const modes = {
 	finish: "chequered",
 };
 socket.on("state", (state) => {
-	console.log(state);
 	const classCSS = modes[state.mode];
 	document.body.className = classCSS;
 });

@@ -90,7 +90,7 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
 
 ### B: Race & time
 
-- [ ] **#10 Race timer (server)**
+- [x] **#10 Race timer (server)**
   - [x] Countdown starts with the race (10 min / 1 min with `npm run dev`)
   - [x] Remaining time is broadcast in real time
   - [x] At 0 → Finish mode
@@ -105,8 +105,8 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [x] Full screen: green / yellow / red / chequered
   - [x] Nothing else on the screen
 
-- [ ] **#13 Race Countdown page**
-  - [ ] Big timer with remaining time, updates in real time
+- [x] **#13 Race Countdown page**
+  - [x] Big timer with remaining time, updates in real time
 
 - [ ] **#14 Race Control page** (after #3)
   - [ ] Next session's drivers and cars for briefing
