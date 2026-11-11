@@ -115,8 +115,8 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [ ] "End session" button after Finish
   - [ ] Works on a small phone screen
 
-- [ ] **#15 Fullscreen button for public pages**
-  - [ ] leader-board, next-race, race-countdown, race-flags
+- [x] **#15 Fullscreen button for public pages**
+  - [x] leader-board, next-race, race-countdown, race-flags
 
 ### Together (end)
 
