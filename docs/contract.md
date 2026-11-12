@@ -10,7 +10,7 @@ Status: **proposal** — tick `[x]` when we both agree.
 
 ## 1. General rules
 
-- [ ] **Event names:** `topic:action`, lowercase. Examples: `session:add`, `race:start`, `lap:cross`.
+- [ ] **Event names:** `topic:action`, lowercase. Examples: `session:add`, `driver:edit`, `race:start`, `lap:cross`.
 - [ ] **One big state event.** On every change the server sends the **whole state** to everyone
   in one event: `state`. Each page takes only what it needs.
   Why: our data is small (max 8 cars), and we only need to agree on one update event.
@@ -30,7 +30,7 @@ state = {
 	sessions: [
 		// upcoming sessions, in order. sessions[0] = next to brief
 		{
-			id: 1,
+			id: "550e8400-e29b-41d4-a716-446655440000",
 			drivers: [
 				{ car: 1, name: "Anna" },
 				{ car: 2, name: "Peter" },
@@ -46,7 +46,7 @@ state = {
 
 ```js
 race = {
-  session: { id: 1, drivers: [...] },  // the session that is racing / raced
+  session: { id: "550e8400-e29b-41d4-a716-446655440000", drivers: [...] },
   status: "running",                   // "running" | "finished" | "ended"
   endsAt: 1731150000000,               // server time (ms) when the timer ends
   laps: {
@@ -56,7 +56,10 @@ race = {
 };
 ```
 
-- [ ] **Session id:** a number that only grows (1, 2, 3...). Never reused.
+- [ ] **Session id:** newly created sessions use a UUID string from `randomUUID()`.
+  Existing development fixtures still use numeric IDs; clients send the ID unchanged.
+  Front Desk displays `Session 1`, `Session 2`, etc. by current queue position, not ID.
+  Removing or starting a session renumbers the displayed queue; stored IDs stay unchanged.
 - [ ] **Driver is identified by car number** inside a session (car numbers are unique in a session).
   The name can be edited freely — nothing else points to the name.
 - [ ] **Cars:** numbers 1–8. A new driver gets the **lowest free number**.
@@ -106,28 +109,39 @@ race = {
 
 ### Client → server
 
-| Action               | Page             | Event            | Data                       |
-| -------------------- | ---------------- | ---------------- | -------------------------- |
-| Add session          | front-desk       | `session:add`    | —                          |
-| Remove session       | front-desk       | `session:remove` | `{ sessionId }`            |
-| Add driver           | front-desk       | `driver:add`     | `{ sessionId, name }`      |
-| Edit driver          | front-desk       | `driver:edit`    | `{ sessionId, car, name }` |
-| Remove driver        | front-desk       | `driver:remove`  | `{ sessionId, car }`       |
-| Start race           | race-control     | `race:start`     | —                          |
-| Change mode          | race-control     | `race:mode`      | `{ mode }`                 |
-| End session          | race-control     | `race:end`       | —                          |
-| Car crossed the line | lap-line-tracker | `lap:cross`      | `{ car }`                  |
+| Action               | Page             | Event            | Data                          |
+| -------------------- | ---------------- | ---------------- | ----------------------------- |
+| Add session          | front-desk       | `session:add`    | no arguments                  |
+| Remove session       | front-desk       | `session:remove` | `sessionId`                   |
+| Add driver           | front-desk       | `driver:add`     | `sessionId, name, reply`      |
+| Edit driver          | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
+| Remove driver        | front-desk       | `driver:remove`  | `sessionId, car, reply`       |
+| Start race           | race-control     | `race:start`     | —                             |
+| Change mode          | race-control     | `race:mode`      | `{ mode }`                    |
+| End session          | race-control     | `race:end`       | —                             |
+| Car crossed the line | lap-line-tracker | `lap:cross`      | `{ car }`                     |
 
 ### Server → client
+
+Front Desk emits on the authenticated `/front-desk` namespace. Arguments above are
+positional, not a single object. `car` is a number; names are editable labels.
+Driver actions require a success acknowledgement callback (`reply`). It receives the added/edited
+`{ car, name }` or `{}` after deletion. On failure, the server sends `action:error`
+with `{ message }` only to the requester and does not call the success callback.
+Invalid driver actions leave state unchanged and do not broadcast. Session creation/deletion
+have no acknowledgement. See [Sessions and Front Desk](sessions.md).
+
+`broadcastState(io)` sends to `/`, `/front-desk`, `/race-control`, and `/lap-line-tracker`.
+Front Desk also triggers a broadcast on connection to load existing sessions.
 
 | Event          | To whom                                                            | Data                        |
 | -------------- | ------------------------------------------------------------------ | --------------------------- |
 | `state`        | everyone (on every change, on connect, every second during a race) | whole state + `remainingMs` |
 | `action:error` | only the page that sent a wrong action                             | `{ message }`               |
 
-- [ ] **Invalid action** (duplicate name, 9th driver, mode change after finish...):
-  the server does **not** change anything and sends `action:error` only to that page.
-  The page shows the message.
+- [ ] **Invalid action:** driver errors (duplicate name, 9th driver, etc.) and
+  race errors use `action:error` with `{ message }`.
+  The requesting page shows the message; failed actions do not change state.
 
 ---
 
@@ -142,23 +156,30 @@ race = {
 | lap-line-tracker | `/lap-line-tracker` | observer     | `OBSERVER_KEY`     |
 | public pages     | `/`                 | —            | no key             |
 
-- [x] The page connects with `io("/<page>", { auth: { key } })`
+- [x] The page connects with `io("/<page>", { auth: { key } })`.
+  The namespace selects the role; clients do not send a role field.
+  Valid keys are reused from per-page `sessionStorage`.
 - [x] The server checks the key in the namespace middleware (`np.use`) **before** the connection is accepted
 - [x] Wrong key → server waits **500ms**, then rejects with an error.
-  The page catches `connect_error`, shows the message and asks again.
+  The server error is `"the provided key is Invalid"`; the page catches `connect_error`,
+  shows `"Incorrect Access Key"` and asks again.
+- [x] Authentication setup runs once per client socket (`once("connect", ...)`),
+  so automatic reconnection keeps existing page listeners without registering them again.
 - [x] **Permissions come from the namespace:** each namespace only has its own handlers.
 
-| Namespace           | Handlers                    |
-| ------------------- | --------------------------- |
-| `/front-desk`       | `session:*`, `driver:*`     |
-| `/race-control`     | `race:*`                    |
-| `/lap-line-tracker` | `lap:cross`                 |
-| `/`                 | none, only receives `state` |
+| Namespace           | Handlers                                   |
+| ------------------- | ------------------------------------------ |
+| `/front-desk`       | `session:*`, `driver:*`                    |
+| `/race-control`     | `race:*`                                   |
+| `/lap-line-tracker` | `lap:cross` (planned; not implemented yet) |
+| `/`                 | none, only receives `state`                |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
 
 - [x] `broadcastState` sends `state` to **all** namespaces (list in `src/state.js`)
-- [x] Every namespace sends `state` on connect
+- [ ] Every namespace sends `state` on connect. Currently `/` and `/race-control`
+  send directly; `/front-desk` triggers a broadcast. Initial state for `/lap-line-tracker`
+  remains to be implemented.
 
 ## 5. Edge cases
 
@@ -174,20 +195,20 @@ Nobody can send `race:start` without the key, because the handler doesn't exist 
 
 ## 6. File structure
 
-| File                   | Owner             | What's inside                                                               |
-| ---------------------- | ----------------- | --------------------------------------------------------------------------- |
-| `server.js`            | together          | express, Socket.IO, routes, connects the modules below                      |
-| `config.js`            | together          | `--dev` flag, race duration, access keys                                    |
-| `src/state.js`         | together          | the `state` object + `broadcastState()` (adds `remainingMs`, sends `state`) |
-| `src/auth.js`          | A                 | `io.use` middleware, role checks                                            |
-| `src/sessions.js`      | A                 | `session:*` and `driver:*` handlers                                         |
-| `src/laps.js`          | A                 | `lap:cross` handler                                                         |
-| `src/race.js`          | B                 | `race:*` handlers, timer                                                    |
-| `public/<page>.html`   | owner of the page | page markup                                                                 |
-| `public/js/<page>.js`  | owner of the page | browser code for the page                                                   |
-| `public/css/style.css` | together          | shared styles                                                               |
-| `src/authenticate.js`  | A                 | namespaces for employee pages, key check                                    |
-| `public/js/auth.js`    | A                 | key dialog, connects to the page's namespace                                |
+| File                            | Owner             | What's inside                                                               |
+| ------------------------------- | ----------------- | --------------------------------------------------------------------------- |
+| `server.js`                     | together          | express, Socket.IO, routes, connects the modules below                      |
+| `config.js`                     | together          | `--dev` flag, race duration, access keys                                    |
+| `src/state.js`                  | together          | the `state` object + `broadcastState()` (adds `remainingMs`, sends `state`) |
+| `src/authenticate.js`           | A                 | employee namespace key middleware                                           |
+| `src/race-session.js`           | A                 | session/driver handlers and state changes                                   |
+| `src/laps.js`                   | A                 | `lap:cross` handler                                                         |
+| `src/race.js`                   | B                 | `race:*` handlers, timer                                                    |
+| `public/<page>.html`            | owner of the page | page markup                                                                 |
+| `public/js/<page>.js`           | owner of the page | browser code for the page                                                   |
+| `public/js/auth.js`             | A                 | shared employee authentication dialog and connection                        |
+| `public/js/session-handlers.js` | A                 | Front Desk authentication setup, sessions and driver dialogs                |
+| `public/css/style.css`          | together          | shared styles                                                               |
 
 - [ ] Browser code goes into `public/js/`, not inline in HTML.
   The server needs `express.static` for `public/` so these files can be loaded.

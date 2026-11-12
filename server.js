@@ -8,6 +8,7 @@ import { cycleMode } from "./dev/cycle-modes.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
 import { registerRaceHandlers } from "./src/race.js";
+import { raceSessionHandler } from "./src/race-session.js";
 import { getStateForClients } from "./src/state.js";
 
 const app = express();
@@ -29,6 +30,7 @@ const io = new Server(server);
 
 // authenticate the key for corresponding endpoint
 authenticateEmployee(io);
+raceSessionHandler(io);
 
 if (testFlag) {
 	cycleMode(io);

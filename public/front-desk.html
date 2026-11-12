@@ -10,15 +10,16 @@
   <body>
   
     <div id="front-desk">
+      <h1>Front desk</h1>
+      <button type="button" id="new-session">+ new session</button>
+      <div id="session-list"></div>
+      
     </div>
   
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
-    <script>
-      Authentication("front-desk","Front desk access",(socket)=>{
-        document.getElementById("front-desk").innerHTML = "<h1>Front desk</h1>"
-      });
-      </script>
+    <script src="/js/session-handlers.js"></script>
+
   </body>
 </html>
 
