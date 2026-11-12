@@ -19,7 +19,6 @@ export function raceSessionHandler(io) {
 				socket.emit("action:error", { message: result.error });
 				return;
 			}
-			console.log(typeof value);
 			if (typeof handle !== "function") {
 				socket.emit("action:error", { message: "Something went wrong." });
 				return;
@@ -38,8 +37,6 @@ export function raceSessionHandler(io) {
 				socket.emit("action:error", { message: "Something went wrong." });
 				return;
 			}
-			console.log(handle);
-			console.log(typeof handle);
 			handle(result);
 			broadcastState(io);
 		});

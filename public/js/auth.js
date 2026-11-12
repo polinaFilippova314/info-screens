@@ -45,7 +45,6 @@ function Authentication(endpoint, title, onSuccess) {
 	}
 	form.addEventListener("submit", (e) => {
 		e.preventDefault();
-		console.log(input.value);
 		prossess(input.value);
 	});
 
