@@ -1,19 +1,26 @@
+import { EventEmitter } from "node:events";
+import { registerRaceHandlers } from "../src/race.js";
 import { state } from "../src/state.js";
 
-const session1 = {
-	id: 1,
-	drivers: [
-		{ car: 1, name: "Anna" },
-		{ car: 2, name: "Peter" },
-	],
-};
-const session2 = {
-	id: 2,
-	drivers: [
-		{ car: 1, name: "Polina" },
-		{ car: 2, name: "Colin" },
-	],
-};
-export function addTestSessions() {
-	state.sessions.push(session1, session2);
+export function addTestSessions(io) {
+	const groups = [
+		["Anna", "Peter", "Polina", "Colin", "Sofia", "Max", "Leo", "Mia"],
+		["Alex", "Emma", "Oscar", "Olivia", "Noah", "Amelia", "Luca", "Isla"],
+		["Daniel", "Charlotte", "Ethan", "Ava", "Oliver", "Freya"],
+		["Arthur", "Grace", "Theo", "Florence"],
+		["William", "Elizabeth Alexandra"],
+		[],
+	];
+
+	for (const [index, names] of groups.entries()) {
+		state.sessions.push({
+			id: index + 1,
+			drivers: names.map((name, carIndex) => ({ car: carIndex + 1, name })),
+		});
+	}
+
+	// Start the first fixture through the normal lifecycle, including its timer.
+	const testSocket = new EventEmitter();
+	registerRaceHandlers(io, testSocket);
+	testSocket.emit("race:start");
 }

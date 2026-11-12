@@ -4,15 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Info screens/front desk</title>
-    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <link rel="stylesheet" href="/css/front-desk.css" />
   </head>
 
-  <body>
+  <body class="front-desk-page">
   
     <div id="front-desk">
-      <h1>Front desk</h1>
-      <button type="button" id="new-session">+ new session</button>
-      <div id="session-list"></div>
+      <header class="desk-header">
+        <div>
+          <p>Race operations</p>
+          <h1>Front desk</h1>
+        </div>
+        <button type="button" id="new-session">+ new session</button>
+      </header>
+      <main class="desk-panels">
+        <section id="upcoming-sessions" aria-labelledby="upcoming-heading">
+          <h2 id="upcoming-heading">Upcoming sessions</h2>
+          <div id="session-list"></div>
+        </section>
+        <section id="active-session" aria-labelledby="active-session-heading">
+          <h2 id="active-session-heading">Current session</h2>
+          <p id="active-session-status" role="status">No active session</p>
+          <div class="driver-columns" aria-hidden="true">
+            <span>Car</span>
+            <span>Driver</span>
+          </div>
+          <div id="active-drivers"></div>
+        </section>
+        <section id="race-info" aria-labelledby="race-info-heading">
+          <h2 id="race-info-heading">Race info</h2>
+          <div id="race-info-content"></div>
+        </section>
+      </main>
       
     </div>
   

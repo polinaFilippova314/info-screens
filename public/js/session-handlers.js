@@ -1,12 +1,37 @@
 Authentication("front-desk", "Front desk access", (socket) => {
 	socket.on("state", (state) => {
 		renderSessions(state.sessions, socket);
+		renderActiveSession(state.race);
 	});
 
 	document.getElementById("new-session").onclick = () => {
 		createNewSession(socket);
 	};
 });
+function renderActiveSession(race) {
+	const status = document.getElementById("active-session-status");
+	const list = document.getElementById("active-drivers");
+	list.replaceChildren();
+
+	if (!race || race.status === "ended") {
+		status.textContent = "No active session";
+		return;
+	}
+
+	status.textContent =
+		race.status === "running" ? "On track" : "Returning to pits";
+
+	for (const driver of race.session.drivers) {
+		const row = document.createElement("p");
+		const car = document.createElement("span");
+		car.textContent = `Car ${driver.car}`;
+		const name = document.createElement("span");
+		name.textContent = driver.name;
+		row.append(car, name);
+		list.append(row);
+	}
+}
+
 function renderSessions(sessions, socket) {
 	const list = document.getElementById("session-list");
 	list.replaceChildren();
@@ -39,6 +64,7 @@ function showDrivers(session, socket) {
 	const input = document.createElement("input");
 	const addBtn = document.createElement("button");
 	const error = document.createElement("p");
+	error.setAttribute("role", "alert");
 	function showError({ message }) {
 		error.textContent = message;
 	}

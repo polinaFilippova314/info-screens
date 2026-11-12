@@ -36,7 +36,7 @@ if (testFlag) {
 	cycleMode(io);
 }
 if (testSessions) {
-	addTestSessions();
+	addTestSessions(io);
 }
 //for all users
 io.on("connection", (socket) => {
