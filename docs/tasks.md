@@ -108,15 +108,15 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
 - [x] **#13 Race Countdown page**
   - [x] Big timer with remaining time, updates in real time
 
-- [ ] **#14 Race Control page** (after #3)
-  - [ ] Next session's drivers and cars for briefing
-  - [ ] "Start race" button
-  - [ ] 4 mode buttons during the race
-  - [ ] "End session" button after Finish
-  - [ ] Works on a small phone screen
+- [x] **#14 Race Control page** (after #3)
+  - [x] Next session's drivers and cars for briefing
+  - [x] "Start race" button
+  - [x] 4 mode buttons during the race
+  - [x] "End session" button after Finish
+  - [x] Works on a small phone screen
 
-- [ ] **#15 Fullscreen button for public pages**
-  - [ ] leader-board, next-race, race-countdown, race-flags
+- [x] **#15 Fullscreen button for public pages**
+  - [x] leader-board, next-race, race-countdown, race-flags
 
 ### Together (end)
 

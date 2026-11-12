@@ -8,7 +8,7 @@ Everything about the race itself: start, flags, timer and the screens for driver
 | Race lifecycle (server) | ✅ done |
 | Race timer (server)     | ✅ done |
 | Race countdown page     | ✅ done |
-| Race control page       | ⏳ next |
+| Race control page       | ✅ done |
 | Fullscreen button       | ⏳ todo |
 
 ---
@@ -188,3 +188,27 @@ From `/race-flags` (no key) `race:start` does nothing — this is expected.
   (`npm run build:css`, or `npm run watch:css` while working). Use full class names in JS
 - Own files are imported with `./` or `../` and `.js`; without `./` Node looks in `node_modules`
 - `src/state.js` is shared with A — tell the teammate before changing it
+
+## Race control page
+
+Route: `/race-control` — the Safety Official's phone. Needs `SAFETY_KEY`.
+
+`Authentication(...)` (from `public/js/auth.js`) asks for the key and gives us a `socket`
+in the `/race-control` namespace. Everything that uses the socket is inside that callback.
+
+| Phase    | When                          | Shown                                                    |
+| -------- | ----------------------------- | -------------------------------------------------------- |
+| before   | no race, or last race `ended` | drivers and cars of `state.sessions[0]` + **Start race** |
+| running  | status `running`              | 4 mode buttons: Safe / Hazard / Danger / Finish          |
+| finished | status `finished`             | **End session**                                          |
+
+- `render(state)` runs on every `state`: picks the phase, shows one block
+  (`classList.toggle("hidden", phase !== "...")`), rebuilds the driver list
+- Buttons only **ask** the server (`socket.emit`), they never change the state themselves.
+  The page updates when the new `state` comes back
+- Mode buttons store their mode in `data-mode`; one loop adds all listeners
+  (`const` in the loop, otherwise every button sends the last mode)
+- Driver list: cleared with `replaceChildren()` every time (otherwise it grows),
+  items made with `createElement` + `textContent` (never `innerHTML` with names — XSS)
+- `action:error` is shown in `#error` and cleared with `setTimeout` after a few seconds
+- Mobile first: big buttons, mode buttons in a 2×2 grid, colours like the flags

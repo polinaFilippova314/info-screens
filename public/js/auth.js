@@ -23,12 +23,19 @@ function Authentication(endpoint, title, onSuccess) {
 		socket.once("connect", () => {
 			sessionStorage.setItem(storageName, key);
 			diolog.close();
-			diolog.remove();
 			onSuccess(socket);
 		});
 
+		socket.on("disconnect", (connection) => {
+			if (connection === "io server disconnect") socket.connect();
+		});
 		socket.on("connect_error", () => {
-			socket.disconnect();
+			if (socket.active) {
+				const msg = "Reconnecting...";
+				console.log("%c" + msg, "color:green;font-weight:bold;");
+				return;
+			}
+
 			sessionStorage.removeItem(storageName);
 			error.textContent = "Incorrect Access Key";
 			input.value = "";
@@ -38,7 +45,6 @@ function Authentication(endpoint, title, onSuccess) {
 	}
 	form.addEventListener("submit", (e) => {
 		e.preventDefault();
-		console.log(input.value);
 		prossess(input.value);
 	});
 
