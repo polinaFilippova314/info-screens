@@ -47,7 +47,7 @@ function showDrivers(session, socket) {
 	addBtn.textContent = "Add driver";
 	addBtn.onclick = () => {
 		error.textContent = "";
-		socket.emit("driver:add", session.id, input.value.trim(), () => {
+		socket.emit("driver:add", session.id, input.value, () => {
 			input.value = "";
 		});
 	};
@@ -65,15 +65,9 @@ function showDrivers(session, socket) {
 			edit.textContent = "Edit";
 			edit.onclick = () => {
 				error.textContent = "";
-				socket.emit(
-					"driver:edit",
-					session.id,
-					driver.car,
-					input.value.trim(),
-					() => {
-						input.value = "";
-					},
-				);
+				socket.emit("driver:edit", session.id, driver.car, input.value, () => {
+					input.value = "";
+				});
 			};
 
 			//remove :>

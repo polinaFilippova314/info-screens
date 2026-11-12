@@ -13,20 +13,33 @@ export function raceSessionHandler(io) {
 			broadcastState(io);
 		});
 		socket.on("driver:add", (sessionid, value, handle) => {
+			value = value.toString().trim();
 			const result = addDriver(sessionid, value);
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
+				return;
+			}
+			console.log(typeof value);
+			if (typeof handle !== "function") {
+				socket.emit("action:error", { message: "Something went wrong." });
 				return;
 			}
 			handle(result);
 			broadcastState(io);
 		});
 		socket.on("driver:edit", (sessionid, car, value, handle) => {
+			value = value.toString().trim();
 			const result = editDriver(sessionid, car, value);
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
 				return;
 			}
+			if (typeof handle !== "function") {
+				socket.emit("action:error", { message: "Something went wrong." });
+				return;
+			}
+			console.log(handle);
+			console.log(typeof handle);
 			handle(result);
 			broadcastState(io);
 		});
@@ -34,6 +47,10 @@ export function raceSessionHandler(io) {
 			const result = deleteDriver(sessionid, car);
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
+				return;
+			}
+			if (typeof handle !== "function") {
+				socket.emit("action:error", { message: "Something went wrong." });
 				return;
 			}
 			handle(result);

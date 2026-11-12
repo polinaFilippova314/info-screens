@@ -167,12 +167,12 @@ Front Desk also triggers a broadcast on connection to load existing sessions.
   so automatic reconnection keeps existing page listeners without registering them again.
 - [x] **Permissions come from the namespace:** each namespace only has its own handlers.
 
-| Namespace           | Handlers                    |
-| ------------------- | --------------------------- |
-| `/front-desk`       | `session:*`, `driver:*`     |
-| `/race-control`     | `race:*`                    |
+| Namespace           | Handlers                                   |
+| ------------------- | ------------------------------------------ |
+| `/front-desk`       | `session:*`, `driver:*`                    |
+| `/race-control`     | `race:*`                                   |
 | `/lap-line-tracker` | `lap:cross` (planned; not implemented yet) |
-| `/`                 | none, only receives `state` |
+| `/`                 | none, only receives `state`                |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
 
