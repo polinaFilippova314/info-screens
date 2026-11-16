@@ -6,17 +6,33 @@
     <title>Info screens/Leader board</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body>
-    <h1>Leader board</h1>
-    <ul id="leaders"></ul>
-    <div id="remaining-time">
-      <p>Time left:</p>
-      <p id="time_left">0 ms</p>
+  <body class="bg-gray-950 text-white min-h-screen p-8">
+    <header class="flex items-center justify-between mb-8">
+      <h1 class="text-5xl font-bold">Leader board</h1>
+
+      <div class="flex items-center gap-8">
+        <div class="text-right">
+          <p class="text-xl text-gray-400">Time left</p>
+          <p id="time-left" class="text-6xl font-bold tabular-nums"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="flag" class="w-16 h-16 rounded-lg"></div>
+          <p id="flag-name" class="text-3xl font-semibold"></p>
+        </div>
+      </div>
+    </header>
+
+    <div
+      class="grid grid-cols-[4rem_6rem_1fr_6rem_10rem] gap-6 px-4 pb-2 text-xl uppercase text-gray-400"
+    >
+      <span>#</span>
+      <span>Car</span>
+      <span>Driver</span>
+      <span>Lap</span>
+      <span class="text-right">Best lap</span>
     </div>
-    <di>
-      <p>Status of race</p>
-      <div id="status"></div>
-    </div>
+
+    <ol id="leaders" class="text-3xl"></ol>
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/utils.js"></script>
     <script src="/js/leader-board.js"></script>

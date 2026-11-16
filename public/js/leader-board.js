@@ -4,7 +4,7 @@ socket.on("state", (state) => {
     renderLeaders(state);
   }
   const classCSS = modes[state.mode];
-  document.getElementById("status").classList = classCSS;
+  document.getElementById("status").className = classCSS;
 });
 //function helper to render leader board
 function renderLeaders(state) {
@@ -39,12 +39,20 @@ function renderLeaders(state) {
   let position = 1;
   for (const li of results) {
     const listItem = document.createElement("li");
-    listItem.textContent = `${position}. Driver ${li.driverName}
-     on the car ${li.driverID} on a ${li.lapsCount} lap with the result ${li.lapsBest !== 0 ? li.lapsBest + " ms" : "- "}`;
+    const best = li.lapsBest !== 0 ? li.lapsBest + " ms" : "—";
+    const values = [position, li.driverID, li.driverName, li.lapsCount, best];
+    for (const value of values) {
+      const span = document.createElement("span");
+      span.textContent = value;
+      listItem.append(span);
+    }
+    listItem.lastChild.className = "text-right tabular-nums";
+    listItem.classList =
+      "grid grid-cols-[4rem_6rem_1fr_6rem_10rem] gap-6 px-4 py-4 border-b border-gray-800";
     position++;
     list.appendChild(listItem);
   }
-  let timeLeft = document.getElementById("time_left");
+  const timeLeft = document.getElementById("time_left");
   const str = formatTime(state.remainingMs);
-  timeLeft.textContent = `${str}`;
+  timeLeft.textContent = str;
 }

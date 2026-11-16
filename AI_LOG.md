@@ -31,6 +31,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI explained about pluses and minuses of type=modules
 - **Changed or rejected:** I decided to create a file utils.js and helpers func aand const place there.
 
+### P4. Styles for leader board
+
+- **Asked:** Asked AI to create styles on Tailwind
+- **Kept:** AI created styles
+- **Changed or rejected:** I copypasted styles, but only after i changes html and js for this styles.
+
 ---
 
 ## Alia
