@@ -25,6 +25,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI showed on other example how properly sort on js and showed small erros like != (should be !==)
 - **Changed or rejected:** I rewrote everywhere where i forgot to use === and not ==, and i fixed sorting.
 
+### P3. Created time left and flag color for leader board
+
+- **Asked:** Asked why import didn't work
+- **Kept:** AI explained about pluses and minuses of type=modules
+- **Changed or rejected:** I decided to create a file utils.js and helpers func aand const place there.
+
 ---
 
 ## Alia

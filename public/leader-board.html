@@ -9,7 +9,16 @@
   <body>
     <h1>Leader board</h1>
     <ul id="leaders"></ul>
+    <div id="remaining-time">
+      <p>Time left:</p>
+      <p id="time_left">0 ms</p>
+    </div>
+    <di>
+      <p>Status of race</p>
+      <div id="status"></div>
+    </div>
     <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/utils.js"></script>
     <script src="/js/leader-board.js"></script>
   </body>
 </html>
