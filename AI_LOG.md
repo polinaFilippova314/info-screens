@@ -19,6 +19,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** i took laps with the filled data
 - **Changed or rejected:** I fixes some small errors (i used now const before declaring variable)
 
+### P2. Created leader-board.js
+
+- **Asked:** To check the result of function and why sorting didn't work
+- **Kept:** AI showed on other example how properly sort on js and showed small erros like != (should be !==)
+- **Changed or rejected:** I rewrote everywhere where i forgot to use === and not ==, and i fixed sorting.
+
 ---
 
 ## Alia

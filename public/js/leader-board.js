@@ -1,0 +1,45 @@
+const socket = io();
+socket.on("state", (state) => {
+  if (state.race !== null && state.race.laps !== undefined) {
+    renderLeaders(state);
+  }
+});
+//function helper to render leader board
+function renderLeaders(state) {
+  const list = document.getElementById("leaders");
+  list.replaceChildren();
+  const results = [];
+  for (const driver of state.race.session.drivers) {
+    let lapsCount = 0;
+    let lapsBest = 0;
+    if (state.race.laps[driver.car]?.lapCount !== undefined) {
+      lapsCount = state.race.laps[driver.car].lapCount;
+    }
+    if (
+      state.race.laps[driver.car]?.fastestLapMs !== undefined &&
+      state.race.laps[driver.car]?.fastestLapMs !== null
+    ) {
+      lapsBest = state.race.laps[driver.car].fastestLapMs;
+    }
+    results.push({
+      driverID: driver.car,
+      driverName: driver.name,
+      lapsCount,
+      lapsBest,
+    });
+  }
+  results.sort((a, b) => {
+    if (a.lapsBest === 0 && b.lapsBest === 0) return 0;
+    if (a.lapsBest === 0) return 1;
+    if (b.lapsBest === 0) return -1;
+    return a.lapsBest - b.lapsBest;
+  });
+  let position = 1;
+  for (const li of results) {
+    const listItem = document.createElement("li");
+    listItem.textContent = `${position}. Driver ${li.driverName}
+     on the car ${li.driverID} on a ${li.lapsCount} laps with the result ${li.lapsBest !== 0 ? li.lapsBest + " ms" : "- "}`;
+    position++;
+    list.appendChild(listItem);
+  }
+}
