@@ -13,11 +13,11 @@ Each entry is committed together with the code it describes.
 
 ## Polina
 
-### P1. Before this log
+### P1. Tests for leader board
 
-- **Asked:**
-- **Kept:**
-- **Changed or rejected:**
+- **Asked:** To check if i wrote tests correctly and to fill with data const laps
+- **Kept:** i took laps with the filled data
+- **Changed or rejected:** I fixes some small errors (i used now const before declaring variable)
 
 ---
 
