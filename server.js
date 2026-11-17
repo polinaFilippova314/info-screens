@@ -2,9 +2,16 @@ import http from "node:http";
 import path from "node:path";
 import express from "express";
 import { Server } from "socket.io";
-import { isDev, RACE_DURATION_MS, testFlag, testSessions } from "./config.js";
+import {
+	isDev,
+	RACE_DURATION_MS,
+	testFlag,
+	testLeaders,
+	testSessions,
+} from "./config.js";
 //import of test file
 import { cycleMode } from "./dev/cycle-modes.js";
+import { addTestLeaders } from "./dev/test-leaders.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
 import { registerRaceHandlers } from "./src/race.js";
@@ -37,6 +44,9 @@ if (testFlag) {
 }
 if (testSessions) {
 	addTestSessions(io);
+}
+if (testLeaders) {
+	addTestLeaders();
 }
 //for all users
 io.on("connection", (socket) => {
