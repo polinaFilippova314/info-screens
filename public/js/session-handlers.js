@@ -1,5 +1,8 @@
 Authentication("front-desk", "Front desk access", (socket) => {
+	// It listens for the "state" event from the server, which contains the current state of the sessions and race.
+	// When the state is received, it calls renderSessions and renderActiveSession to update the UI.
 	socket.on("state", (state) => {
+		// remove late
 		renderSessions(state.sessions, socket);
 		renderActiveSession(state.race);
 	});
@@ -8,6 +11,8 @@ Authentication("front-desk", "Front desk access", (socket) => {
 		createNewSession(socket);
 	};
 });
+
+// this renders the list of active sessions and the active session status on the front desk page.
 function renderActiveSession(race) {
 	const status = document.getElementById("active-session-status");
 	const list = document.getElementById("active-drivers");
@@ -75,6 +80,9 @@ function renderSessions(sessions, socket) {
 	}
 }
 
+// list the drivers in a session and allow adding, editing, and removing drivers.
+// It creates a dialog with an input field for the driver's name, a button to add the driver, and a list of existing drivers with edit and delete buttons.
+// It listens for state updates from the server to keep the list current.
 function showDrivers(session, socket) {
 	const dialog = document.createElement("dialog");
 	const input = document.createElement("input");
