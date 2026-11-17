@@ -6,8 +6,9 @@
     <title>Info screens/Next race</title>
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/front-desk.css" />
+    <link rel="stylesheet" href="/css/next-race.css" />
   </head>
-  <body class="app-theme front-desk-page">
+  <body class="app-theme front-desk-page next-race-page">
       
     <div id="front-desk">
       <header class="desk-header">
@@ -24,18 +25,26 @@
       </header>
       <main class="desk-panels">
         <section id="active-session" aria-labelledby="active-session-heading">
-          <p id="active-session-status" role="status">No active session</p>
+          <div class="next-race-heading">
+            <div>
+              <p class="next-race-eyebrow">Up next / Driver lineup</p>
+              <h2 id="active-session-heading">Get ready to race.</h2>
+            </div>
+            <p id="active-session-status" role="status">Waiting for sessions</p>
+          </div>
           <div class="driver-columns" aria-hidden="true">
             <span>Car</span>
             <span>Driver</span>
           </div>
           <div id="active-drivers"></div>
+          
         </section>
+
       </main>
     </div>
     
     <script src="/socket.io/socket.io.js"></script>
-    <script src="/js/race-countdown.js"></script>
+    <script src="/js/utils.js"></script>
     <script src="/js/new-race.js"></script>
 
   </body>

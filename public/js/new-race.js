@@ -1,10 +1,17 @@
-
+const socket = io();
 socket.on("state", (state) => {
-    const str = formatTime(state.remainingMs);
-    const status = document.getElementById("active-session-status")
-    status.textContent = `${state.race.status}  (${str})`;
+	const str = formatTime(state.remainingMs);
+	const status = document.getElementById("active-session-status");
+	status.textContent =
+		state.race?.status === "running"
+			? `Current race · ${str} remaining`
+			: "Waiting for race control";
 
-    renderNextSession(state.sessions[0], status);
+	// document.getElementById("next-race").onclick = () => {
+	//    if (state.race.status === "finished" || !state.race?.status) {
+	//     }
+	// }
+	renderNextSession(state.sessions[0], status);
 });
 
 function renderNextSession(session, status) {
@@ -12,7 +19,7 @@ function renderNextSession(session, status) {
 	list.replaceChildren();
 
 	if (!session) {
-		status.textContent = "No active session";
+		status.textContent = "No upcoming session";
 		return;
 	}
 
