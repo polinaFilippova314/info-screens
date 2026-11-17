@@ -13,11 +13,29 @@ Each entry is committed together with the code it describes.
 
 ## Polina
 
-### P1. Before this log
+### P1. Tests for leader board
 
-- **Asked:**
-- **Kept:**
-- **Changed or rejected:**
+- **Asked:** To check if i wrote tests correctly and to fill with data const laps
+- **Kept:** i took laps with the filled data
+- **Changed or rejected:** I fixes some small errors (i used now const before declaring variable)
+
+### P2. Created leader-board.js
+
+- **Asked:** To check the result of function and why sorting didn't work
+- **Kept:** AI showed on other example how properly sort on js and showed small erros like != (should be !==)
+- **Changed or rejected:** I rewrote everywhere where i forgot to use === and not ==, and i fixed sorting.
+
+### P3. Created time left and flag color for leader board
+
+- **Asked:** Asked why import didn't work
+- **Kept:** AI explained about pluses and minuses of type=modules
+- **Changed or rejected:** I decided to create a file utils.js and helpers func aand const place there.
+
+### P4. Styles for leader board
+
+- **Asked:** Asked AI to create styles on Tailwind
+- **Kept:** AI created styles
+- **Changed or rejected:** I copypasted styles, but only after i changes html and js for this styles.
 
 ---
 

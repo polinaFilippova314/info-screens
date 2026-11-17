@@ -82,11 +82,11 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [ ] Works in portrait and landscape
   - [ ] Buttons disabled/hidden after the session ends, with a message
 
-- [ ] **#9 Leader Board page**
-  - [ ] Cars and drivers sorted by fastest lap
-  - [ ] Fastest lap and current lap for each car
-  - [ ] Remaining time and flag status
-  - [ ] Last race stays visible until the next race starts
+- [x] **#9 Leader Board page**
+  - [x] Cars and drivers sorted by fastest lap
+  - [x] Fastest lap and current lap for each car
+  - [x] Remaining time and flag status
+  - [x] Last race stays visible until the next race starts
 
 ### B: Race & time
 

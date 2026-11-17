@@ -16,7 +16,8 @@
 		"prestart": "npm run build:css",
 		"predev": "npm run build:css",
 		"test:flags": "node server.js --dev --test-flags",
-		"test:race": "node server.js --dev --test-sessions"
+		"test:race": "node server.js --dev --test-sessions",
+		"test:leaders": "node server.js --dev --test-leaders"
 	},
 	"repository": {
 		"type": "git",
