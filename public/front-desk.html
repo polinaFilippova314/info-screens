@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Info screens/front desk</title>
+    <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/front-desk.css" />
   </head>
 
-  <body class="front-desk-page">
+  <body class="app-theme front-desk-page">
   
     <div id="front-desk">
       <header class="desk-header">
@@ -36,8 +37,56 @@
           <div id="race-info-content"></div>
         </section>
       </main>
-      
     </div>
+    <section class="logo-gallery" aria-labelledby="logo-gallery-heading">
+      <div class="logo-gallery-heading">
+        <p>Identity explorations / 01–10</p>
+        <h2 id="logo-gallery-heading">Front desk logo concepts</h2>
+        <span>Ten directions for race operations</span>
+      </div>
+      <div class="logo-options">
+        <figure class="logo-option">
+          <figcaption>01 / Starting grid</figcaption>
+          <div class="logo-lockup"><span class="logo-check" aria-hidden="true"></span><div class="logo-wordmark">FRONT DESK<small>RACE OPERATIONS</small></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>02 / Apex</figcaption>
+          <div class="logo-lockup"><svg class="logo-mark" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor"/><path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)"/></svg><div class="logo-wordmark">FRONT DESK<small>AT THE HEART OF THE RACE</small></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>03 / Circuit</figcaption>
+          <div class="logo-lockup"><svg class="logo-mark" viewBox="0 0 80 80" aria-hidden="true"><path d="M24 13h30c15 0 20 16 11 27L43 66C32 78 12 70 12 55V28c0-9 4-15 12-15Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="M10 38h18" stroke="var(--color-accent)" stroke-width="9"/></svg><div class="logo-wordmark logo-wordmark-light">front desk<small>RACE OPERATIONS</small></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>04 / Fast forward</figcaption>
+          <div class="logo-lockup"><svg class="logo-mark" viewBox="0 0 80 80" aria-hidden="true"><path d="m5 18 26 22L5 62h20l26-22-26-22Z" fill="var(--color-accent)"/><path d="m35 18 26 22-26 22h20l26-22-26-22Z" fill="currentColor"/></svg><div class="logo-wordmark">FRONT<br>DESK<small>RACE OPERATIONS</small></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>05 / Paddock badge</figcaption>
+          <div class="logo-badge"><span class="logo-badge-top">RACE OPERATIONS</span><strong>FD<span> / </span>01</strong><span class="logo-badge-bottom">FRONT DESK</span></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>06 / Pit lane</figcaption>
+          <div class="logo-pit"><span aria-hidden="true">///</span><div class="logo-wordmark">FRONT DESK<small>CHECK IN. GEAR UP. GO.</small></div><i aria-hidden="true"></i></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>07 / Pole position</figcaption>
+          <div class="logo-lockup"><svg class="logo-mark" viewBox="0 0 80 80" aria-hidden="true"><path d="M18 69V13h44L48 31H18" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 13h13v18H30Z" fill="var(--color-accent)"/><path d="M8 69h32" stroke="var(--color-accent)" stroke-width="7"/></svg><div class="logo-wordmark">FRONT DESK<small>YOUR RACE STARTS HERE</small></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>08 / Timing line</figcaption>
+          <div class="logo-timing"><span>RACE OPS <b>● LIVE</b></span><strong>FRONT<span>:</span>DESK</strong><div aria-hidden="true"></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>09 / Monogram</figcaption>
+          <div class="logo-lockup"><svg class="logo-mark" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 64V16h29v10H19v10h15v10H19v18Z" fill="currentColor"/><path d="M43 16h13c25 0 25 48 0 48H43Zm11 10v28h3c11 0 11-28 0-28Z" fill="var(--color-accent)"/></svg><div class="logo-wordmark logo-wordmark-light">FRONT DESK<small>PRECISION IN EVERY SESSION</small></div></div>
+        </figure>
+        <figure class="logo-option">
+          <figcaption>10 / Finish line</figcaption>
+          <div class="logo-finish"><span class="logo-check" aria-hidden="true"></span><div class="logo-wordmark">FRONT DESK<small>RACE OPERATIONS / EST. 2026</small></div><span class="logo-check" aria-hidden="true"></span></div>
+        </figure>
+      </div>
+    </section>
   
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>

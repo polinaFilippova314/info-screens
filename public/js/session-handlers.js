@@ -40,20 +40,36 @@ function renderSessions(sessions, socket) {
 		const item = document.createElement("div");
 
 		const title = document.createElement("h2");
-		title.textContent = `Session ${index + 1} (${session.drivers.length}/8 drivers)`;
+		title.textContent = `Session ${index + 1} (`;
+		const count = document.createElement("span");
+		count.textContent = ` ${session.drivers.length} / 8 `;
+		count.className = "session-count";
+		title.append(count, " drivers)");
+
+		const manage = document.createElement("button");
+		manage.type = "button";
+		manage.id = `manage-session-${session.id}`;
+		manage.textContent = "Manage drivers";
+		manage.setAttribute(
+			"aria-label",
+			`Manage drivers for Session ${index + 1}`,
+		);
+		manage.setAttribute("aria-haspopup", "dialog");
+		manage.onclick = () => showDrivers(session, socket);
 
 		const del = document.createElement("button");
 		del.type = "button";
+		del.id = `delete-session-${session.id}`;
 		del.textContent = "Delete session";
-		del.onclick = (event) => {
-			event.stopPropagation();
+		del.setAttribute("aria-label", `Delete Session ${index + 1}`);
+		del.onclick = () => {
+			if (!window.confirm(`Delete Session ${index + 1} and all its drivers?`)) {
+				return;
+			}
 			deleteSession(socket, session.id);
 		};
 
-		item.append(title, del);
-		item.addEventListener("click", () => {
-			showDrivers(session, socket);
-		});
+		item.append(title, manage, del);
 
 		list.append(item);
 	}
@@ -90,6 +106,13 @@ function showDrivers(session, socket) {
 			const edit = document.createElement("button");
 			edit.textContent = "Edit";
 			edit.onclick = () => {
+				if (
+					!window.confirm(
+						`Rename "${driver.name}" (Car ${driver.car}) to "${input.value}"?`,
+					)
+				) {
+					return;
+				}
 				error.textContent = "";
 				socket.emit("driver:edit", session.id, driver.car, input.value, () => {
 					input.value = "";
@@ -100,6 +123,9 @@ function showDrivers(session, socket) {
 			const remove = document.createElement("button");
 			remove.textContent = "Delete";
 			remove.onclick = () => {
+				if (!window.confirm(`Delete "${driver.name}" (Car ${driver.car})?`)) {
+					return;
+				}
 				error.textContent = "";
 				socket.emit("driver:remove", session.id, driver.car, () => {
 					input.value = "";
