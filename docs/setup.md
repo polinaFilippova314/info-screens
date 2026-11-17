@@ -39,6 +39,19 @@ npx @biomejs/biome init
 
 ## Step 5: Access keys check
 
+Copy `.env.example` to `.env` once in the project root. The server loads it
+automatically (Node.js 22.15+), so exporting keys in each terminal is optional.
+Existing environment variables override `.env` values. The local `.env` file is
+ignored by Git and stays when switching branches; each branch needs the loader
+in `config.js` to use it.
+
+In PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+npm.cmd run dev
+```
+
 - Required env variables: `RECEPTIONIST_KEY`, `SAFETY_KEY`, `OBSERVER_KEY`
 - Checked in `config.js` before the server starts
 - The code loops over the key names and collects missing or empty ones
