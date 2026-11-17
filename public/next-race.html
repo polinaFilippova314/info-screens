@@ -4,10 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Info screens/Next race</title>
-    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/front-desk.css" />
   </head>
-  <body>
-    <h1>Next race</h1>
-    <!-- <script src="grow-and-shrink.js"></script> -->
+  <body class="app-theme front-desk-page">
+      
+    <div id="front-desk">
+      <header class="desk-header">
+        <div class="desk-brand">
+          <svg class="desk-brand-mark" viewBox="8 12 64 52" aria-hidden="true">
+            <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
+            <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
+          </svg>
+          <div>
+            <p>Race operations</p>
+            <h1>Next race</h1>
+          </div>
+        </div>
+      </header>
+      <main class="desk-panels">
+        <section id="active-session" aria-labelledby="active-session-heading">
+          <p id="active-session-status" role="status">No active session</p>
+          <div class="driver-columns" aria-hidden="true">
+            <span>Car</span>
+            <span>Driver</span>
+          </div>
+          <div id="active-drivers"></div>
+        </section>
+      </main>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/race-countdown.js"></script>
+    <script src="/js/new-race.js"></script>
+
   </body>
 </html>

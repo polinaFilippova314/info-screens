@@ -68,9 +68,9 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [x] Add/remove sessions
   - [x] Add/edit/remove drivers
 
-- [ ] **#6 Next Race page**
-  - [ ] Drivers and cars of the next session
-  - [ ] "Proceed to the paddock" message after the session is ended
+- [x] **#6 Next Race page**
+  - [x] Drivers and cars of the next session
+  - [x] "Proceed to the paddock" message after the session is ended
 
 - [ ] **#7 Lap counting logic (server)**
   - [ ] First crossing starts lap 1, every crossing increments the lap
