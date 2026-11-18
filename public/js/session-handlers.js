@@ -2,7 +2,6 @@ Authentication("front-desk", "Front desk access", (socket) => {
 	// It listens for the "state" event from the server, which contains the current state of the sessions and race.
 	// When the state is received, it calls renderSessions and renderActiveSession to update the UI.
 	socket.on("state", (state) => {
-		// remove late
 		renderSessions(state.sessions, socket);
 		renderActiveSession(state.race);
 	});

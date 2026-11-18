@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Info screens/front desk</title>
     <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/front-desk.css" />
   </head>
 
-  <body class="app-theme front-desk-page">
+  <body class="app-theme front-desk-page min-h-screen p-8 max-[600px]:p-3 [&_button]:min-h-11 [&_button]:rounded [&_button]:border [&_button]:border-panel-border [&_button]:bg-surface-raised [&_button]:px-3.5 [&_button]:py-2.5 [&_button]:text-xs [&_button]:font-bold [&_button]:text-content [&_button]:cursor-pointer [&_button]:transition-[background,border-color] [&_button]:duration-150 [&_button:hover]:border-content-muted [&_button:hover]:bg-surface-hover [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-highlight [&_button:focus-visible]:outline-offset-[3px] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-highlight [&_input:focus-visible]:outline-offset-[3px] motion-reduce:[&_button]:transition-none [&_dialog]:w-[min(640px,calc(100%_-_32px))] [&_dialog]:max-h-[calc(100dvh_-_32px)] [&_dialog]:overflow-auto [&_dialog]:rounded-br-2xl [&_dialog]:border [&_dialog]:border-panel-border [&_dialog]:border-t-4 [&_dialog]:border-t-accent [&_dialog]:bg-surface [&_dialog]:p-6 [&_dialog]:text-content [&_dialog]:shadow-[0_24px_80px_var(--color-panel-shadow)] [&_dialog[open]]:grid [&_dialog[open]]:gap-4 [&_dialog::backdrop]:bg-overlay [&_dialog_input]:min-h-11 [&_dialog_input]:w-full [&_dialog_input]:min-w-0 [&_dialog_input]:rounded [&_dialog_input]:border [&_dialog_input]:border-panel-border [&_dialog_input]:bg-page [&_dialog_input]:px-3.5 [&_dialog_input]:py-2.5 [&_dialog_input]:[font:inherit] [&_dialog_input]:text-content [&_dialog_h2]:m-0 [&_dialog_h2]:text-[22px] [&_dialog_h2]:italic [&_dialog_form]:grid [&_dialog_form]:gap-3 [&_dialog>div]:grid [&_dialog>div]:gap-3 [&_dialog>p]:m-0 [&_dialog>p]:border-l-[3px] [&_dialog>p]:border-accent [&_dialog>p]:bg-error-surface [&_dialog>p]:p-3 [&_dialog>p]:text-content [&_dialog>p]:[overflow-wrap:anywhere] [&_dialog_form>p]:m-0 [&_dialog_form>p]:border-l-[3px] [&_dialog_form>p]:border-accent [&_dialog_form>p]:bg-error-surface [&_dialog_form>p]:p-3 [&_dialog_form>p]:text-content [&_dialog_form>p]:[overflow-wrap:anywhere] [&_dialog>p:empty]:hidden [&_dialog_form>p:empty]:hidden [&_dialog>div>p]:m-0 [&_dialog>div>p]:flex [&_dialog>div>p]:flex-wrap [&_dialog>div>p]:items-center [&_dialog>div>p]:gap-3 [&_dialog>div>p]:border-l-[3px] [&_dialog>div>p]:border-panel-border [&_dialog>div>p]:bg-surface-raised [&_dialog>div>p]:p-3 [&_dialog>div>p]:[overflow-wrap:anywhere] [&_dialog>div>p>button:first-of-type]:ml-auto">
   
-    <div id="front-desk">
-      <header class="desk-header">
-        <div class="desk-brand">
-          <svg class="desk-brand-mark" viewBox="8 12 64 52" aria-hidden="true">
+    <div id="front-desk" class="mx-auto grid min-h-[calc(100vh_-_64px)] max-w-[1400px] grid-rows-[auto_1fr] gap-6 max-[600px]:min-h-[calc(100vh_-_24px)] max-[600px]:gap-4">
+      <header class="desk-header flex flex-wrap items-center justify-between gap-5 rounded-br-2xl border border-panel-border border-t-4 border-t-accent px-7 py-6 max-[600px]:p-5 bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px] [&_h1]:m-0 [&_h1]:text-[clamp(28px,4vw,42px)] [&_h1]:leading-none [&_h1]:font-extrabold [&_h1]:italic [&_h1]:tracking-[-0.04em] [&_h1]:uppercase [&_p]:mt-0 [&_p]:mb-2 [&_p]:text-[11px] [&_p]:leading-[1.2] [&_p]:font-bold [&_p]:tracking-[0.2em] [&_p]:text-content-muted [&_p]:uppercase">
+        <div class="desk-brand flex items-center gap-4">
+          <svg class="desk-brand-mark block h-auto w-[clamp(40px,6vw,56px)] shrink-0" viewBox="8 12 64 52" aria-hidden="true">
             <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
             <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
           </svg>
@@ -22,25 +21,25 @@
             <h1>Front desk</h1>
           </div>
         </div>
-        <button type="button" id="new-session">+ new session</button>
+        <button type="button" id="new-session" class="[&&]:border-accent [&&]:bg-accent [&&]:px-5 uppercase [&&]:hover:border-accent-hover [&&]:hover:bg-accent-hover">+ new session</button>
       </header>
-      <main class="desk-panels">
-        <section id="upcoming-sessions" aria-labelledby="upcoming-heading">
-          <h2 id="upcoming-heading">Upcoming sessions</h2>
-          <div id="session-list"></div>
+      <main class="desk-panels grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] grid-rows-[auto_minmax(180px,1fr)] [grid-template-areas:'queue_current'_'queue_info'] content-start gap-6 max-[800px]:grid-cols-1 max-[800px]:grid-rows-[auto] max-[800px]:[grid-template-areas:'queue'_'current'_'info']">
+        <section id="upcoming-sessions" aria-labelledby="upcoming-heading" class="min-w-0 overflow-hidden rounded-br-[14px] border border-panel-border bg-surface [grid-area:queue]">
+          <h2 id="upcoming-heading" class="m-0 flex items-center gap-3 border-b border-panel-border p-5 text-sm font-bold tracking-[0.1em] uppercase before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-[''] bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px]">Upcoming sessions</h2>
+          <div id="session-list" class="grid content-start gap-2.5 min-h-[min(360px,65dvh)] max-h-[min(760px,65dvh)] overflow-y-auto [scrollbar-gutter:stable] [scrollbar-color:var(--color-panel-border)_var(--color-surface)] p-4 max-[600px]:p-3 [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-3 [&>div]:min-h-[88px] [&>div]:p-4 [&>div]:border [&>div]:border-panel-border [&>div]:border-l-[3px] [&>div]:border-l-accent [&>div]:rounded-br-lg [&>div]:bg-surface-raised [&_h2]:m-0 [&_h2]:flex-[1_1_180px] [&_h2]:text-base [&_h2]:font-semibold [&_h2]:[overflow-wrap:anywhere] [&_.session-count]:text-highlight"></div>
         </section>
-        <section id="active-session" aria-labelledby="active-session-heading">
-          <h2 id="active-session-heading">Current session</h2>
-          <p id="active-session-status" role="status">No active session</p>
-          <div class="driver-columns" aria-hidden="true">
+        <section id="active-session" aria-labelledby="active-session-heading" class="min-w-0 overflow-hidden rounded-br-[14px] border border-panel-border bg-surface [grid-area:current]">
+          <h2 id="active-session-heading" class="m-0 flex items-center gap-3 border-b border-panel-border p-5 text-sm font-bold tracking-[0.1em] uppercase before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-[''] bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px]">Current session</h2>
+          <p id="active-session-status" role="status" class="m-0 font-semibold px-5 py-4 text-[13px] text-content">No active session</p>
+          <div class="driver-columns grid border-y border-panel-border bg-page font-bold uppercase text-content-muted grid-cols-[80px_minmax(0,1fr)] gap-3 px-5 py-3 text-[11px] tracking-[0.12em]" aria-hidden="true">
             <span>Car</span>
             <span>Driver</span>
           </div>
-          <div id="active-drivers"></div>
+          <div id="active-drivers" class="grid [&>p]:m-0 [&>p]:grid [&>p]:min-h-[52px] [&>p]:grid-cols-[80px_minmax(0,1fr)] [&>p]:items-center [&>p]:gap-3 [&>p]:border-b [&>p]:border-panel-border [&>p]:px-5 [&>p]:py-3 [&>p]:[overflow-wrap:anywhere] [&>p:nth-child(even)]:bg-surface-raised [&>p>span:first-child]:font-timing [&>p>span:first-child]:font-bold [&>p>span:first-child]:text-highlight [&>p>span:first-child]:text-[13px]"></div>
         </section>
-        <section id="race-info" aria-labelledby="race-info-heading">
-          <h2 id="race-info-heading">Race info</h2>
-          <div id="race-info-content"></div>
+        <section id="race-info" aria-labelledby="race-info-heading" class="min-w-0 overflow-hidden rounded-br-[14px] border border-panel-border bg-surface [grid-area:info]">
+          <h2 id="race-info-heading" class="m-0 flex items-center gap-3 border-b border-panel-border p-5 text-sm font-bold tracking-[0.1em] uppercase before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-[''] bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px]">Race info</h2>
+          <div id="race-info-content" class="min-h-40"></div>
         </section>
       </main>
     </div>

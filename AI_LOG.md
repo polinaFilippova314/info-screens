@@ -41,8 +41,14 @@ Each entry is committed together with the code it describes.
 
 ## Alia
 
-### A1.
+### A1. Next race page
 
-- **Asked:**
-- **Kept:**
-- **Changed or rejected:**
+- **Asked:** Reviewed my next-race code, explained Socket.IO events and shared JavaScript functions, and requested styling.
+- **Kept:** Displaying the first upcoming session, a shared time-formatting helper, and AI-generated page styling.
+- **Changed or rejected:** Removed race actions from the display page, kept test sessions as explicit objects, and fixed issues based on the review.
+
+### A2. Tailwind styling update
+
+- **Asked:** Convert Front desk and Next race styling to Tailwind without changing functionality.
+- **Kept:** Tailwind utility classes, removal of the separate page stylesheets, and larger timer text.
+- **Changed or rejected:** Requested existing Tailwind utilities instead of unnecessary custom values, and adjusted the timer to text-lg md:text-xl.

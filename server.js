@@ -7,11 +7,13 @@ import {
 	RACE_DURATION_MS,
 	testFlag,
 	testLeaders,
+	testNewRace,
 	testSessions,
 } from "./config.js";
 //import of test file
 import { cycleMode } from "./dev/cycle-modes.js";
 import { addTestLeaders } from "./dev/test-leaders.js";
+import { addTestNewRace } from "./dev/test-newRace.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
 import { registerRaceHandlers } from "./src/race.js";
@@ -43,10 +45,14 @@ if (testFlag) {
 	cycleMode(io);
 }
 if (testSessions) {
-	addTestSessions(io);
+	addTestSessions();
 }
 if (testLeaders) {
 	addTestLeaders();
+}
+if (testNewRace) {
+	console.log("test new race");
+	addTestNewRace(io);
 }
 //for all users
 io.on("connection", (socket) => {
