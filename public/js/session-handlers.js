@@ -1,12 +1,42 @@
 Authentication("front-desk", "Front desk access", (socket) => {
+	// It listens for the "state" event from the server, which contains the current state of the sessions and race.
+	// When the state is received, it calls renderSessions and renderActiveSession to update the UI.
 	socket.on("state", (state) => {
+		// remove late
 		renderSessions(state.sessions, socket);
+		renderActiveSession(state.race);
 	});
 
 	document.getElementById("new-session").onclick = () => {
 		createNewSession(socket);
 	};
 });
+
+// this renders the list of active sessions and the active session status on the front desk page.
+function renderActiveSession(race) {
+	const status = document.getElementById("active-session-status");
+	const list = document.getElementById("active-drivers");
+	list.replaceChildren();
+
+	if (!race || race.status === "ended") {
+		status.textContent = "No active session";
+		return;
+	}
+
+	status.textContent =
+		race.status === "running" ? "On track" : "Returning to pits";
+
+	for (const driver of race.session.drivers) {
+		const row = document.createElement("p");
+		const car = document.createElement("span");
+		car.textContent = `Car ${driver.car}`;
+		const name = document.createElement("span");
+		name.textContent = driver.name;
+		row.append(car, name);
+		list.append(row);
+	}
+}
+
 function renderSessions(sessions, socket) {
 	const list = document.getElementById("session-list");
 	list.replaceChildren();
@@ -15,30 +45,50 @@ function renderSessions(sessions, socket) {
 		const item = document.createElement("div");
 
 		const title = document.createElement("h2");
-		title.textContent = `Session ${index + 1} (${session.drivers.length}/8 drivers)`;
+		title.textContent = `Session ${index + 1} (`;
+		const count = document.createElement("span");
+		count.textContent = ` ${session.drivers.length} / 8 `;
+		count.className = "session-count";
+		title.append(count, " drivers)");
+
+		const manage = document.createElement("button");
+		manage.type = "button";
+		manage.id = `manage-session-${session.id}`;
+		manage.textContent = "Manage drivers";
+		manage.setAttribute(
+			"aria-label",
+			`Manage drivers for Session ${index + 1}`,
+		);
+		manage.setAttribute("aria-haspopup", "dialog");
+		manage.onclick = () => showDrivers(session, socket);
 
 		const del = document.createElement("button");
 		del.type = "button";
+		del.id = `delete-session-${session.id}`;
 		del.textContent = "Delete session";
-		del.onclick = (event) => {
-			event.stopPropagation();
+		del.setAttribute("aria-label", `Delete Session ${index + 1}`);
+		del.onclick = () => {
+			if (!window.confirm(`Delete Session ${index + 1} and all its drivers?`)) {
+				return;
+			}
 			deleteSession(socket, session.id);
 		};
 
-		item.append(title, del);
-		item.addEventListener("click", () => {
-			showDrivers(session, socket);
-		});
+		item.append(title, manage, del);
 
 		list.append(item);
 	}
 }
 
+// list the drivers in a session and allow adding, editing, and removing drivers.
+// It creates a dialog with an input field for the driver's name, a button to add the driver, and a list of existing drivers with edit and delete buttons.
+// It listens for state updates from the server to keep the list current.
 function showDrivers(session, socket) {
 	const dialog = document.createElement("dialog");
 	const input = document.createElement("input");
 	const addBtn = document.createElement("button");
 	const error = document.createElement("p");
+	error.setAttribute("role", "alert");
 	function showError({ message }) {
 		error.textContent = message;
 	}
@@ -64,6 +114,13 @@ function showDrivers(session, socket) {
 			const edit = document.createElement("button");
 			edit.textContent = "Edit";
 			edit.onclick = () => {
+				if (
+					!window.confirm(
+						`Rename "${driver.name}" (Car ${driver.car}) to "${input.value}"?`,
+					)
+				) {
+					return;
+				}
 				error.textContent = "";
 				socket.emit("driver:edit", session.id, driver.car, input.value, () => {
 					input.value = "";
@@ -74,6 +131,9 @@ function showDrivers(session, socket) {
 			const remove = document.createElement("button");
 			remove.textContent = "Delete";
 			remove.onclick = () => {
+				if (!window.confirm(`Delete "${driver.name}" (Car ${driver.car})?`)) {
+					return;
+				}
 				error.textContent = "";
 				socket.emit("driver:remove", session.id, driver.car, () => {
 					input.value = "";

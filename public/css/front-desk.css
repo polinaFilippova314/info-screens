@@ -1,0 +1,368 @@
+/* Shared palette and base styles are built from styles/input.css. */
+.front-desk-page {
+	min-height: 100vh;
+	padding: 32px;
+}
+
+#front-desk {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: 24px;
+	max-width: 1400px;
+	min-height: calc(100vh - 64px);
+	margin: 0 auto;
+}
+
+.desk-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 24px 28px;
+	border: 1px solid var(--color-panel-border);
+	border-top: 4px solid var(--color-accent);
+	border-radius: 0 0 16px 0;
+	background: var(--color-surface);
+}
+
+.desk-brand {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.desk-brand-mark {
+	display: block;
+	width: clamp(40px, 6vw, 56px);
+	height: auto;
+	flex-shrink: 0;
+}
+
+.desk-header p {
+	line-height: 1.2;
+	margin: 0 0 8px;
+	color: var(--color-content-muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.desk-header h1 {
+	line-height: 1;
+	margin: 0;
+	font-size: clamp(28px, 4vw, 42px);
+	font-style: italic;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	text-transform: uppercase;
+}
+
+.desk-panels {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	grid-template-rows: auto minmax(180px, 1fr);
+	grid-template-areas: "queue current" "queue info";
+	align-content: start;
+	gap: 24px;
+}
+
+.desk-panels > section {
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--color-panel-border);
+	border-radius: 0 0 14px 0;
+	background: var(--color-surface);
+}
+
+/* Keep the chequered-flag texture on headers, above the session content. */
+.desk-header,
+.desk-panels > section > h2 {
+	background-color: var(--color-surface);
+	background-image:
+		linear-gradient(115deg, var(--color-surface), transparent),
+		repeating-conic-gradient(
+			rgb(255 255 255 / 4%) 0% 25%,
+			rgb(0 0 0 / 9%) 0% 50%
+		);
+	background-size:
+		100% 100%,
+		48px 48px;
+}
+
+.desk-panels > section > h2 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 20px;
+	border-bottom: 1px solid var(--color-panel-border);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.desk-panels > section > h2::before {
+	content: "";
+	width: 5px;
+	height: 18px;
+	flex-shrink: 0;
+	background: var(--color-accent);
+	transform: skew(-15deg);
+}
+
+.driver-columns {
+	display: grid;
+	grid-template-columns: 80px minmax(0, 1fr);
+	gap: 12px;
+	padding: 12px 20px;
+	border-block: 1px solid var(--color-panel-border);
+	background: var(--color-page);
+	color: var(--color-content-muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.front-desk-page button,
+.front-desk-page input {
+	min-height: 44px;
+	padding: 10px 14px;
+	font: inherit;
+}
+
+.front-desk-page button {
+	border: 1px solid var(--color-panel-border);
+	border-radius: 4px;
+	background: var(--color-surface-raised);
+	color: var(--color-content);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	transition:
+		background 150ms ease,
+		border-color 150ms ease;
+}
+
+.front-desk-page button:hover {
+	border-color: var(--color-content-muted);
+	background: var(--color-surface-hover);
+}
+
+.front-desk-page button:focus-visible,
+.front-desk-page input:focus-visible {
+	outline: 2px solid var(--color-highlight);
+	outline-offset: 3px;
+}
+
+/* Access-key and driver-management dialogs share the panel palette. */
+.front-desk-page dialog {
+	width: min(640px, calc(100% - 32px));
+	max-height: calc(100dvh - 32px);
+	overflow: auto;
+	padding: 24px;
+	border: 1px solid var(--color-panel-border);
+	border-top: 4px solid var(--color-accent);
+	border-radius: 0 0 16px 0;
+	background: var(--color-surface);
+	color: var(--color-content);
+	box-shadow: 0 24px 80px var(--color-panel-shadow);
+}
+
+.front-desk-page dialog[open] {
+	display: grid;
+	gap: 16px;
+}
+
+.front-desk-page dialog::backdrop {
+	background: var(--color-overlay);
+}
+
+.front-desk-page dialog input {
+	width: 100%;
+	min-width: 0;
+	border: 1px solid var(--color-panel-border);
+	border-radius: 4px;
+	background: var(--color-page);
+	color: var(--color-content);
+}
+
+.front-desk-page dialog h2 {
+	margin: 0;
+	font-size: 22px;
+	font-style: italic;
+}
+
+.front-desk-page dialog form,
+.front-desk-page dialog > div {
+	display: grid;
+	gap: 12px;
+}
+
+.front-desk-page dialog > p,
+.front-desk-page dialog form > p {
+	margin: 0;
+	padding: 12px;
+	border-left: 3px solid var(--color-accent);
+	background: var(--color-error-surface);
+	color: var(--color-content);
+	overflow-wrap: anywhere;
+}
+
+.front-desk-page dialog > p:empty,
+.front-desk-page dialog form > p:empty {
+	display: none;
+}
+
+.front-desk-page dialog > div > p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 12px;
+	border-left: 3px solid var(--color-panel-border);
+	background: var(--color-surface-raised);
+	overflow-wrap: anywhere;
+}
+
+.front-desk-page dialog > div > p > button:first-of-type {
+	margin-left: auto;
+}
+
+#new-session {
+	padding-inline: 20px;
+	border-color: var(--color-accent);
+	background: var(--color-accent);
+	text-transform: uppercase;
+}
+
+#new-session:hover {
+	border-color: var(--color-accent-hover);
+	background: var(--color-accent-hover);
+}
+
+#active-session {
+	grid-area: current;
+}
+
+#active-session-status {
+	margin: 0;
+	padding: 16px 20px;
+	color: var(--color-content);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+#active-drivers {
+	display: grid;
+}
+
+#active-drivers > p {
+	display: grid;
+	grid-template-columns: 80px minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+	min-height: 52px;
+	margin: 0;
+	padding: 12px 20px;
+	border-bottom: 1px solid var(--color-panel-border);
+	overflow-wrap: anywhere;
+}
+
+#active-drivers > p:nth-child(even) {
+	background: var(--color-surface-raised);
+}
+
+#active-drivers > p > span:first-child {
+	color: var(--color-highlight);
+	font-family: var(--font-timing);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+#upcoming-sessions {
+	grid-area: queue;
+}
+
+#session-list {
+	display: grid;
+	align-content: start;
+	gap: 10px;
+	min-height: min(360px, 65dvh);
+	max-height: min(760px, 65dvh);
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+	scrollbar-color: var(--color-panel-border) var(--color-surface);
+	padding: 16px;
+}
+
+#session-list > div {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 88px;
+	padding: 16px;
+	border: 1px solid var(--color-panel-border);
+	border-left: 3px solid var(--color-accent);
+	border-radius: 0 0 8px 0;
+	background: var(--color-surface-raised);
+}
+
+#session-list h2 {
+	margin: 0;
+	flex: 1 1 180px;
+	font-size: 16px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+#session-list .session-count {
+	color: var(--color-highlight);
+}
+
+#race-info {
+	grid-area: info;
+}
+
+#race-info-content {
+	min-height: 160px;
+}
+
+@media (max-width: 800px) {
+	.desk-panels {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+		grid-template-areas: "queue" "current" "info";
+	}
+}
+
+@media (max-width: 600px) {
+	.front-desk-page {
+		padding: 12px;
+	}
+
+	#front-desk {
+		min-height: calc(100vh - 24px);
+		gap: 16px;
+	}
+
+	.desk-header {
+		padding: 20px;
+	}
+
+	#session-list {
+		padding: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.front-desk-page button {
+		transition: none;
+	}
+}

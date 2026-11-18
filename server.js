@@ -43,7 +43,7 @@ if (testFlag) {
 	cycleMode(io);
 }
 if (testSessions) {
-	addTestSessions();
+	addTestSessions(io);
 }
 if (testLeaders) {
 	addTestLeaders();

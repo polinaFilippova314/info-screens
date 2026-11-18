@@ -1,5 +1,39 @@
 @import "tailwindcss";
 
+/* Shared panel colors. Static keeps tokens available to page stylesheets too. */
+@theme static {
+	--color-page: #202632;
+	--color-surface: #2b3342;
+	--color-surface-raised: #354052;
+	--color-surface-hover: #414e63;
+	--color-panel-border: #657187;
+	--color-content: #f4f5f7;
+	--color-content-muted: #c2cbd9;
+	--color-accent: #ff343f;
+	--color-accent-hover: #d92530;
+	--color-highlight: #b9f55b;
+	--color-error-surface: #51313b;
+	--color-overlay: rgb(15 20 30 / 55%);
+	--color-panel-shadow: rgb(0 0 0 / 22%);
+	--font-race: "Bahnschrift", "Arial Narrow", Arial, sans-serif;
+	--font-timing: Consolas, monospace;
+}
+
+@layer base {
+	/* Restore native dialog centering after Tailwind resets all margins. */
+	dialog {
+		margin: auto;
+	}
+
+	/* Opt in on panel pages; flag and countdown screens keep their own colors. */
+	.app-theme {
+		color-scheme: dark;
+		background: var(--color-page);
+		color: var(--color-content);
+		font-family: var(--font-race);
+	}
+}
+
 /* styles for race flags squares */
 .chequered {
 	background-image: repeating-conic-gradient(#000 0% 25%, #fff 0% 50%);
