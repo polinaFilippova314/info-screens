@@ -5,15 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Info screens/Next race</title>
     <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/front-desk.css" />
-    <link rel="stylesheet" href="/css/next-race.css" />
   </head>
-  <body class="app-theme front-desk-page next-race-page">
+  <body class="app-theme front-desk-page next-race-page min-h-screen p-8 max-[600px]:p-3 [&_button]:min-h-11 [&_button]:rounded [&_button]:border [&_button]:border-panel-border [&_button]:bg-surface-raised [&_button]:px-3.5 [&_button]:py-2.5 [&_button]:text-xs [&_button]:font-bold [&_button]:text-content [&_button]:cursor-pointer [&_button]:transition-[background,border-color] [&_button]:duration-150 [&_button:hover]:border-content-muted [&_button:hover]:bg-surface-hover [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-highlight [&_button:focus-visible]:outline-offset-[3px] [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-highlight [&_input:focus-visible]:outline-offset-[3px] motion-reduce:[&_button]:transition-none [&_dialog]:w-[min(640px,calc(100%_-_32px))] [&_dialog]:max-h-[calc(100dvh_-_32px)] [&_dialog]:overflow-auto [&_dialog]:rounded-br-2xl [&_dialog]:border [&_dialog]:border-panel-border [&_dialog]:border-t-4 [&_dialog]:border-t-accent [&_dialog]:bg-surface [&_dialog]:p-6 [&_dialog]:text-content [&_dialog]:shadow-[0_24px_80px_var(--color-panel-shadow)] [&_dialog[open]]:grid [&_dialog[open]]:gap-4 [&_dialog::backdrop]:bg-overlay [&_dialog_input]:min-h-11 [&_dialog_input]:w-full [&_dialog_input]:min-w-0 [&_dialog_input]:rounded [&_dialog_input]:border [&_dialog_input]:border-panel-border [&_dialog_input]:bg-page [&_dialog_input]:px-3.5 [&_dialog_input]:py-2.5 [&_dialog_input]:[font:inherit] [&_dialog_input]:text-content [&_dialog_h2]:m-0 [&_dialog_h2]:text-[22px] [&_dialog_h2]:italic [&_dialog_form]:grid [&_dialog_form]:gap-3 [&_dialog>div]:grid [&_dialog>div]:gap-3 [&_dialog>p]:m-0 [&_dialog>p]:border-l-[3px] [&_dialog>p]:border-accent [&_dialog>p]:bg-error-surface [&_dialog>p]:p-3 [&_dialog>p]:text-content [&_dialog>p]:[overflow-wrap:anywhere] [&_dialog_form>p]:m-0 [&_dialog_form>p]:border-l-[3px] [&_dialog_form>p]:border-accent [&_dialog_form>p]:bg-error-surface [&_dialog_form>p]:p-3 [&_dialog_form>p]:text-content [&_dialog_form>p]:[overflow-wrap:anywhere] [&_dialog>p:empty]:hidden [&_dialog_form>p:empty]:hidden [&_dialog>div>p]:m-0 [&_dialog>div>p]:flex [&_dialog>div>p]:flex-wrap [&_dialog>div>p]:items-center [&_dialog>div>p]:gap-3 [&_dialog>div>p]:border-l-[3px] [&_dialog>div>p]:border-panel-border [&_dialog>div>p]:bg-surface-raised [&_dialog>div>p]:p-3 [&_dialog>div>p]:[overflow-wrap:anywhere] [&_dialog>div>p>button:first-of-type]:ml-auto">
       
-    <div id="front-desk">
-      <header class="desk-header">
-        <div class="desk-brand">
-          <svg class="desk-brand-mark" viewBox="8 12 64 52" aria-hidden="true">
+    <div id="front-desk" class="mx-auto grid min-h-[calc(100vh_-_64px)] max-w-[1400px] grid-rows-[auto_1fr_auto] gap-6 max-[600px]:min-h-[calc(100vh_-_24px)] max-[600px]:gap-4">
+      <header class="desk-header flex flex-wrap items-center justify-between gap-5 rounded-br-2xl border border-panel-border border-t-4 border-t-accent px-7 py-6 max-[600px]:p-5 bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px] [&_h1]:m-0 [&_h1]:text-[clamp(28px,4vw,42px)] [&_h1]:leading-none [&_h1]:font-extrabold [&_h1]:italic [&_h1]:tracking-[-0.04em] [&_h1]:uppercase [&_p]:mt-0 [&_p]:mb-2 [&_p]:text-[11px] [&_p]:leading-[1.2] [&_p]:font-bold [&_p]:tracking-[0.2em] [&_p]:text-content-muted [&_p]:uppercase">
+        <div class="desk-brand flex items-center gap-4">
+          <svg class="desk-brand-mark block h-auto w-[clamp(40px,6vw,56px)] shrink-0" viewBox="8 12 64 52" aria-hidden="true">
             <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
             <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
           </svg>
@@ -23,20 +21,20 @@
           </div>
         </div>
       </header>
-      <main class="desk-panels">
-        <section id="active-session" aria-labelledby="active-session-heading">
-          <div class="next-race-heading">
+      <main class="desk-panels block">
+        <section id="active-session" aria-labelledby="active-session-heading" class="min-w-0 overflow-hidden rounded-br-[14px] border border-panel-border bg-surface min-h-full border-t-[3px] border-t-accent">
+          <div class="next-race-heading flex flex-wrap items-center justify-between gap-5 px-8 py-7 max-[600px]:px-5 max-[600px]:py-6 [&_h2]:text-[clamp(24px,3vw,40px)] [&_h2]:font-extrabold [&_h2]:leading-[1.15]">
             <div>
-              <p class="next-race-eyebrow">Up next / Driver lineup</p>
+              <p class="next-race-eyebrow mb-2 text-[11px] font-bold tracking-[0.16em] text-content-muted uppercase">Up next / Driver lineup</p>
               <h2 id="active-session-heading">Get ready to race.</h2>
             </div>
-            <p id="active-session-status" role="status">Waiting for sessions</p>
+            <p id="active-session-status" role="status" class="m-0 font-semibold rounded border border-panel-border bg-page px-4 py-3 font-timing text-lg md:text-xl text-content">Waiting for sessions</p>
           </div>
-          <div class="driver-columns" aria-hidden="true">
+          <div class="driver-columns grid border-y border-panel-border bg-page font-bold uppercase text-content-muted grid-cols-[clamp(100px,15vw,180px)_minmax(0,1fr)] gap-6 px-8 py-4 text-xs tracking-[0.16em] max-[600px]:grid-cols-[90px_minmax(0,1fr)] max-[600px]:gap-3 max-[600px]:px-5" aria-hidden="true">
             <span>Car</span>
             <span>Driver</span>
           </div>
-          <div id="active-drivers"></div>
+          <div id="active-drivers" class="grid [&>p]:m-0 [&>p]:grid [&>p]:min-h-[76px] [&>p]:grid-cols-[clamp(100px,15vw,180px)_minmax(0,1fr)] [&>p]:items-center [&>p]:gap-6 [&>p]:border-b [&>p]:border-panel-border [&>p]:px-8 [&>p]:py-[18px] [&>p]:text-[clamp(20px,2.5vw,32px)] [&>p]:font-semibold [&>p]:[overflow-wrap:anywhere] [&>p:nth-child(even)]:bg-surface-raised [&>p>span:first-child]:font-timing [&>p>span:first-child]:font-bold [&>p>span:first-child]:text-highlight [&>p>span:first-child]:text-[clamp(16px,2vw,24px)] max-[600px]:[&>p]:grid-cols-[90px_minmax(0,1fr)] max-[600px]:[&>p]:gap-3 max-[600px]:[&>p]:px-5"></div>
           
         </section>
 
