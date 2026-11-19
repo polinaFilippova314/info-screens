@@ -120,9 +120,9 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
 
 ### Together (end)
 
-- [ ] **#16 Expose to the internet**
-  - [ ] Set up ngrok (or similar)
-  - [ ] Test pages from a phone on another network
+- [x] **#16 Expose to the internet**
+  - [x] Set up ngrok (or similar)
+  - [x] Test pages from a phone on another network
 
 - [ ] **#17 README + user guide**
   - [ ] How to start the server (env variables)

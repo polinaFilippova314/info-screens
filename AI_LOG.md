@@ -37,6 +37,30 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI created styles
 - **Changed or rejected:** I copypasted styles, but only after i changes html and js for this styles.
 
+### P5. Planning the issue of persist data
+
+- **Asked:** I wrote my plan of subtasks to ai
+- **Kept:** AI corrected my grammar and wrote what else i should keep in mind.
+- **Changed or rejected:** -
+
+### P6. Loadstate func
+
+- **Asked:** Asked to check he func loadState
+- **Kept:** AI corrected my grammar and wrote more understandable error messages, aslo gave me tips how to optimise the code
+- **Changed or rejected:** -
+
+### P7. Race.md
+
+- **Asked:** Asked to write a sumup about persist data
+- **Kept:** AI wrote and i added it.
+- **Changed or rejected:** -
+
+### P8. Styles
+
+- **Asked:** Asked to write styles as on front desk
+- **Kept:** AI wrote it.
+- **Changed or rejected:** -
+
 ---
 
 ## Alia

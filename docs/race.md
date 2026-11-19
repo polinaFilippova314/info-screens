@@ -212,3 +212,100 @@ in the `/race-control` namespace. Everything that uses the socket is inside that
   items made with `createElement` + `textContent` (never `innerHTML` with names — XSS)
 - `action:error` is shown in `#error` and cleared with `setTimeout` after a few seconds
 - Mobile first: big buttons, mode buttons in a 2×2 grid, colours like the flags
+
+# Persistence
+
+The server saves the system state to a file and loads it after a restart.
+Upcoming sessions are not lost, and a running race continues.
+
+## Where the data is
+
+- File: `data/state.json` (in the project root)
+- The `data/` folder is in `.gitignore` — saved state is never committed
+- The path is built with `path.join(import.meta.dirname, "..", "data", ...)`,
+  so the file is always in the project folder, no matter where the server is started from
+
+The file contains the `state` object: `sessions`, `race` and `mode`.
+`remainingMs` is **not** saved: it is calculated from `race.endsAt` every time the state is sent.
+
+## Saving
+
+`saveState()` in `src/state.js` is called inside `broadcastState()`.
+Every change (from race handlers and front-desk handlers) already calls `broadcastState()`,
+so no change can be missed.
+
+### Only real changes are written
+
+During a race `broadcastState()` runs every second, but the state itself doesn't change on timer ticks.
+`saveState()` turns the state into a JSON string and compares it with the last saved string
+(`lastSavedJson`). If they are the same, nothing is written.
+
+### Safe write
+
+Writing directly to `state.json` first empties the file. If the server stops in the middle,
+the file can be empty or half written.
+
+So the state is written in two steps:
+
+1. write the JSON to a temporary file, `state.json.tmp`
+2. rename it to `state.json` (`renameSync`)
+
+Renaming is atomic: the file on disk is always either the old complete version
+or the new complete version. Both files are in the same folder, which is needed for this.
+
+## Loading
+
+`loadState()` is called in `server.js` before the server starts listening
+and before the test flags.
+
+- The file is read (`readFileSync`) and parsed (`JSON.parse`) inside `try/catch`
+- The loaded values are copied **into** the existing `state` object field by field.
+  `state` can't be replaced, because other files import the same object
+- Missing fields keep their default value (`loadedState.sessions ?? state.sessions`)
+
+| Situation                                          | Result                                              |
+| -------------------------------------------------- | --------------------------------------------------- |
+| no file yet (first start), `err.code === "ENOENT"` | message, starts with an empty state                 |
+| broken file (`JSON.parse` fails) or other error    | error message, starts with an empty state, no crash |
+
+## Resuming the race
+
+`resumeRace(io)` in `src/race.js` is called in `server.js` right after `loadState()`.
+
+The race timer runs with `setInterval`, which doesn't survive a restart.
+Because we store `race.endsAt` (the moment the race ends), not the remaining time,
+the timer can continue from the right place:
+
+| Saved race                                                 | After restart                              |
+| ---------------------------------------------------------- | ------------------------------------------ |
+| no race, or status `finished` / `ended`                    | nothing to do                              |
+| status `running`, `endsAt` not reached yet                 | `startTimer(io)` — the countdown continues |
+| status `running`, `endsAt` passed while the server was off | `finishRace(io)` — chequered flag          |
+
+`startTimer(io)` is the same function used by `race:start`, so the timer works the same way
+after a restart as after a normal start.
+
+The time the server was off is not given back: the race continues with the real time left,
+like on a real track, where cars keep driving.
+
+## Testing
+
+Start with `npm run dev` (no test flags), create sessions on front-desk,
+then stop the server (Ctrl+C) and start it again in each phase:
+
+| Phase before restart                               | Expected after restart                                 |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| no race yet, sessions created                      | sessions are still there, red flag                     |
+| race running, time left                            | countdown continues, same flag                         |
+| race running, server off longer than the time left | race finishes at once, chequered flag                  |
+| finished                                           | still finished, End session on race-control            |
+| ended                                              | last results on the leader board, next session waiting |
+
+Also check:
+
+- delete `data/state.json` → the server starts empty, no crash
+- write invalid JSON into `data/state.json` → the server starts empty, no crash
+
+Note: the test flags (`--test-sessions` etc.) are for development only.
+With persistence, test data is added on top of the saved state on every start,
+so delete `data/state.json` before using them.

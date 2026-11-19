@@ -17,9 +17,9 @@ import { addTestNewRace } from "./dev/test-newRace.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
 import { lapTrackerHandler } from "./src/laps.js";
-import { registerRaceHandlers } from "./src/race.js";
+import { registerRaceHandlers, resumeRace } from "./src/race.js";
 import { raceSessionHandler } from "./src/race-session.js";
-import { getStateForClients } from "./src/state.js";
+import { getStateForClients, loadState } from "./src/state.js";
 
 const app = express();
 app.use(express.static(path.join(import.meta.dirname, "public")));
@@ -42,6 +42,8 @@ const io = new Server(server);
 authenticateEmployee(io);
 raceSessionHandler(io);
 lapTrackerHandler(io);
+loadState();
+resumeRace(io);
 
 if (testFlag) {
 	cycleMode(io);
@@ -76,7 +78,6 @@ for (const page of pages) {
 		res.sendFile(path.join(import.meta.dirname, "public", `${page}.html`));
 	});
 }
-app.use(express.static(path.join(import.meta.dirname, "public")));
 
 server.listen(PORT, () => {
 	console.log(`Server running on http://localhost:${PORT}`);

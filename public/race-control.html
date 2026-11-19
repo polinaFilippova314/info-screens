@@ -6,62 +6,84 @@
     <title>Info screens/Race control</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body class="bg-gray-100 min-h-screen p-4">
-    <div id="race-control" class="max-w-md mx-auto flex flex-col gap-4">
-      <div id="before-race" class="hidden">
-        <ul
-          id="list-of-drivers"
-          class="bg-white rounded-xl p-4 text-lg space-y-2"
-        ></ul>
-        <button
-          id="start"
-          type="button"
-          class="w-full py-6 text-2xl font-bold rounded-xl bg-green-600 text-white"
-        >
-          Start race
-        </button>
-      </div>
-      <div id="during-race" class="hidden grid grid-cols-2 gap-3">
-        <button
-          data-mode="safe"
-          type="button"
-          class="py-10 text-2xl font-bold rounded-xl bg-green-600 text-white"
-        >
-          Safe
-        </button>
-        <button
-          data-mode="hazard"
-          type="button"
-          class="py-10 text-2xl font-bold rounded-xl bg-yellow-400 text-black"
-        >
-          Hazard
-        </button>
-        <button
-          data-mode="danger"
-          type="button"
-          class="py-10 text-2xl font-bold rounded-xl bg-red-600 text-white"
-        >
-          Danger
-        </button>
-        <button
-          data-mode="finish"
-          type="button"
-          class="py-10 text-2xl font-bold rounded-xl bg-black text-white"
-        >
-          Finish
-        </button>
-      </div>
-      <div id="after-race" class="hidden">
-        <button
-          id="end"
-          type="button"
-          class="w-full py-6 text-2xl font-bold rounded-xl bg-gray-800 text-white"
-        >
-          End race
-        </button>
+  <body
+    class="app-theme min-h-screen p-4 [&_dialog]:w-[min(420px,calc(100%_-_32px))] [&_dialog]:rounded-br-2xl [&_dialog]:border [&_dialog]:border-panel-border [&_dialog]:border-t-4 [&_dialog]:border-t-accent [&_dialog]:bg-surface [&_dialog]:p-6 [&_dialog]:text-content [&_dialog::backdrop]:bg-overlay [&_dialog_form]:grid [&_dialog_form]:gap-3 [&_dialog_h2]:mb-3 [&_dialog_h2]:text-xl [&_dialog_h2]:font-bold [&_dialog_h2]:italic [&_dialog_input]:min-h-11 [&_dialog_input]:rounded [&_dialog_input]:border [&_dialog_input]:border-panel-border [&_dialog_input]:bg-page [&_dialog_input]:px-3.5 [&_dialog_button]:min-h-11 [&_dialog_button]:rounded [&_dialog_button]:bg-accent [&_dialog_button]:font-bold [&_dialog_button]:uppercase [&_dialog_form>p:empty]:hidden [&_dialog_form>p]:border-l-[3px] [&_dialog_form>p]:border-accent [&_dialog_form>p]:bg-error-surface [&_dialog_form>p]:p-3"
+  >
+    <div class="mx-auto flex max-w-md flex-col gap-4">
+      <header
+        class="flex items-center gap-3 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface px-5 py-4"
+      >
+        <svg class="block h-auto w-10 shrink-0" viewBox="8 12 64 52" aria-hidden="true">
+          <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
+          <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
+        </svg>
+        <div>
+          <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-content-muted">
+            Race operations
+          </p>
+          <h1 class="text-3xl leading-none font-extrabold italic uppercase tracking-[-0.04em]">
+            Race control
+          </h1>
+        </div>
+      </header>
+
+      <p
+        id="error"
+        role="alert"
+        class="border-l-[3px] border-accent bg-error-surface p-3 text-lg font-semibold empty:hidden"
+      ></p>
+
+      <div id="race-control" class="flex flex-col gap-4">
+        <section id="before-race" class="hidden flex-col gap-4 [&:not(.hidden)]:flex">
+          <div class="overflow-hidden rounded-br-[14px] border border-panel-border bg-surface">
+            <h2
+              class="flex items-center gap-3 border-b border-panel-border p-4 text-sm font-bold uppercase tracking-[0.1em] before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-['']"
+            >
+              Next session
+            </h2>
+            <ul
+              id="list-of-drivers"
+              class="text-lg [&>li]:border-b [&>li]:border-panel-border [&>li]:px-4 [&>li]:py-3 [&>li:last-child]:border-b-0 [&>li:nth-child(even)]:bg-surface-raised"
+            ></ul>
+          </div>
+          <button
+            id="start"
+            type="button"
+            class="w-full cursor-pointer rounded-br-2xl bg-green-600 py-6 text-2xl font-extrabold uppercase italic text-white hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-highlight"
+          >
+            Start race
+          </button>
+        </section>
+
+        <section id="during-race" class="hidden grid-cols-2 gap-3 [&:not(.hidden)]:grid [&>button]:cursor-pointer [&>button]:rounded-br-2xl [&>button]:py-10 [&>button]:text-2xl [&>button]:font-extrabold [&>button]:uppercase [&>button]:italic [&>button:focus-visible]:outline-2 [&>button:focus-visible]:outline-offset-[3px] [&>button:focus-visible]:outline-highlight">
+          <button data-mode="safe" type="button" class="bg-green-600 text-white hover:bg-green-700">
+            Safe
+          </button>
+          <button data-mode="hazard" type="button" class="bg-yellow-400 text-black hover:bg-yellow-500">
+            Hazard
+          </button>
+          <button data-mode="danger" type="button" class="bg-red-600 text-white hover:bg-red-700">
+            Danger
+          </button>
+          <button data-mode="finish" type="button" class="chequered text-black [text-shadow:0_0_6px_#fff,0_0_6px_#fff] [background-size:40px_40px]">
+            Finish
+          </button>
+        </section>
+
+        <section id="after-race" class="hidden flex-col gap-4 [&:not(.hidden)]:flex">
+          <p class="rounded-br-[14px] border border-panel-border bg-surface p-4 text-content-muted">
+            Race finished. When all cars are back in the pit lane, end the session.
+          </p>
+          <button
+            id="end"
+            type="button"
+            class="w-full cursor-pointer rounded-br-2xl border border-panel-border bg-surface-raised py-6 text-2xl font-extrabold uppercase italic hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-highlight"
+          >
+            End session
+          </button>
+        </section>
       </div>
     </div>
-    <p id="error" class="text-red-600 text-lg font-semibold text-center"></p>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
