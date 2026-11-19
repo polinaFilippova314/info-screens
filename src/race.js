@@ -23,15 +23,9 @@ export function registerRaceHandlers(io, socket) {
 			endsAt: Date.now() + RACE_DURATION_MS,
 			laps: {},
 		};
+		startTimer(io);
 		state.mode = "safe";
 		broadcastState(io);
-		timerID = setInterval(() => {
-			if (state.race.endsAt - Date.now() < 0) {
-				finishRace(io);
-				return;
-			}
-			broadcastState(io);
-		}, 1000);
 	});
 	socket.on("race:mode", (data) => {
 		if (state.race === null || state.race.status !== "running") {
@@ -76,4 +70,23 @@ function finishRace(io) {
 	clearInterval(timerID);
 	timerID = null;
 	broadcastState(io);
+}
+function startTimer(io) {
+	timerID = setInterval(() => {
+		if (state.race.endsAt - Date.now() < 0) {
+			finishRace(io);
+			return;
+		}
+		broadcastState(io);
+	}, 1000);
+}
+export function resumeRace(io) {
+	if (state.race === null || state.race.status !== "running") {
+		return;
+	}
+	if (state.race.endsAt - Date.now() < 0) {
+		finishRace(io);
+		return;
+	}
+	startTimer(io);
 }
