@@ -1,5 +1,36 @@
 {
-	"sessions": [],
-	"race": null,
-	"mode": "danger"
+  "sessions": [
+    {
+      "id": 2,
+      "drivers": [
+        {
+          "car": 1,
+          "name": "Polina"
+        },
+        {
+          "car": 2,
+          "name": "Colin"
+        }
+      ]
+    }
+  ],
+  "race": {
+    "session": {
+      "id": 1,
+      "drivers": [
+        {
+          "car": 1,
+          "name": "Anna"
+        },
+        {
+          "car": 2,
+          "name": "Peter"
+        }
+      ]
+    },
+    "status": "ended",
+    "endsAt": 1795076498569,
+    "laps": {}
+  },
+  "mode": "danger"
 }

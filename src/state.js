@@ -6,11 +6,13 @@ export const state = {
 	mode: "danger", // current flag
 };
 const namespaces = ["/", "/front-desk", "/race-control", "/lap-line-tracker"];
+let lastSavedJson = null;
 export function broadcastState(io) {
 	const newState = getStateForClients();
 	for (const ns of namespaces) {
 		io.of(ns).emit("state", newState);
 	}
+	saveState();
 }
 
 // for new var for timer
@@ -22,7 +24,10 @@ export function getStateForClients() {
 	return extendedState;
 }
 //persist data
-export function saveState() {
+function saveState() {
 	const savedState = JSON.stringify(state, null, 2);
-	writeFileSync("data/state.json", savedState);
+	if (savedState !== lastSavedJson) {
+		writeFileSync("data/state.json", savedState);
+		lastSavedJson = savedState;
+	}
 }
