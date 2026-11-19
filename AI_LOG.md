@@ -37,6 +37,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI created styles
 - **Changed or rejected:** I copypasted styles, but only after i changes html and js for this styles.
 
+### P5. Planning the issue of persist data
+
+- **Asked:** I wrote my plan of subtasks to ai
+- **Kept:** AI corrected my grammar and wrote what else i should keep in mind.
+- **Changed or rejected:** -
+
 ---
 
 ## Alia

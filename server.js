@@ -18,7 +18,7 @@ import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
 import { registerRaceHandlers } from "./src/race.js";
 import { raceSessionHandler } from "./src/race-session.js";
-import { getStateForClients } from "./src/state.js";
+import { getStateForClients, saveState } from "./src/state.js";
 
 const app = express();
 app.use(express.static(path.join(import.meta.dirname, "public")));
@@ -54,6 +54,7 @@ if (testNewRace) {
 	console.log("test new race");
 	addTestNewRace(io);
 }
+saveState();
 //for all users
 io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);

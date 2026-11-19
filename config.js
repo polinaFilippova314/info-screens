@@ -33,4 +33,12 @@ const keys = {
 	safety: process.env.SAFETY_KEY,
 };
 
-export { isDev, keys, RACE_DURATION_MS, testFlag, testLeaders, testSessions, testNewRace };
+export {
+	isDev,
+	keys,
+	RACE_DURATION_MS,
+	testFlag,
+	testLeaders,
+	testNewRace,
+	testSessions,
+};
