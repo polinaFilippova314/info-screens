@@ -80,3 +80,13 @@ function startTimer(io) {
     broadcastState(io);
   }, 1000);
 }
+export function resumeRace(io) {
+  if (state.race === null || state.race.status !== "running") {
+    return;
+  }
+  if (state.race.endsAt - Date.now() < 0) {
+    finishRace(io);
+    return;
+  }
+  startTimer(io);
+}
