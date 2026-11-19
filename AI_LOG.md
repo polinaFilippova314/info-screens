@@ -43,6 +43,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI corrected my grammar and wrote what else i should keep in mind.
 - **Changed or rejected:** -
 
+### P6. Loadstate func
+
+- **Asked:** Asked to check he func loadState
+- **Kept:** AI corrected my grammar and wrote more understandable error messages, aslo gave me tips how to optimise the code
+- **Changed or rejected:** -
+
 ---
 
 ## Alia

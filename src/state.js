@@ -1,5 +1,5 @@
 //persist data
-import { renameSync, writeFileSync } from "node:fs";
+import { renameSync, writeFileSync, readFileSync } from "node:fs";
 import path from "node:path";
 export const state = {
   sessions: [], // upcoming sessions, in order. sessions[0] = next to brief
@@ -33,5 +33,21 @@ function saveState() {
     writeFileSync(TMP_FILE, savedState);
     renameSync(TMP_FILE, STATE_FILE);
     lastSavedJson = savedState;
+  }
+}
+//load the saved state when the server starts
+export function loadState() {
+  try {
+    const str = readFileSync(STATE_FILE, "utf8");
+    const loadedState = JSON.parse(str);
+    state.sessions = loadedState.sessions ?? state.sessions;
+    state.race = loadedState.race ?? state.race;
+    state.mode = loadedState.mode ?? state.mode;
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      console.log("No settings file yet, using defaults");
+    } else {
+      console.error("Could not load saved state: " + err.message);
+    }
   }
 }
