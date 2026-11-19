@@ -49,10 +49,16 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI corrected my grammar and wrote more understandable error messages, aslo gave me tips how to optimise the code
 - **Changed or rejected:** -
 
-### P6. Race.md
+### P7. Race.md
 
 - **Asked:** Asked to write a sumup about persist data
 - **Kept:** AI wrote and i added it.
+- **Changed or rejected:** -
+
+### P8. Styles
+
+- **Asked:** Asked to write styles as on front desk
+- **Kept:** AI wrote it.
 - **Changed or rejected:** -
 
 ---
