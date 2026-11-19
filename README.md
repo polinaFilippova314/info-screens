@@ -1,3 +1,9 @@
+## Documentation
+
+- [Lap-line Tracker: counting, tracks, events and verification](docs/lap-line-tracker.md)
+- [Shared contract](docs/contract.md)
+- [Task checklist](docs/tasks.md)
+
 ## Access from other devices (ngrok)
 
 The interfaces must be reachable from devices on other networks

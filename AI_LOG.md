@@ -76,3 +76,21 @@ Each entry is committed together with the code it describes.
 - **Asked:** Convert Front desk and Next race styling to Tailwind without changing functionality.
 - **Kept:** Tailwind utility classes, removal of the separate page stylesheets, and larger timer text.
 - **Changed or rejected:** Requested existing Tailwind utilities instead of unnecessary custom values, and adjusted the timer to text-lg md:text-xl.
+
+### A3. Lap counting logic
+
+- **Asked:** Asked AI to review my lap-counting code and check it against the contract.
+- **Kept:** Explanations and suggestions for lap timing, fastest laps and validation.
+- **Changed or rejected:** I revised the logic myself based on the feedback.
+
+### A4. Lap-line Tracker styling and maps
+
+- **Asked:** Asked AI to style the tracker and create SVG track maps.
+- **Kept:** Tailwind styles, error display, current map and timer.
+- **Changed or rejected:** Kept track data in src/track.js and requested simpler red circuit maps.
+
+### A5. Lap-line Tracker documentation
+
+- **Asked:** Asked AI to update documentation for the tracker.
+- **Kept:** The tracker guide and updates to the contract and README.
+- **Changed or rejected:** Left persistence fixes outside this task.

@@ -49,6 +49,7 @@ race = {
   session: { id: "550e8400-e29b-41d4-a716-446655440000", drivers: [...] },
   status: "running",                   // "running" | "finished" | "ended"
   endsAt: 1731150000000,               // server time (ms) when the timer ends
+  trackId: "track-1",                 // selected once when the race starts
   laps: {
     1: { lapCount: 2, lastCrossAt: 1731149500000, fastestLapMs: 41230 },
     2: { lapCount: 1, lastCrossAt: 1731149510000, fastestLapMs: null },
@@ -83,6 +84,15 @@ race = {
 
 ### Race flow
 
+Track configuration lives in `src/track.js`: five sample tracks with `id`, `svg`,
+`lengthMetres`, and `minLapMs`. Race start randomly selects one track ID.
+The first crossing is accepted immediately; later crossings require at least
+`minLapMs` since that car's previous accepted crossing. Earlier crossings return
+`action:error` without changing lap data. A missing track configuration also rejects
+the crossing. Session IDs must match the current race and the numeric car number
+must belong to its drivers. Length does not automatically calculate the minimum time.
+See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
+
 | Action          | Allowed when                                                  | What happens                                                                     |
 | --------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | Start race      | `sessions` not empty AND (`race` is null OR status `"ended"`) | `sessions[0]` moves into `race`, status `"running"`, mode `"safe"`, timer starts |
@@ -98,7 +108,7 @@ race = {
 | front-desk       | `sessions`                                                                               |
 | next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`          |
 | race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button |
-| lap-line-tracker | buttons for cars in `race`; disabled + message when status `"ended"`                     |
+| lap-line-tracker | car buttons, drivers, lap counts, selected map and remaining time; buttons hidden + message when status `"ended"` |
 | leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                              |
 | race-countdown   | `remainingMs`                                                                            |
 | race-flags       | `mode`                                                                                   |
@@ -119,7 +129,7 @@ race = {
 | Start race           | race-control     | `race:start`     | —                             |
 | Change mode          | race-control     | `race:mode`      | `{ mode }`                    |
 | End session          | race-control     | `race:end`       | —                             |
-| Car crossed the line | lap-line-tracker | `lap:cross`      | `{ car }`                     |
+| Car crossed the line | lap-line-tracker | `lap:cross`      | `sessionId, car`               |
 
 ### Server → client
 
@@ -132,7 +142,12 @@ Invalid driver actions leave state unchanged and do not broadcast. Session creat
 have no acknowledgement. See [Sessions and Front Desk](sessions.md).
 
 `broadcastState(io)` sends to `/`, `/front-desk`, `/race-control`, and `/lap-line-tracker`.
-Front Desk also triggers a broadcast on connection to load existing sessions.
+Front Desk and Lap-line Tracker trigger a broadcast on connection to load existing state.
+
+Lap-line Tracker sends two positional arguments on its authenticated namespace:
+the unchanged session ID and numeric car number. No acknowledgement is used.
+Accepted crossings broadcast state. Rejected crossings send `action:error` with
+`{ message }` only to the requester, without changing lap data or broadcasting.
 
 | Event          | To whom                                                            | Data                        |
 | -------------- | ------------------------------------------------------------------ | --------------------------- |
@@ -171,15 +186,14 @@ Front Desk also triggers a broadcast on connection to load existing sessions.
 | ------------------- | ------------------------------------------ |
 | `/front-desk`       | `session:*`, `driver:*`                    |
 | `/race-control`     | `race:*`                                   |
-| `/lap-line-tracker` | `lap:cross` (planned; not implemented yet) |
+| `/lap-line-tracker` | `lap:cross`                               |
 | `/`                 | none, only receives `state`                |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
 
 - [x] `broadcastState` sends `state` to **all** namespaces (list in `src/state.js`)
-- [ ] Every namespace sends `state` on connect. Currently `/` and `/race-control`
-  send directly; `/front-desk` triggers a broadcast. Initial state for `/lap-line-tracker`
-  remains to be implemented.
+- [x] Every namespace sends `state` on connect. `/` and `/race-control` send directly;
+  `/front-desk` and `/lap-line-tracker` trigger a broadcast.
 
 ## 5. Edge cases
 
@@ -188,6 +202,8 @@ Nobody can send `race:start` without the key, because the handler doesn't exist 
 - [ ] Remove/edit a session that is racing → impossible: it is no longer in `sessions`, it is in `race`
 - [ ] `lap:cross` when `race` is null or status `"ended"` → ignored, `action:error`
 - [ ] `lap:cross` for a car that is not in the race → `action:error`
+- [ ] `lap:cross` with the wrong session ID, missing track configuration, or an elapsed
+  time below `minLapMs` → `action:error`, lap data unchanged
 - [ ] Start a session with 0 drivers → allowed (empty race, timer still works)
 - [ ] Mode change after `"finish"` → `action:error`
 
