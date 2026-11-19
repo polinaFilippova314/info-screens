@@ -18,7 +18,7 @@
 		"test:flags": "node server.js --dev --test-flags",
 		"test:race": "node server.js --dev --test-sessions",
 		"test:leaders": "node server.js --dev --test-leaders",
-		"test:newrace": "node server.js --dev --test-new-race"
+		"test:nextrace": "node server.js --dev --test-new-race"
 	},
 	"repository": {
 		"type": "git",

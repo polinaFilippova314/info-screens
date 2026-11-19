@@ -16,6 +16,7 @@ import { addTestLeaders } from "./dev/test-leaders.js";
 import { addTestNewRace } from "./dev/test-newRace.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
+import { lapTrackerHandler } from "./src/laps.js";
 import { registerRaceHandlers } from "./src/race.js";
 import { raceSessionHandler } from "./src/race-session.js";
 import { getStateForClients } from "./src/state.js";
@@ -40,6 +41,7 @@ const io = new Server(server);
 // authenticate the key for corresponding endpoint
 authenticateEmployee(io);
 raceSessionHandler(io);
+lapTrackerHandler(io);
 
 if (testFlag) {
 	cycleMode(io);

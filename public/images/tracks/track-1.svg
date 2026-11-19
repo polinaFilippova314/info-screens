@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+<title id="title">Sprint Oval circuit map</title>
+<desc id="description">Formula-style red circuit silhouette with a black and white checker start and finish stripe. Illustrative layout, not a real Formula One circuit.</desc>
+<defs><pattern id="start-checks" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><path d="M0 0h4v4H0Zm4 4h4v4H4Z" fill="#111"/></pattern></defs>
+<rect width="640" height="360" fill="#202632"/>
+<path d="M 240 70 H 425 C 510 70 545 112 535 165 C 526 213 483 229 435 245 L 240 300 C 158 323 91 275 100 214 C 107 166 155 146 179 117 C 195 97 204 70 240 70 Z" fill="none" stroke="#ff343f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="286" y="58" width="12" height="24" rx="1" fill="url(#start-checks)" stroke="#fff" stroke-width="1"/>
+</svg>

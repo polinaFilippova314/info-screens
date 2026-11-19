@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+<title id="title">Track 4: Silverstone-inspired layout</title>
+<desc id="description">Stylized Silverstone-inspired circuit outline, drawn as an illustrative adaptation rather than a surveyed replica. Red route and checker start line.</desc>
+<defs><pattern id="start-checks" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><path d="M0 0h4v4H0Zm4 4h4v4H4Z" fill="#111"/></pattern></defs>
+<rect width="640" height="360" fill="#202632"/>
+<path d="M180 270L260 310Q270 315 277 307L302 276Q308 269 303 262L291 248Q285 240 295 232L334 202Q342 196 348 203L359 215Q365 223 374 219L416 200Q425 196 420 187L403 156Q398 147 408 141L485 100Q504 89 496 73Q488 57 470 64L432 79Q422 83 416 75L400 53Q393 43 382 52L359 72Q352 79 344 74L324 62Q317 58 311 65L292 88Q287 95 280 91L258 81Q249 77 244 86L216 137Q209 151 222 159L248 175Q256 180 248 187L211 218Q202 225 195 215L181 196Q172 185 164 198L142 234Q135 246 148 253Z" fill="none" stroke="#ff343f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(212 286) rotate(27)"><rect x="-6" y="-12" width="12" height="24" rx="1" fill="url(#start-checks)" stroke="#fff" stroke-width="1"/></g>
+</svg>

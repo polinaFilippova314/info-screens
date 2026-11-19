@@ -72,15 +72,15 @@ Each person owns their part end-to-end (server logic + pages), so we don't wait 
   - [x] Drivers and cars of the next session
   - [x] "Proceed to the paddock" message after the session is ended
 
-- [ ] **#7 Lap counting logic (server)**
-  - [ ] First crossing starts lap 1, every crossing increments the lap
-  - [ ] Fastest lap per car is updated
-  - [ ] Works in Finish mode, rejected after the session has ended
+- [x] **#7 Lap counting logic (server)**
+  - [x] First crossing starts lap 1, every crossing increments the lap
+  - [x] Fastest lap per car is updated
+  - [x] Works in Finish mode, rejected after the session has ended
 
-- [ ] **#8 Lap-line Tracker page**
-  - [ ] One big button per car (only the car number)
-  - [ ] Works in portrait and landscape
-  - [ ] Buttons disabled/hidden after the session ends, with a message
+- [x] **#8 Lap-line Tracker page**
+  - [x] One big button per car (only the car number)
+  - [x] Works in portrait and landscape
+  - [x] Buttons disabled/hidden after the session ends, with a message
 
 - [x] **#9 Leader Board page**
   - [x] Cars and drivers sorted by fastest lap
