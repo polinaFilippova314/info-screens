@@ -61,6 +61,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI wrote it.
 - **Changed or rejected:** -
 
+### P9. Fixes of persist data
+
+- **Asked:** Asked to check my fixes
+- **Kept:** AI advised to use one const and reuse it in funcs and i did.
+- **Changed or rejected:** -
+
 ---
 
 ## Alia
