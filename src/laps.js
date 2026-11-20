@@ -39,9 +39,7 @@ export function lapTrackerHandler(io) {
 						return;
 					}
 					broadcastState(io);
-				},
-				getRandomInt(500, 2500),
-			);
+				}, 2500);
 		});
 	});
 }
@@ -95,11 +93,5 @@ function remainingMin(race, carNum) {
 		? now - race.laps[carNum].lastCrossAt
 		: null;
 	const track = tracks.find((track) => track.id === race.trackId);
-	return current === null || current > track.minLapMs;
-}
-
-function getRandomInt(min, max) {
-	min = Math.ceil(min);
-	max = Math.floor(max);
-	return Math.floor(Math.random() * (max - min + 1)) + min;
+	return current === null || current >= track.minLapMs;
 }

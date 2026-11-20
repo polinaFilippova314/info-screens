@@ -63,7 +63,8 @@ race = {
   Removing or starting a session renumbers the displayed queue; stored IDs stay unchanged.
 - [ ] **Driver is identified by car number** inside a session (car numbers are unique in a session).
   The name can be edited freely — nothing else points to the name.
-- [ ] **Cars:** numbers 1–8. A new driver gets the **lowest free number**.
+- [ ] **Cars:** numbers 1–8. The receptionist chooses an available number from the
+  driver dialog's dropdown. Removing a driver makes that number available again.
 - [ ] **Max 8 drivers** per session. **Names unique** inside a session.
 - [ ] **Mode values:** `"safe"`, `"hazard"`, `"danger"`, `"finish"`. Start value: `"danger"` (nobody drives).
 - [ ] **Status values** (stage of the race, not the flag):
@@ -123,7 +124,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 | -------------------- | ---------------- | ---------------- | ----------------------------- |
 | Add session          | front-desk       | `session:add`    | no arguments                  |
 | Remove session       | front-desk       | `session:remove` | `sessionId`                   |
-| Add driver           | front-desk       | `driver:add`     | `sessionId, name, reply`      |
+| Add driver           | front-desk       | `driver:add`     | `sessionId, name, car, reply` |
 | Edit driver          | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
 | Remove driver        | front-desk       | `driver:remove`  | `sessionId, car, reply`       |
 | Start race           | race-control     | `race:start`     | —                             |
@@ -134,7 +135,12 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 ### Server → client
 
 Front Desk emits on the authenticated `/front-desk` namespace. Arguments above are
-positional, not a single object. `car` is a number; names are editable labels.
+positional, not a single object. Stored car numbers are numeric; names are editable labels.
+For `driver:add`, the browser sends the selected dropdown value as a string and
+the server converts it to a number, requiring an integer from 1 through 8.
+Edit/remove continue to send the stored numeric car number. The dropdown lists
+only available cars; duplicate-car validation on the server remains a known gap
+(see [Sessions and Front Desk](sessions.md)).
 Driver actions require a success acknowledgement callback (`reply`). It receives the added/edited
 `{ car, name }` or `{}` after deletion. On failure, the server sends `action:error`
 with `{ message }` only to the requester and does not call the success callback.

@@ -100,3 +100,15 @@ Each entry is committed together with the code it describes.
 - **Asked:** Asked AI to update documentation for the tracker.
 - **Kept:** The tracker guide and updates to the contract and README.
 - **Changed or rejected:** Left persistence fixes outside this task.
+
+### A6. Automated lap tracking
+
+- **Asked:** Asked AI to review my automation code and explain sockets, timers and minimum lap times.
+- **Kept:** Suggestions to use a shared server timer, validate the automation flag and stop when the session ends or changes.
+- **Changed or rejected:** I revised the automation myself and left disconnect cleanup for later.
+
+### A7. Receptionist car selection
+
+- **Asked:** Asked AI to review car selection, style the dropdown and update documentation.
+- **Kept:** Dropdown styling, integer validation for cars 1–8, and contract and sessions documentation updates.
+- **Changed or rejected:** Kept the dropdown resetting on state updates and left duplicate-car validation unchanged.
