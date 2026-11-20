@@ -15,6 +15,7 @@
 		"watch:css": "tailwindcss -i ./styles/input.css -o ./public/css/style.css --watch",
 		"prestart": "npm run build:css",
 		"predev": "npm run build:css",
+		"auto": "node server.js --auto",
 		"test:flags": "node server.js --dev --test-flags",
 		"test:race": "node server.js --dev --test-sessions",
 		"test:leaders": "node server.js --dev --test-leaders",

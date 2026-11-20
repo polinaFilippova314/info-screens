@@ -20,33 +20,43 @@
           </div>
         </div>
       </header>    
-            
-      <main class="grid content-start items-start gap-6 lg:grid-cols-2">
-        <section aria-labelledby="current-track-heading" class="overflow-hidden rounded-br-2xl border border-panel-border bg-surface lg:col-span-2">
+      <main class="grid grid-cols-1 content-start items-start gap-6 lg:grid-cols-3">
+        <section aria-labelledby="current-track-heading" class="min-w-0 overflow-hidden rounded-br-2xl border border-panel-border bg-surface lg:col-span-2 lg:col-start-2 lg:row-start-1">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-panel-border px-5 py-4">
             <div>
               <p class="mb-1 text-xs font-bold tracking-widest text-content-muted uppercase">Current circuit</p>
               <h2 id="current-track-heading" class="text-xl font-extrabold">Waiting for a race</h2>
             </div>
-            <div class="text-right">
-              <p class="mb-1 text-xs font-bold tracking-wider text-content-muted uppercase">Time remaining</p>
+            </div>
+            <img id="current-track-map" hidden alt="" width="640" height="360" class="mx-auto max-h-72 w-11/12 object-contain" />
+            <p id="current-track-empty" class="p-6 text-sm text-content-muted">The circuit map will appear when a race starts.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-panel-border bg-page px-5 py-4">
+              <p class="text-xs font-bold tracking-wider text-content-muted uppercase">Time remaining</p>
               <p id="lap-race-timer" class="font-timing text-3xl font-bold text-highlight md:text-4xl">0:00</p>
             </div>
-          </div>
-          <img id="current-track-map" hidden alt="" width="640" height="360" class="mx-auto max-h-80 w-full object-contain" />
-          <p id="current-track-empty" class="p-6 text-sm text-content-muted">The circuit map will appear when a race starts.</p>
+          
         </section>
-         <section id="active-session" aria-labelledby="active-session-heading" class="min-w-0 overflow-hidden rounded-br-2xl border border-panel-border bg-surface">
+        <div id="lap-crossing-automation-container" class="min-w-0 rounded-br-2xl border border-panel-border border-t-4 border-t-green-500 bg-surface p-5 md:p-6 lg:col-span-2 lg:col-start-2 lg:row-start-2">
+          <div class="flex flex-wrap items-center justify-between gap-5">
+            <div class="min-w-0 flex-1">
+              <p class="mb-2 text-xs font-bold tracking-widest text-green-400 uppercase">Automatic lap tracking</p>
+              <p class="mt-2 max-w-lg text-sm leading-relaxed text-content-muted">Simulate crossings for randomly selected cars while respecting the track's minimum lap time.</p>
+            </div>
+            <div id="lap-crossing-automation" class="shrink-0 [&&_button]:min-h-12 [&&_button]:rounded-lg [&&_button]:border-green-500 [&&_button]:bg-green-500 [&&_button]:px-6 [&&_button]:py-3 [&&_button]:text-base [&&_button]:font-bold [&&_button]:text-page [&&_button:hover]:border-green-400 [&&_button:hover]:bg-green-400 [&&_button:focus-visible]:outline-green-400"></div>
+          </div>
+        </div>
+       
+        <section id="active-session" aria-labelledby="active-session-heading" class="order-first min-w-0 overflow-hidden rounded-br-2xl border border-panel-border bg-surface lg:col-start-1 lg:row-start-1 lg:row-span-2">
           <h2 id="active-session-heading" class="m-0 flex items-center gap-3 border-b border-panel-border p-5 text-sm font-bold tracking-[0.1em] uppercase before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-[''] bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px]">Current session</h2>
           <p id="active-session-status" role="status" class="m-0 px-5 py-4 text-base font-semibold text-highlight">No active session</p>
-          <div class="grid grid-cols-4 gap-3 border-y border-panel-border bg-page px-5 py-3 text-xs font-bold tracking-wider text-content-muted uppercase" aria-hidden="true">
+          <div class="grid grid-cols-[4rem_minmax(0,1fr)_3rem] gap-3 border-y border-panel-border bg-page px-5 py-3 text-xs font-bold tracking-wider text-content-muted uppercase" aria-hidden="true">
             <span>Car</span>
-            <span class="col-span-2">Driver</span>
+            <span>Driver</span>
             <span class="text-right">Lap</span>
           </div>
-          <div id="active-drivers" class="grid [&>p]:m-0 [&>p]:grid [&>p]:min-h-16 [&>p]:grid-cols-4 [&>p]:items-center [&>p]:gap-3 [&>p]:border-b [&>p]:border-panel-border [&>p]:px-5 [&>p]:py-4 [&>p]:wrap-anywhere [&>p:nth-child(even)]:bg-surface-raised [&>p>span:first-child]:font-timing [&>p>span:first-child]:text-sm [&>p>span:first-child]:font-bold [&>p>span:first-child]:text-highlight [&>p>span:nth-child(2)]:col-span-2 [&>p>span:nth-child(2)]:font-semibold [&>p>span:last-child]:text-right [&>p>span:last-child]:font-timing [&>p>span:last-child]:text-sm [&>p>span:last-child]:text-content-muted"></div>
+          <div id="active-drivers" class="grid [&>p]:m-0 [&>p]:grid [&>p]:min-h-16 [&>p]:grid-cols-[4rem_minmax(0,1fr)_3rem] [&>p]:items-center [&>p]:gap-3 [&>p]:border-b [&>p]:border-panel-border [&>p]:px-5 [&>p]:py-4 [&>p]:wrap-anywhere [&>p:nth-child(even)]:bg-surface-raised [&>p>span:first-child]:font-timing [&>p>span:first-child]:text-sm [&>p>span:first-child]:font-bold [&>p>span:first-child]:text-highlight [&>p>span:nth-child(2)]:font-semibold [&>p>span:last-child]:text-right [&>p>span:last-child]:font-timing [&>p>span:last-child]:text-sm [&>p>span:last-child]:text-content-muted"></div>
         </section>
-        <section aria-labelledby="crossing-heading" class="min-w-0 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface p-5 md:p-6">
+        <section id="lap-line-tracker-parent-container" aria-labelledby="crossing-heading" class="min-w-0 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface p-5 md:p-6 lg:col-span-2 lg:col-start-2 lg:row-start-2">
           <p id="lap-crossing-error" role="alert" class="mb-4 rounded border border-accent bg-error-surface p-3 text-sm text-content empty:hidden"></p>
           <div id="lap-line-tracker-container" role="status" class="text-sm text-content-muted empty:hidden"></div>
           <div id="lap-line-tracker-buttons" class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2 [&&>button]:min-h-28 [&&>button]:rounded-lg [&&>button]:border-panel-border [&&>button]:bg-surface-raised [&&>button]:p-4 [&&>button]:font-timing [&&>button]:text-2xl [&&>button]:text-content [&&>button:hover]:border-highlight [&&>button:hover]:bg-surface-hover [&&>button:active]:bg-page [&&>button:focus-visible]:outline-highlight"></div>

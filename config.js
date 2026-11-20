@@ -1,4 +1,5 @@
 const isDev = process.argv.includes("--dev");
+const isAuto = process.argv.includes("--auto");
 //tests flags
 const testFlag = process.argv.includes("--test-flags");
 const testSessions = process.argv.includes("--test-sessions");
@@ -34,6 +35,7 @@ const keys = {
 };
 
 export {
+	isAuto,
 	isDev,
 	keys,
 	RACE_DURATION_MS,

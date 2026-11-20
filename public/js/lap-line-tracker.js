@@ -2,13 +2,38 @@ Authentication("lap-line-tracker", "lap line tracker access", (socket) => {
 	socket.on("action:error", ({ message }) => {
 		document.getElementById("lap-crossing-error").textContent = message;
 	});
+	let automationEnabled = false;
+	let latestState = null;
+
+	function renderControls() {
+		automationEnabled
+			? renderAutomatedTracker(latestState.race, socket)
+			: renderLapLineTracker(latestState.race, socket);
+	}
+	socket.on("auto", (isAutomatic) => {
+		automationEnabled = isAutomatic;
+		renderControls();
+	});
+	console.log(isAuto, automationEnabled);
 	socket.on("state", (state) => {
+		const sessionChanged =
+			latestState?.race?.session.id !== state.race?.session.id;
+		if (
+			!state.race ||
+			state.race.status === "ended" ||
+			sessionChanged ||
+			!automationEnabled
+		) {
+			isAuto = false;
+		}
 		renderCurrentTrack(state);
 		renderActiveSession(state.race);
-		renderLapLineTracker(state.race, socket);
+		latestState = state;
+		renderControls();
 	});
 });
 
+let isAuto = false;
 function renderCurrentTrack(state) {
 	const race = state.race;
 	const image = document.getElementById("current-track-map");
@@ -60,18 +85,14 @@ function renderActiveSession(race) {
 function renderLapLineTracker(race, socket) {
 	const list = document.getElementById("lap-line-tracker-container");
 	const buttonList = document.getElementById("lap-line-tracker-buttons");
-
+	const container = document.getElementById(
+		"lap-crossing-automation-container",
+	);
+	document.getElementById("lap-line-tracker-parent-container").hidden = false;
 	list.replaceChildren();
 	buttonList.replaceChildren();
-	//     race = {
-	//   session: { id: "550e8400-e29b-41d4-a716-446655440000", drivers: [...] },
-	//   status: "running",                   // "running" | "finished" | "ended"
-	//   endsAt: 1731150000000,               // server time (ms) when the timer ends
-	//   laps: {
-	//     1: { lapCount: 2, lastCrossAt: 1731149500000, fastestLapMs: 41230 },
-	//     2: { lapCount: 1, lastCrossAt: 1731149510000, fastestLapMs: null },
-	//   },
-	// };
+	container.hidden = true;
+
 	if (!race || race.status === "ended") {
 		list.textContent = "No active session ....";
 		return;
@@ -85,4 +106,27 @@ function renderLapLineTracker(race, socket) {
 		});
 		buttonList.append(btn);
 	}
+}
+
+function renderAutomatedTracker(race, socket) {
+	const container = document.getElementById("lap-crossing-automation");
+	const list = document.getElementById("lap-line-tracker-parent-container");
+	document.getElementById("lap-crossing-automation-container").hidden = false;
+	if (!race || race.status === "ended") {
+		list.textContent = "No active session ....";
+		return;
+	}
+	list.hidden = true;
+	container.replaceChildren();
+
+	const btn = document.createElement("button");
+	btn.textContent = "Automate";
+	btn.addEventListener("click", () => {
+		isAuto = true;
+		socket.emit("lap:cross-auto", race.session.id);
+	});
+	if (isAuto) {
+		socket.emit("lap:cross-auto", race.session.id);
+	}
+	container.append(btn);
 }

@@ -85,6 +85,11 @@ function renderSessions(sessions, socket) {
 function showDrivers(session, socket) {
 	const dialog = document.createElement("dialog");
 	const input = document.createElement("input");
+
+	const select = document.createElement("select");
+	select.className =
+		"min-h-11 w-full min-w-0 cursor-pointer rounded border border-panel-border bg-page px-3.5 py-2.5 font-race text-base text-content transition-colors hover:border-content-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none";
+	select.setAttribute("aria-label", "Car number");
 	const addBtn = document.createElement("button");
 	const error = document.createElement("p");
 	error.setAttribute("role", "alert");
@@ -96,7 +101,7 @@ function showDrivers(session, socket) {
 	addBtn.textContent = "Add driver";
 	addBtn.onclick = () => {
 		error.textContent = "";
-		socket.emit("driver:add", session.id, input.value, () => {
+		socket.emit("driver:add", session.id, input.value, select.value, () => {
 			input.value = "";
 		});
 	};
@@ -142,6 +147,20 @@ function showDrivers(session, socket) {
 			row.append(edit, remove);
 			list.append(row);
 		}
+
+		const cars = freeCar(session);
+		select.replaceChildren();
+
+		const option = document.createElement("option");
+		option.textContent = `Choose a car`;
+		select.appendChild(option);
+		for (const car of cars) {
+			const option = document.createElement("option");
+			option.value = car;
+			option.textContent = `Car - ${car}`;
+
+			select.appendChild(option);
+		}
 	}
 
 	fillList(session);
@@ -162,9 +181,20 @@ function showDrivers(session, socket) {
 		dialog.remove();
 	});
 
-	dialog.append(input, addBtn, error, list, close);
+	dialog.append(input, select, addBtn, error, list, close);
 	document.body.appendChild(dialog);
 	dialog.showModal();
+}
+function freeCar(session) {
+	const used = new Set(session.drivers.map((d) => d.car));
+	const cars = [];
+	for (let car = 1; car <= 8; car++) {
+		if (!used.has(car)) {
+			cars.push(car);
+		}
+	}
+	console.log("herre", cars);
+	return cars;
 }
 
 function createNewSession(socket) {

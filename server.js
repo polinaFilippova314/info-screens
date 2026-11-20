@@ -63,6 +63,7 @@ io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);
 	socket.emit("state", getStateForClients());
 });
+
 //only for registered
 io.of("/race-control").on("connection", (socket) => {
 	console.log(`race-control connected`);

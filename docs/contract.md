@@ -103,15 +103,15 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 
 ### What each page shows
 
-| Page             | Shows                                                                                    |
-| ---------------- | ---------------------------------------------------------------------------------------- |
-| front-desk       | `sessions`                                                                               |
-| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`          |
-| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button |
+| Page             | Shows                                                                                                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| front-desk       | `sessions`                                                                                                        |
+| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                   |
+| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                          |
 | lap-line-tracker | car buttons, drivers, lap counts, selected map and remaining time; buttons hidden + message when status `"ended"` |
-| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                              |
-| race-countdown   | `remainingMs`                                                                            |
-| race-flags       | `mode`                                                                                   |
+| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                       |
+| race-countdown   | `remainingMs`                                                                                                     |
+| race-flags       | `mode`                                                                                                            |
 
 ---
 
@@ -129,7 +129,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 | Start race           | race-control     | `race:start`     | —                             |
 | Change mode          | race-control     | `race:mode`      | `{ mode }`                    |
 | End session          | race-control     | `race:end`       | —                             |
-| Car crossed the line | lap-line-tracker | `lap:cross`      | `sessionId, car`               |
+| Car crossed the line | lap-line-tracker | `lap:cross`      | `sessionId, car`              |
 
 ### Server → client
 
@@ -182,12 +182,12 @@ Accepted crossings broadcast state. Rejected crossings send `action:error` with
   so automatic reconnection keeps existing page listeners without registering them again.
 - [x] **Permissions come from the namespace:** each namespace only has its own handlers.
 
-| Namespace           | Handlers                                   |
-| ------------------- | ------------------------------------------ |
-| `/front-desk`       | `session:*`, `driver:*`                    |
-| `/race-control`     | `race:*`                                   |
-| `/lap-line-tracker` | `lap:cross`                               |
-| `/`                 | none, only receives `state`                |
+| Namespace           | Handlers                    |
+| ------------------- | --------------------------- |
+| `/front-desk`       | `session:*`, `driver:*`     |
+| `/race-control`     | `race:*`                    |
+| `/lap-line-tracker` | `lap:cross`                 |
+| `/`                 | none, only receives `state` |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
 

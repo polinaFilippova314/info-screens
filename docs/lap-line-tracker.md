@@ -5,15 +5,15 @@ Race control starts and ends races; the tracker does not control the race lifecy
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `src/laps.js` | Crossing handler, validation and lap calculations |
-| `src/track.js` | Five sample tracks and random track selection |
-| `src/race.js` | Assigns `race.trackId` once at race start |
-| `public/lap-line-tracker.html` | Tailwind layout, map, timer, lineup and buttons |
+| File                            | Purpose                                            |
+| ------------------------------- | -------------------------------------------------- |
+| `src/laps.js`                   | Crossing handler, validation and lap calculations  |
+| `src/track.js`                  | Five sample tracks and random track selection      |
+| `src/race.js`                   | Assigns `race.trackId` once at race start          |
+| `public/lap-line-tracker.html`  | Tailwind layout, map, timer, lineup and buttons    |
 | `public/js/lap-line-tracker.js` | Renders state, sends crossings and displays errors |
-| `public/js/utils.js` | Shared `formatTime()` helper |
-| `public/images/tracks/` | SVG circuit maps |
+| `public/js/utils.js`            | Shared `formatTime()` helper                       |
+| `public/images/tracks/`         | SVG circuit maps                                   |
 
 ## Connection and events
 
