@@ -67,6 +67,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI advised to use one const and reuse it in funcs and i did.
 - **Changed or rejected:** -
 
+### P10. Help with areYouSure func
+
+- **Asked:** Asked to check my function
+- **Kept:** AI gave me an advice to use as a parametr function and it'll work. i used an argument onApprove
+- **Changed or rejected:** -
+
 ---
 
 ## Alia

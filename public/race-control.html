@@ -13,15 +13,23 @@
       <header
         class="flex items-center gap-3 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface px-5 py-4"
       >
-        <svg class="block h-auto w-10 shrink-0" viewBox="8 12 64 52" aria-hidden="true">
+        <svg
+          class="block h-auto w-10 shrink-0"
+          viewBox="8 12 64 52"
+          aria-hidden="true"
+        >
           <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
           <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
         </svg>
         <div>
-          <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-content-muted">
+          <p
+            class="mb-1 text-[11px] font-bold uppercase tracking-[0.2em] text-content-muted"
+          >
             Race operations
           </p>
-          <h1 class="text-3xl leading-none font-extrabold italic uppercase tracking-[-0.04em]">
+          <h1
+            class="text-3xl leading-none font-extrabold italic uppercase tracking-[-0.04em]"
+          >
             Race control
           </h1>
         </div>
@@ -34,8 +42,13 @@
       ></p>
 
       <div id="race-control" class="flex flex-col gap-4">
-        <section id="before-race" class="hidden flex-col gap-4 [&:not(.hidden)]:flex">
-          <div class="overflow-hidden rounded-br-[14px] border border-panel-border bg-surface">
+        <section
+          id="before-race"
+          class="hidden flex-col gap-4 [&:not(.hidden)]:flex"
+        >
+          <div
+            class="overflow-hidden rounded-br-[14px] border border-panel-border bg-surface"
+          >
             <h2
               class="flex items-center gap-3 border-b border-panel-border p-4 text-sm font-bold uppercase tracking-[0.1em] before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-['']"
             >
@@ -55,24 +68,49 @@
           </button>
         </section>
 
-        <section id="during-race" class="hidden grid-cols-2 gap-3 [&:not(.hidden)]:grid [&>button]:cursor-pointer [&>button]:rounded-br-2xl [&>button]:py-10 [&>button]:text-2xl [&>button]:font-extrabold [&>button]:uppercase [&>button]:italic [&>button:focus-visible]:outline-2 [&>button:focus-visible]:outline-offset-[3px] [&>button:focus-visible]:outline-highlight">
-          <button data-mode="safe" type="button" class="bg-green-600 text-white hover:bg-green-700">
+        <section
+          id="during-race"
+          class="hidden grid-cols-2 gap-3 [&:not(.hidden)]:grid [&>button]:cursor-pointer [&>button]:rounded-br-2xl [&>button]:py-10 [&>button]:text-2xl [&>button]:font-extrabold [&>button]:uppercase [&>button]:italic [&>button:focus-visible]:outline-2 [&>button:focus-visible]:outline-offset-[3px] [&>button:focus-visible]:outline-highlight"
+        >
+          <button
+            data-mode="safe"
+            type="button"
+            class="bg-green-600 text-white hover:bg-green-700"
+          >
             Safe
           </button>
-          <button data-mode="hazard" type="button" class="bg-yellow-400 text-black hover:bg-yellow-500">
+          <button
+            data-mode="hazard"
+            type="button"
+            class="bg-yellow-400 text-black hover:bg-yellow-500"
+          >
             Hazard
           </button>
-          <button data-mode="danger" type="button" class="bg-red-600 text-white hover:bg-red-700">
+          <button
+            data-mode="danger"
+            type="button"
+            class="bg-red-600 text-white hover:bg-red-700"
+          >
             Danger
           </button>
-          <button data-mode="finish" type="button" class="chequered text-black [text-shadow:0_0_6px_#fff,0_0_6px_#fff] [background-size:40px_40px]">
+          <button
+            data-mode="finish"
+            type="button"
+            class="chequered text-black [text-shadow:0_0_6px_#fff,0_0_6px_#fff] [background-size:40px_40px]"
+          >
             Finish
           </button>
         </section>
 
-        <section id="after-race" class="hidden flex-col gap-4 [&:not(.hidden)]:flex">
-          <p class="rounded-br-[14px] border border-panel-border bg-surface p-4 text-content-muted">
-            Race finished. When all cars are back in the pit lane, end the session.
+        <section
+          id="after-race"
+          class="hidden flex-col gap-4 [&:not(.hidden)]:flex"
+        >
+          <p
+            class="rounded-br-[14px] border border-panel-border bg-surface p-4 text-content-muted"
+          >
+            Race finished. When all cars are back in the pit lane, end the
+            session.
           </p>
           <button
             id="end"
@@ -87,6 +125,7 @@
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/utils.js"></script>
     <script src="/js/race-control.js"></script>
   </body>
 </html>
