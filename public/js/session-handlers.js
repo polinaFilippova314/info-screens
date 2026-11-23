@@ -4,12 +4,28 @@ Authentication("front-desk", "Front desk access", (socket) => {
 	socket.on("state", (state) => {
 		renderSessions(state.sessions, socket);
 		renderActiveSession(state.race);
+		renderRaceInfo(state);
 	});
 
 	document.getElementById("new-session").onclick = () => {
 		createNewSession(socket);
 	};
 });
+
+function renderRaceInfo(state) {
+	const info = document.getElementById("race-info-content");
+	console.log(state.race);
+	info.replaceChildren();
+
+	const flagInfo = document.createElement("p");
+	const sessionid = document.createElement("p");
+	const raceTimer = document.createElement("p");
+
+	flagInfo.textContent = `Race state:${state.mode}`;
+	sessionid.textContent = `Session id:${state.race?.session.id}`;
+	raceTimer.textContent = `Time left:${formatTime(state.remainingMs ?? 0)}`;
+	info.append(sessionid, raceTimer, flagInfo);
+}
 
 // this renders the list of active sessions and the active session status on the front desk page.
 function renderActiveSession(race) {

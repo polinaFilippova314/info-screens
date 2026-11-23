@@ -39,13 +39,14 @@
         </section>
         <section id="race-info" aria-labelledby="race-info-heading" class="min-w-0 overflow-hidden rounded-br-[14px] border border-panel-border bg-surface [grid-area:info]">
           <h2 id="race-info-heading" class="m-0 flex items-center gap-3 border-b border-panel-border p-5 text-sm font-bold tracking-[0.1em] uppercase before:h-[18px] before:w-[5px] before:shrink-0 before:-skew-x-[15deg] before:bg-accent before:content-[''] bg-surface bg-[linear-gradient(115deg,var(--color-surface),transparent),repeating-conic-gradient(rgb(255_255_255_/_4%)_0%_25%,rgb(0_0_0_/_9%)_0%_50%)] [background-size:100%_100%,48px_48px]">Race info</h2>
-          <div id="race-info-content" class="min-h-40"></div>
+          <div id="race-info-content" class="min-h-40 max-h-60 overflow-y-auto space-y-3 px-5 py-4 text-base leading-relaxed"></div>
         </section>
       </main>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/auth.js"></script>
+     <script src="/js/utils.js"></script>
     <script src="/js/session-handlers.js"></script>
     <script src="/js/confirm-dialog.js"></script>
     
