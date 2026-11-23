@@ -109,7 +109,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 | front-desk       | `sessions`                                                                                                        |
 | next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                   |
 | race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                          |
-| lap-line-tracker | car buttons, drivers, lap counts, selected map and remaining time; buttons hidden + message when status `"ended"` |
+| lap-line-tracker | car buttons or an Automate button, drivers, lap counts, selected map and remaining time; a message replaces the controls when there is no active session |
 | leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                       |
 | race-countdown   | `remainingMs`                                                                                                     |
 | race-flags       | `mode`                                                                                                            |
@@ -131,6 +131,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 | Change mode          | race-control     | `race:mode`      | `{ mode }`                    |
 | End session          | race-control     | `race:end`       | —                             |
 | Car crossed the line | lap-line-tracker | `lap:cross`      | `sessionId, car`              |
+| Start automatic crossings | lap-line-tracker | `lap:cross-auto` | `sessionId`               |
 
 ### Server → client
 
@@ -150,14 +151,18 @@ have no acknowledgement. See [Sessions and Front Desk](sessions.md).
 `broadcastState(io)` sends to `/`, `/front-desk`, `/race-control`, and `/lap-line-tracker`.
 Front Desk and Lap-line Tracker trigger a broadcast on connection to load existing state.
 
-Lap-line Tracker sends two positional arguments on its authenticated namespace:
-the unchanged session ID and numeric car number. No acknowledgement is used.
+In manual mode, `lap:cross` sends the unchanged session ID and numeric car number
+as positional arguments on `/lap-line-tracker`. It uses no acknowledgement.
 Accepted crossings broadcast state. Rejected crossings send `action:error` with
 `{ message }` only to the requester, without changing lap data or broadcasting.
+In automatic mode, the server ignores `lap:cross` and `lap:cross-auto` starts
+simulated crossings for the given session. In manual mode, the server ignores
+`lap:cross-auto`.
 
 | Event          | To whom                                                            | Data                        |
 | -------------- | ------------------------------------------------------------------ | --------------------------- |
 | `state`        | everyone (on every change, on connect, every second during a race) | whole state + `remainingMs` |
+| `auto`         | the connecting `/lap-line-tracker` client, once per connection      | boolean automation flag     |
 | `action:error` | only the page that sent a wrong action                             | `{ message }`               |
 
 - [ ] **Invalid action:** driver errors (duplicate name, 9th driver, etc.) and
@@ -192,7 +197,7 @@ Accepted crossings broadcast state. Rejected crossings send `action:error` with
 | ------------------- | --------------------------- |
 | `/front-desk`       | `session:*`, `driver:*`     |
 | `/race-control`     | `race:*`                    |
-| `/lap-line-tracker` | `lap:cross`                 |
+| `/lap-line-tracker` | `lap:cross`, `lap:cross-auto` |
 | `/`                 | none, only receives `state` |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
@@ -202,6 +207,8 @@ Nobody can send `race:start` without the key, because the handler doesn't exist 
   `/front-desk` and `/lap-line-tracker` trigger a broadcast.
 
 ## 5. Edge cases
+
+The `lap:cross` checks below apply in manual mode.
 
 - [ ] Start race with no sessions → `action:error` "No sessions to start"
 - [ ] Start race when the current race is not ended → `action:error`

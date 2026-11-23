@@ -21,7 +21,7 @@ The page authenticates on `/lap-line-tracker` using `OBSERVER_KEY`.
 The server broadcasts state on connection, so an existing race appears immediately,
 even during Finish mode. Running races also broadcast timer updates every second.
 
-Each car button sends two positional arguments, not an object:
+In manual mode, each car button sends the session ID and car number as positional arguments.
 
 ```js
 socket.emit("lap:cross", race.session.id, driver.car);
@@ -31,6 +31,12 @@ Send the session ID unchanged (UUID strings for normal sessions, numbers in some
 development fixtures). The car number must be numeric. There is no success
 acknowledgement: accepted crossings broadcast the updated whole state. Failures
 send `action:error` with `{ message }` only to the requester and do not broadcast.
+
+The server sends the boolean `auto` flag once per tracker connection. When enabled,
+the page shows an **Automate** button that emits `lap:cross-auto` with the session ID.
+The server ignores manual clicks in this mode. Once started, a shared server timer
+checks every 2.5 seconds for a car eligible to cross based on the track's minimum
+lap time. The timer stops when it detects that the session ended or changed.
 
 ## Lap counting
 
@@ -60,14 +66,17 @@ not calculate the minimum time automatically.
 
 Rejected crossings leave the count, fastest time and last timestamp unchanged.
 The error appears above the buttons and clears on the next attempt.
-Fixtures or saved races without a valid `trackId` cannot record crossings; a new
-race started through the normal lifecycle assigns one.
+A new race gets a configured track ID. If a race exists without a `trackId` when
+the tracker connects, the server defaults it to `track-1`. An unrecognized ID
+produces a track configuration error on manual crossings.
 
 ## Display
 
-- Large buttons identify current cars (currently labelled `Car 1`, etc.).
+- In manual mode, large buttons identify current cars (`Car 1`, etc.).
 - The lineup shows car numbers, driver names and lap counts.
 - The current track ID selects the map; the timer uses server `remainingMs` and `formatTime()`.
+- Timer and lap counts refresh on each state update. The crossing controls stay in place during ordinary updates for the same active session.
+- The lap controls sit directly below the map and timer panel. The map image is hidden below 640 px.
 - Finish mode keeps the buttons available and the timer shows zero.
 - With no race or an ended session, buttons are removed and a message is displayed.
 - Tailwind breakpoints adapt the panels and button grid for narrow and wide screens.
@@ -75,6 +84,8 @@ race started through the normal lifecycle assigns one.
 ## Verification
 
 - Open the tracker during a race and confirm initial state, map and timer.
+- Confirm that timer updates preserve the car buttons during an active session.
+- In automatic mode, click **Automate** and confirm that laps update and the button disappears when the session ends.
 - First crossing: count 1, fastest time null.
 - Wait at least `minLapMs`; the next crossing produces the first completed lap time.
 - Complete slower and faster laps; confirm the shortest time is retained.
@@ -84,9 +95,7 @@ race started through the normal lifecycle assigns one.
 - Invalid session IDs and car numbers must leave state unchanged.
 - Check eight cars and long names in portrait and landscape on a real browser.
 
-Portrait/landscape still needs an interactive browser check before claiming full
-visual verification. Buttons currently rebuild on every state update; preserving
-them between timer updates would improve click stability and keyboard focus.
+Portrait and landscape layouts still need interactive browser verification.
 
 ## Separate known issue
 
