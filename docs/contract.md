@@ -12,12 +12,12 @@ Status: **proposal** — tick `[x]` when we both agree.
 
 - [ ] **Event names:** `topic:action`, lowercase. Examples: `session:add`, `driver:edit`, `race:start`, `lap:cross`.
 - [ ] **One big state event.** On every change the server sends the **whole state** to everyone
-  in one event: `state`. Each page takes only what it needs.
-  Why: our data is small (max 8 cars), and we only need to agree on one update event.
+      in one event: `state`. Each page takes only what it needs.
+      Why: our data is small (max 8 cars), and we only need to agree on one update event.
 - [ ] **On connect:** the server immediately sends `state` to the new page,
-  so a page opened in the middle of a race shows everything right away.
+      so a page opened in the middle of a race shows everything right away.
 - [ ] **Timer:** while a race is running, the server also sends `state` **every second**.
-  Pages never calculate time themselves (device clocks can be different from the server clock).
+      Pages never calculate time themselves (device clocks can be different from the server clock).
 
 ---
 
@@ -27,18 +27,18 @@ The server keeps one object in memory:
 
 ```js
 state = {
-	sessions: [
-		// upcoming sessions, in order. sessions[0] = next to brief
-		{
-			id: "550e8400-e29b-41d4-a716-446655440000",
-			drivers: [
-				{ car: 1, name: "Anna" },
-				{ car: 2, name: "Peter" },
-			],
-		},
-	],
-	race: null, // the race on the track, or the last race (see below)
-	mode: "danger", // current flag
+  sessions: [
+    // upcoming sessions, in order. sessions[0] = next to brief
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      drivers: [
+        { car: 1, name: "Anna" },
+        { car: 2, name: "Peter" },
+      ],
+    },
+  ],
+  race: null, // the race on the track, or the last race (see below)
+  mode: "danger", // current flag
 };
 ```
 
@@ -58,13 +58,13 @@ race = {
 ```
 
 - [ ] **Session id:** newly created sessions use a UUID string from `randomUUID()`.
-  Existing development fixtures still use numeric IDs; clients send the ID unchanged.
-  Front Desk displays `Session 1`, `Session 2`, etc. by current queue position, not ID.
-  Removing or starting a session renumbers the displayed queue; stored IDs stay unchanged.
+      Existing development fixtures still use numeric IDs; clients send the ID unchanged.
+      Front Desk displays `Session 1`, `Session 2`, etc. by current queue position, not ID.
+      Removing or starting a session renumbers the displayed queue; stored IDs stay unchanged.
 - [ ] **Driver is identified by car number** inside a session (car numbers are unique in a session).
-  The name can be edited freely — nothing else points to the name.
+      The name can be edited freely — nothing else points to the name.
 - [ ] **Cars:** numbers 1–8. The receptionist chooses an available number from the
-  driver dialog's dropdown. Removing a driver makes that number available again.
+      driver dialog's dropdown. Removing a driver makes that number available again.
 - [ ] **Max 8 drivers** per session. **Names unique** inside a session.
 - [ ] **Mode values:** `"safe"`, `"hazard"`, `"danger"`, `"finish"`. Start value: `"danger"` (nobody drives).
 - [ ] **Status values** (stage of the race, not the flag):
@@ -72,15 +72,15 @@ race = {
   - `"finished"` — Finish mode, cars are returning, laps are still counted
   - `"ended"` — Safety Official ended the session, laps are **not** counted
 - [ ] **The last race stays in `race`** with status `"ended"` until the next race starts.
-  This is how the leader board keeps showing the last results.
+      This is how the leader board keeps showing the last results.
 - [ ] **Timer:** store `endsAt`, not the remaining time. The server adds `remainingMs`
-  to the `state` it sends (`endsAt - now`, never below 0).
+      to the `state` it sends (`endsAt - now`, never below 0).
 
 ### Laps
 
 - [ ] First crossing: `lapCount = 1`, `lastCrossAt = now`, `fastestLapMs = null` (lap 1 just started).
 - [ ] Every next crossing: `lapTime = now - lastCrossAt` → `lapCount + 1`,
-  update `fastestLapMs` if `lapTime` is smaller, `lastCrossAt = now`.
+      update `fastestLapMs` if `lapTime` is smaller, `lastCrossAt = now`.
 - [ ] No completed lap yet → show `—`. On the leader board these cars are at the bottom.
 
 ### Race flow
@@ -104,15 +104,15 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 
 ### What each page shows
 
-| Page             | Shows                                                                                                             |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
-| front-desk       | `sessions`                                                                                                        |
-| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                   |
-| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                          |
+| Page             | Shows                                                                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| front-desk       | `sessions`                                                                                                                                               |
+| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                                                          |
+| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                                                                 |
 | lap-line-tracker | car buttons or an Automate button, drivers, lap counts, selected map and remaining time; a message replaces the controls when there is no active session |
-| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                       |
-| race-countdown   | `remainingMs`                                                                                                     |
-| race-flags       | `mode`                                                                                                            |
+| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                                                              |
+| race-countdown   | `remainingMs`                                                                                                                                            |
+| race-flags       | `mode`                                                                                                                                                   |
 
 ---
 
@@ -120,18 +120,18 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 
 ### Client → server
 
-| Action               | Page             | Event            | Data                          |
-| -------------------- | ---------------- | ---------------- | ----------------------------- |
-| Add session          | front-desk       | `session:add`    | no arguments                  |
-| Remove session       | front-desk       | `session:remove` | `sessionId`                   |
-| Add driver           | front-desk       | `driver:add`     | `sessionId, name, car, reply` |
-| Edit driver          | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
-| Remove driver        | front-desk       | `driver:remove`  | `sessionId, car, reply`       |
-| Start race           | race-control     | `race:start`     | —                             |
-| Change mode          | race-control     | `race:mode`      | `{ mode }`                    |
-| End session          | race-control     | `race:end`       | —                             |
-| Car crossed the line | lap-line-tracker | `lap:cross`      | `sessionId, car`              |
-| Start automatic crossings | lap-line-tracker | `lap:cross-auto` | `sessionId`               |
+| Action                    | Page             | Event            | Data                          |
+| ------------------------- | ---------------- | ---------------- | ----------------------------- |
+| Add session               | front-desk       | `session:add`    | no arguments                  |
+| Remove session            | front-desk       | `session:remove` | `sessionId`                   |
+| Add driver                | front-desk       | `driver:add`     | `sessionId, name, car, reply` |
+| Edit driver               | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
+| Remove driver             | front-desk       | `driver:remove`  | `sessionId, car, reply`       |
+| Start race                | race-control     | `race:start`     | —                             |
+| Change mode               | race-control     | `race:mode`      | `{ mode }`                    |
+| End session               | race-control     | `race:end`       | —                             |
+| Car crossed the line      | lap-line-tracker | `lap:cross`      | `sessionId, car`              |
+| Start automatic crossings | lap-line-tracker | `lap:cross-auto` | `sessionId`                   |
 
 ### Server → client
 
@@ -162,12 +162,12 @@ simulated crossings for the given session. In manual mode, the server ignores
 | Event          | To whom                                                            | Data                        |
 | -------------- | ------------------------------------------------------------------ | --------------------------- |
 | `state`        | everyone (on every change, on connect, every second during a race) | whole state + `remainingMs` |
-| `auto`         | the connecting `/lap-line-tracker` client, once per connection      | boolean automation flag     |
+| `auto`         | the connecting `/lap-line-tracker` client, once per connection     | boolean automation flag     |
 | `action:error` | only the page that sent a wrong action                             | `{ message }`               |
 
 - [ ] **Invalid action:** driver errors (duplicate name, 9th driver, etc.) and
-  race errors use `action:error` with `{ message }`.
-  The requesting page shows the message; failed actions do not change state.
+      race errors use `action:error` with `{ message }`.
+      The requesting page shows the message; failed actions do not change state.
 
 ---
 
@@ -183,41 +183,41 @@ simulated crossings for the given session. In manual mode, the server ignores
 | public pages     | `/`                 | —            | no key             |
 
 - [x] The page connects with `io("/<page>", { auth: { key } })`.
-  The namespace selects the role; clients do not send a role field.
-  Valid keys are reused from per-page `sessionStorage`.
+      The namespace selects the role; clients do not send a role field.
+      Valid keys are reused from per-page `sessionStorage`.
 - [x] The server checks the key in the namespace middleware (`np.use`) **before** the connection is accepted
 - [x] Wrong key → server waits **500ms**, then rejects with an error.
-  The server error is `"the provided key is Invalid"`; the page catches `connect_error`,
-  shows `"Incorrect Access Key"` and asks again.
+      The server error is `"the provided key is Invalid"`; the page catches `connect_error`,
+      shows `"Incorrect Access Key"` and asks again.
 - [x] Authentication setup runs once per client socket (`once("connect", ...)`),
-  so automatic reconnection keeps existing page listeners without registering them again.
+      so automatic reconnection keeps existing page listeners without registering them again.
 - [x] **Permissions come from the namespace:** each namespace only has its own handlers.
 
-| Namespace           | Handlers                    |
-| ------------------- | --------------------------- |
-| `/front-desk`       | `session:*`, `driver:*`     |
-| `/race-control`     | `race:*`                    |
+| Namespace           | Handlers                      |
+| ------------------- | ----------------------------- |
+| `/front-desk`       | `session:*`, `driver:*`       |
+| `/race-control`     | `race:*`                      |
 | `/lap-line-tracker` | `lap:cross`, `lap:cross-auto` |
-| `/`                 | none, only receives `state` |
+| `/`                 | none, only receives `state`   |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
 
 - [x] `broadcastState` sends `state` to **all** namespaces (list in `src/state.js`)
 - [x] Every namespace sends `state` on connect. `/` and `/race-control` send directly;
-  `/front-desk` and `/lap-line-tracker` trigger a broadcast.
+      `/front-desk` and `/lap-line-tracker` trigger a broadcast.
 
 ## 5. Edge cases
 
 The `lap:cross` checks below apply in manual mode.
 
-- [ ] Start race with no sessions → `action:error` "No sessions to start"
-- [ ] Start race when the current race is not ended → `action:error`
+- [x] Start race with no sessions → `action:error` "No sessions to start"
+- [x] Start race when the current race is not ended → `action:error`
 - [ ] Remove/edit a session that is racing → impossible: it is no longer in `sessions`, it is in `race`
 - [ ] `lap:cross` when `race` is null or status `"ended"` → ignored, `action:error`
 - [ ] `lap:cross` for a car that is not in the race → `action:error`
 - [ ] `lap:cross` with the wrong session ID, missing track configuration, or an elapsed
-  time below `minLapMs` → `action:error`, lap data unchanged
-- [ ] Start a session with 0 drivers → allowed (empty race, timer still works)
+      time below `minLapMs` → `action:error`, lap data unchanged
+- [x] Start a session with 0 drivers → not allowed
 - [ ] Mode change after `"finish"` → `action:error`
 
 ---
@@ -240,5 +240,5 @@ The `lap:cross` checks below apply in manual mode.
 | `public/css/style.css`          | together          | shared styles                                                               |
 
 - [ ] Browser code goes into `public/js/`, not inline in HTML.
-  The server needs `express.static` for `public/` so these files can be loaded.
+      The server needs `express.static` for `public/` so these files can be loaded.
 - [ ] Rule: change `src/state.js` only together (it's shared by everyone).

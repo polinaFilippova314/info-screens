@@ -79,6 +79,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI created styles
 - **Changed or rejected:** -
 
+### P12. Asked to check my check on 0 drivers on session
+
+- **Asked:** -||-
+- **Kept:** AI wrote that everything is fine but i needed to change the text of error message and i changed.
+- **Changed or rejected:** -
+
 ---
 
 ## Alia
