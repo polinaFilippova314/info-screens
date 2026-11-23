@@ -8,6 +8,11 @@ Authentication("front-desk", "Front desk access", (socket) => {
 
 	document.getElementById("new-session").onclick = () => {
 		createNewSession(socket);
+		// socket.on("state", (state) => {
+		// 	const session = state.sessions[state.sessions.length - 1]
+		// 	console.log(session)
+		// 	showDrivers(session, socket)
+		// });
 	};
 });
 
@@ -198,7 +203,10 @@ function freeCar(session) {
 }
 
 function createNewSession(socket) {
-	socket.emit("session:add");
+
+	socket.emit("session:add", ()=>{
+		showDrivers(session, socket)
+	});
 }
 function deleteSession(socket, sessionID) {
 	socket.emit("session:remove", sessionID);
