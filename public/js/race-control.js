@@ -8,10 +8,12 @@ Authentication("race-control", "Race control access", (socket) => {
 	});
 	//add event listeners for buttons
 	document.getElementById("start").addEventListener("click", () => {
-		socket.emit("race:start");
+		const onStart = () => socket.emit("race:start");
+		areYouSure(onStart);
 	});
 	document.getElementById("end").addEventListener("click", () => {
-		socket.emit("race:end");
+		const onEnd = () => socket.emit("race:end");
+		areYouSure(onEnd);
 	});
 	const duringBtn = document.querySelectorAll("[data-mode]");
 	for (const btn of duringBtn) {
