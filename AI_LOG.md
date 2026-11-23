@@ -79,6 +79,12 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI created styles
 - **Changed or rejected:** -
 
+### P12. Asked to write reademe
+
+- **Asked:** Asked to write readme
+- **Kept:** AI wrote
+- **Changed or rejected:** -
+
 ---
 
 ## Alia
