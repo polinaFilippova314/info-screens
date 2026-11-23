@@ -203,9 +203,8 @@ function freeCar(session) {
 }
 
 function createNewSession(socket) {
-
-	socket.emit("session:add", ()=>{
-		showDrivers(session, socket)
+	socket.emit("session:add", (session) => {
+		showDrivers(session, socket);
 	});
 }
 function deleteSession(socket, sessionID) {

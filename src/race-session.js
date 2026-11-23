@@ -10,7 +10,7 @@ export function raceSessionHandler(io) {
 				socket.emit("action:error", { message: "Something went wrong." });
 				return;
 			}
-			openDiolog(session)
+			openDiolog(session);
 			broadcastState(io);
 		});
 		socket.on("session:remove", (sessionid) => {
@@ -66,7 +66,7 @@ export function addNewSession() {
 		drivers: [],
 	};
 	state.sessions.push(session);
-	return session
+	return session;
 }
 
 export function deleteSession(sessionID) {

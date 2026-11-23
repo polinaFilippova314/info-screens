@@ -104,15 +104,15 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 
 ### What each page shows
 
-| Page             | Shows                                                                                                             |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
-| front-desk       | `sessions`                                                                                                        |
-| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                   |
-| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                          |
+| Page             | Shows                                                                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| front-desk       | `sessions`                                                                                                                                               |
+| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                                                          |
+| race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                                                                 |
 | lap-line-tracker | car buttons or an Automate button, drivers, lap counts, selected map and remaining time; a message replaces the controls when there is no active session |
-| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                       |
-| race-countdown   | `remainingMs`                                                                                                     |
-| race-flags       | `mode`                                                                                                            |
+| leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                                                              |
+| race-countdown   | `remainingMs`                                                                                                                                            |
+| race-flags       | `mode`                                                                                                                                                   |
 
 ---
 
@@ -120,18 +120,18 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 
 ### Client → server
 
-| Action               | Page             | Event            | Data                          |
-| -------------------- | ---------------- | ---------------- | ----------------------------- |
-| Add session          | front-desk       | `session:add`    | no arguments                  |
-| Remove session       | front-desk       | `session:remove` | `sessionId`                   |
-| Add driver           | front-desk       | `driver:add`     | `sessionId, name, car, reply` |
-| Edit driver          | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
-| Remove driver        | front-desk       | `driver:remove`  | `sessionId, car, reply`       |
-| Start race           | race-control     | `race:start`     | —                             |
-| Change mode          | race-control     | `race:mode`      | `{ mode }`                    |
-| End session          | race-control     | `race:end`       | —                             |
-| Car crossed the line | lap-line-tracker | `lap:cross`      | `sessionId, car`              |
-| Start automatic crossings | lap-line-tracker | `lap:cross-auto` | `sessionId`               |
+| Action                    | Page             | Event            | Data                          |
+| ------------------------- | ---------------- | ---------------- | ----------------------------- |
+| Add session               | front-desk       | `session:add`    | no arguments                  |
+| Remove session            | front-desk       | `session:remove` | `sessionId`                   |
+| Add driver                | front-desk       | `driver:add`     | `sessionId, name, car, reply` |
+| Edit driver               | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
+| Remove driver             | front-desk       | `driver:remove`  | `sessionId, car, reply`       |
+| Start race                | race-control     | `race:start`     | —                             |
+| Change mode               | race-control     | `race:mode`      | `{ mode }`                    |
+| End session               | race-control     | `race:end`       | —                             |
+| Car crossed the line      | lap-line-tracker | `lap:cross`      | `sessionId, car`              |
+| Start automatic crossings | lap-line-tracker | `lap:cross-auto` | `sessionId`                   |
 
 ### Server → client
 
@@ -162,7 +162,7 @@ simulated crossings for the given session. In manual mode, the server ignores
 | Event          | To whom                                                            | Data                        |
 | -------------- | ------------------------------------------------------------------ | --------------------------- |
 | `state`        | everyone (on every change, on connect, every second during a race) | whole state + `remainingMs` |
-| `auto`         | the connecting `/lap-line-tracker` client, once per connection      | boolean automation flag     |
+| `auto`         | the connecting `/lap-line-tracker` client, once per connection     | boolean automation flag     |
 | `action:error` | only the page that sent a wrong action                             | `{ message }`               |
 
 - [ ] **Invalid action:** driver errors (duplicate name, 9th driver, etc.) and
@@ -193,12 +193,12 @@ simulated crossings for the given session. In manual mode, the server ignores
   so automatic reconnection keeps existing page listeners without registering them again.
 - [x] **Permissions come from the namespace:** each namespace only has its own handlers.
 
-| Namespace           | Handlers                    |
-| ------------------- | --------------------------- |
-| `/front-desk`       | `session:*`, `driver:*`     |
-| `/race-control`     | `race:*`                    |
+| Namespace           | Handlers                      |
+| ------------------- | ----------------------------- |
+| `/front-desk`       | `session:*`, `driver:*`       |
+| `/race-control`     | `race:*`                      |
 | `/lap-line-tracker` | `lap:cross`, `lap:cross-auto` |
-| `/`                 | none, only receives `state` |
+| `/`                 | none, only receives `state`   |
 
 Nobody can send `race:start` without the key, because the handler doesn't exist in `/`.
 
