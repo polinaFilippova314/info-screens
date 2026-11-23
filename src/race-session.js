@@ -92,8 +92,9 @@ export function addDriver(sessionid, driverName, car) {
 	if (!session) return { error: "Session is not found." };
 	const foundCar = nextFreeCar(session);
 	if (!foundCar) return { error: "Session is full." };
-	if (!Number.isInteger(car) || car < 1 || car > 8) return { error: "Select a Car." };
-	
+	if (!Number.isInteger(car) || car < 1 || car > 8)
+		return { error: "Select a Car." };
+
 	if (driverName === "") return { error: "Name can't be empty." };
 
 	const validDriver = isValidDriver(session, driverName);

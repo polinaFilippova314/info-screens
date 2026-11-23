@@ -5,8 +5,14 @@ export function lapTrackerHandler(io) {
 	let automationTimer = null;
 	io.of("/lap-line-tracker").on("connection", (socket) => {
 		broadcastState(io);
+		if (state.race && state.race.trackId === undefined)
+			state.race.trackId = "track-1";
+
 		socket.emit("auto", isAuto);
 		socket.on("lap:cross", (sessionid, car) => {
+			if (isAuto) {
+				return;
+			}
 			const result = updateCarLap(sessionid, car);
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
@@ -20,26 +26,25 @@ export function lapTrackerHandler(io) {
 			}
 
 			if (automationTimer !== null) return;
-			automationTimer = setInterval(
-				() => {
-					if (
-						!state.race ||
-						state.race.status === "ended" ||
-						state.race.session.id !== sessionid
-					) {
-						clearInterval(automationTimer);
-						automationTimer = null;
-						return;
-					}
-					const car = randomDriver(state.race, socket);
-					if (car.error) return;
-					const result = updateCarLap(sessionid, car);
-					if (result.error) {
-						socket.emit("action:error", { message: result.error });
-						return;
-					}
-					broadcastState(io);
-				}, 2500);
+			automationTimer = setInterval(() => {
+				if (
+					!state.race ||
+					state.race.status === "ended" ||
+					state.race.session.id !== sessionid
+				) {
+					clearInterval(automationTimer);
+					automationTimer = null;
+					return;
+				}
+				const car = randomDriver(state.race, socket);
+				if (car.error) return;
+				const result = updateCarLap(sessionid, car);
+				if (result.error) {
+					socket.emit("action:error", { message: result.error });
+					return;
+				}
+				broadcastState(io);
+			}, 2500);
 		});
 	});
 }

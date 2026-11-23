@@ -12,12 +12,13 @@ Authentication("lap-line-tracker", "lap line tracker access", (socket) => {
 	}
 	socket.on("auto", (isAutomatic) => {
 		automationEnabled = isAutomatic;
-		renderControls();
+		if (latestState) renderControls();
 	});
 	console.log(isAuto, automationEnabled);
 	socket.on("state", (state) => {
 		const sessionChanged =
 			latestState?.race?.session.id !== state.race?.session.id;
+		latestState = state;
 		if (
 			!state.race ||
 			state.race.status === "ended" ||
@@ -26,10 +27,11 @@ Authentication("lap-line-tracker", "lap line tracker access", (socket) => {
 		) {
 			isAuto = false;
 		}
+		if (!state.race || state.race.status === "ended" || sessionChanged) {
+			renderControls();
+		}
 		renderCurrentTrack(state);
 		renderActiveSession(state.race);
-		latestState = state;
-		renderControls();
 	});
 });
 
@@ -42,6 +44,8 @@ function renderCurrentTrack(state) {
 	document.getElementById("lap-race-timer").textContent = formatTime(
 		state.remainingMs ?? 0,
 	);
+
+	if (race && race.trackId === undefined) race.trackId = "track-1";
 	const hasTrack = Boolean(race && race.status !== "ended" && race.trackId);
 	image.hidden = !hasTrack;
 	empty.hidden = hasTrack;
@@ -111,14 +115,17 @@ function renderLapLineTracker(race, socket) {
 function renderAutomatedTracker(race, socket) {
 	const container = document.getElementById("lap-crossing-automation");
 	const list = document.getElementById("lap-line-tracker-parent-container");
+	const sessionMsg = document.getElementById("auto-session-msg");
+
 	document.getElementById("lap-crossing-automation-container").hidden = false;
+	container.replaceChildren();
+	list.hidden = true;
+
 	if (!race || race.status === "ended") {
-		list.textContent = "No active session ....";
+		sessionMsg.textContent = "No active session";
 		return;
 	}
-	list.hidden = true;
-	container.replaceChildren();
-
+	sessionMsg.textContent = "Automatic lap tracking"
 	const btn = document.createElement("button");
 	btn.textContent = "Automate";
 	btn.addEventListener("click", () => {

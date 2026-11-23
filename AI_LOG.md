@@ -118,3 +118,9 @@ Each entry is committed together with the code it describes.
 - **Asked:** Asked AI to make the track map and buttons smaller, including on phones.
 - **Kept:** Smaller map, more compact car and Automate buttons, responsive text and spacing, and four car-button columns on larger screens.
 - **Changed or rejected:** Kept the existing tracking and automation logic unchanged.
+
+### A9. Lap-line Tracker button refresh and layout
+
+- **Asked:** Asked AI what it thought of the reviewer’s comment about missed clicks, asked for feedback on my changes, and asked it to fix the space below the timer.
+- **Kept:** Feedback on when the buttons refresh and the layout fix that puts the lap controls directly below the timer.
+- **Changed or rejected:** -
