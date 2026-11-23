@@ -14,7 +14,6 @@ Authentication("lap-line-tracker", "lap line tracker access", (socket) => {
 		automationEnabled = isAutomatic;
 		if (latestState) renderControls();
 	});
-	console.log(isAuto, automationEnabled);
 	socket.on("state", (state) => {
 		const sessionChanged =
 			latestState?.race?.session.id !== state.race?.session.id;

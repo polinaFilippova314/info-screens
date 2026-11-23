@@ -1,6 +1,6 @@
 //double check of click
-function areYouSure(onApprove) {
-	renderDialog();
+function areYouSure(onApprove, msg) {
+	renderDialog(msg);
 	const dialog = document.getElementById("dialog-approve");
 	dialog.showModal();
 	dialog.addEventListener("close", () => {
@@ -17,11 +17,11 @@ function areYouSure(onApprove) {
 	};
 }
 //render of dialog
-function renderDialog() {
+function renderDialog(msg) {
 	const dialog = document.createElement("dialog");
 	dialog.id = "dialog-approve";
 	const title = document.createElement("h3");
-	title.textContent = "Are you sure?";
+	title.textContent = msg ? msg : "Are you sure?";
 	title.className = "mb-4 text-xl font-bold italic";
 	dialog.append(title);
 	const cancelBtn = document.createElement("button");

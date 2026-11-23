@@ -8,11 +8,6 @@ Authentication("front-desk", "Front desk access", (socket) => {
 
 	document.getElementById("new-session").onclick = () => {
 		createNewSession(socket);
-		// socket.on("state", (state) => {
-		// 	const session = state.sessions[state.sessions.length - 1]
-		// 	console.log(session)
-		// 	showDrivers(session, socket)
-		// });
 	};
 });
 
@@ -72,10 +67,11 @@ function renderSessions(sessions, socket) {
 		del.textContent = "Delete session";
 		del.setAttribute("aria-label", `Delete Session ${index + 1}`);
 		del.onclick = () => {
-			if (!window.confirm(`Delete Session ${index + 1} and all its drivers?`)) {
-				return;
-			}
-			deleteSession(socket, session.id);
+			const deleteRace = () => deleteSession(socket, session.id);
+			areYouSure(
+				deleteRace,
+				`Delete Session ${index + 1} and all its drivers?`,
+			);
 		};
 
 		item.append(title, manage, del);
@@ -123,30 +119,38 @@ function showDrivers(session, socket) {
 			const edit = document.createElement("button");
 			edit.textContent = "Edit";
 			edit.onclick = () => {
-				if (
-					!window.confirm(
-						`Rename "${driver.name}" (Car ${driver.car}) to "${input.value}"?`,
-					)
-				) {
-					return;
-				}
-				error.textContent = "";
-				socket.emit("driver:edit", session.id, driver.car, input.value, () => {
-					input.value = "";
-				});
+				const editDriver = () => {
+					error.textContent = "";
+					socket.emit(
+						"driver:edit",
+						session.id,
+						driver.car,
+						input.value,
+						() => {
+							input.value = "";
+						},
+					);
+				};
+				areYouSure(
+					editDriver,
+					`Rename "${driver.name}" (Car ${driver.car}) to "${input.value}"?`,
+				);
 			};
 
 			//remove :>
 			const remove = document.createElement("button");
 			remove.textContent = "Delete";
 			remove.onclick = () => {
-				if (!window.confirm(`Delete "${driver.name}" (Car ${driver.car})?`)) {
-					return;
-				}
-				error.textContent = "";
-				socket.emit("driver:remove", session.id, driver.car, () => {
-					input.value = "";
-				});
+				const deleteDriver = () => {
+					error.textContent = "";
+					socket.emit("driver:remove", session.id, driver.car, () => {
+						input.value = "";
+					});
+				};
+				areYouSure(
+					deleteDriver,
+					`Delete "${driver.name}" (Car ${driver.car})?`,
+				);
 			};
 
 			row.append(edit, remove);
@@ -198,7 +202,6 @@ function freeCar(session) {
 			cars.push(car);
 		}
 	}
-	console.log("herre", cars);
 	return cars;
 }
 
