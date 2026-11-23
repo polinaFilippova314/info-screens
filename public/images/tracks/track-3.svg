@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+<title id="title">Crescent Run circuit map</title>
+<desc id="description">Formula-style red circuit silhouette with a black and white checker start and finish stripe. Illustrative layout, not a real Formula One circuit.</desc>
+<defs><pattern id="start-checks" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><path d="M0 0h4v4H0Zm4 4h4v4H4Z" fill="#111"/></pattern></defs>
+<rect width="640" height="360" fill="#202632"/>
+<path d="M 240 70 H 450 C 525 70 558 115 530 157 L 483 216 Q 460 242 430 224 L 370 184 Q 335 160 315 198 L 270 278 Q 250 313 211 301 L 128 272 Q 90 258 112 222 L 163 150 Q 175 133 161 113 Q 131 70 240 70 Z" fill="none" stroke="#ff343f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="286" y="58" width="12" height="24" rx="1" fill="url(#start-checks)" stroke="#fff" stroke-width="1"/>
+</svg>

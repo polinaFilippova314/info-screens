@@ -16,6 +16,7 @@ import { addTestLeaders } from "./dev/test-leaders.js";
 import { addTestNewRace } from "./dev/test-newRace.js";
 import { addTestSessions } from "./dev/test-sessions.js";
 import { authenticateEmployee } from "./src/authenticate.js";
+import { lapTrackerHandler } from "./src/laps.js";
 import { registerRaceHandlers, resumeRace } from "./src/race.js";
 import { raceSessionHandler } from "./src/race-session.js";
 import { getStateForClients, loadState } from "./src/state.js";
@@ -40,8 +41,10 @@ const io = new Server(server);
 // authenticate the key for corresponding endpoint
 authenticateEmployee(io);
 raceSessionHandler(io);
+lapTrackerHandler(io);
 loadState();
 resumeRace(io);
+
 if (testFlag) {
 	cycleMode(io);
 }
@@ -60,6 +63,7 @@ io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);
 	socket.emit("state", getStateForClients());
 });
+
 //only for registered
 io.of("/race-control").on("connection", (socket) => {
 	console.log(`race-control connected`);

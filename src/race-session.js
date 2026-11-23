@@ -12,9 +12,9 @@ export function raceSessionHandler(io) {
 			deleteSession(sessionid);
 			broadcastState(io);
 		});
-		socket.on("driver:add", (sessionid, value, handle) => {
+		socket.on("driver:add", (sessionid, value, car, handle) => {
 			value = value.toString().trim();
-			const result = addDriver(sessionid, value);
+			const result = addDriver(sessionid, value, Number(car));
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
 				return;
@@ -87,11 +87,13 @@ function isValidDriver(session, name) {
 function getSession(id) {
 	return state.sessions.find((s) => s.id === id);
 }
-export function addDriver(sessionid, driverName) {
+export function addDriver(sessionid, driverName, car) {
 	const session = getSession(sessionid);
 	if (!session) return { error: "Session is not found." };
-	const car = nextFreeCar(session);
-	if (!car) return { error: "Session is full." };
+	const foundCar = nextFreeCar(session);
+	if (!foundCar) return { error: "Session is full." };
+	if (!Number.isInteger(car) || car < 1 || car > 8)
+		return { error: "Select a Car." };
 
 	if (driverName === "") return { error: "Name can't be empty." };
 

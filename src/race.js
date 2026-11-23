@@ -1,5 +1,6 @@
 import { RACE_DURATION_MS } from "../config.js";
 import { broadcastState, state } from "./state.js";
+import { randomTrack } from "./track.js";
 
 const modes = ["safe", "hazard", "danger", "finish"];
 
@@ -22,6 +23,7 @@ export function registerRaceHandlers(io, socket) {
 			status: "running",
 			endsAt: Date.now() + RACE_DURATION_MS,
 			laps: {},
+			trackId: randomTrack(),
 		};
 		startTimer(io);
 		state.mode = "safe";
