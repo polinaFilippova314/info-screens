@@ -112,3 +112,9 @@ Each entry is committed together with the code it describes.
 - **Asked:** Asked AI to review car selection, style the dropdown and update documentation.
 - **Kept:** Dropdown styling, integer validation for cars 1–8, and contract and sessions documentation updates.
 - **Changed or rejected:** Kept the dropdown resetting on state updates and left duplicate-car validation unchanged.
+
+### A8. Lap-line Tracker sizing
+
+- **Asked:** Asked AI to make the track map and buttons smaller, including on phones.
+- **Kept:** Smaller map, more compact car and Automate buttons, responsive text and spacing, and four car-button columns on larger screens.
+- **Changed or rejected:** Kept the existing tracking and automation logic unchanged.

@@ -28,7 +28,7 @@
               <h2 id="current-track-heading" class="text-xl font-extrabold">Waiting for a race</h2>
             </div>
             </div>
-            <img id="current-track-map" hidden alt="" width="640" height="360" class="mx-auto max-h-72 w-11/12 object-contain" />
+            <img id="current-track-map" hidden alt="" width="640" height="360" class="mx-auto max-h-56 w-5/6 object-contain" />
             <p id="current-track-empty" class="p-6 text-sm text-content-muted">The circuit map will appear when a race starts.</p>
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-panel-border bg-page px-5 py-4">
               <p class="text-xs font-bold tracking-wider text-content-muted uppercase">Time remaining</p>
@@ -42,7 +42,7 @@
               <p class="mb-2 text-xs font-bold tracking-widest text-green-400 uppercase">Automatic lap tracking</p>
               <p class="mt-2 max-w-lg text-sm leading-relaxed text-content-muted">Simulate crossings for randomly selected cars while respecting the track's minimum lap time.</p>
             </div>
-            <div id="lap-crossing-automation" class="shrink-0 [&&_button]:min-h-12 [&&_button]:rounded-lg [&&_button]:border-green-500 [&&_button]:bg-green-500 [&&_button]:px-6 [&&_button]:py-3 [&&_button]:text-base [&&_button]:font-bold [&&_button]:text-page [&&_button:hover]:border-green-400 [&&_button:hover]:bg-green-400 [&&_button:focus-visible]:outline-green-400"></div>
+            <div id="lap-crossing-automation" class="shrink-0 [&&_button]:min-h-11 [&&_button]:rounded-lg [&&_button]:border-green-500 [&&_button]:bg-green-500 [&&_button]:px-4 [&&_button]:py-2.5 [&&_button]:text-sm md:[&&_button]:text-base [&&_button]:font-bold [&&_button]:text-page [&&_button:hover]:border-green-400 [&&_button:hover]:bg-green-400 [&&_button:focus-visible]:outline-green-400"></div>
           </div>
         </div>
        
@@ -59,7 +59,7 @@
         <section id="lap-line-tracker-parent-container" aria-labelledby="crossing-heading" class="min-w-0 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface p-5 md:p-6 lg:col-span-2 lg:col-start-2 lg:row-start-2">
           <p id="lap-crossing-error" role="alert" class="mb-4 rounded border border-accent bg-error-surface p-3 text-sm text-content empty:hidden"></p>
           <div id="lap-line-tracker-container" role="status" class="text-sm text-content-muted empty:hidden"></div>
-          <div id="lap-line-tracker-buttons" class="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2 [&&>button]:min-h-28 [&&>button]:rounded-lg [&&>button]:border-panel-border [&&>button]:bg-surface-raised [&&>button]:p-4 [&&>button]:font-timing [&&>button]:text-2xl [&&>button]:text-content [&&>button:hover]:border-highlight [&&>button:hover]:bg-surface-hover [&&>button:active]:bg-page [&&>button:focus-visible]:outline-highlight"></div>
+          <div id="lap-line-tracker-buttons" class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 [&&>button]:min-h-16 sm:[&&>button]:min-h-20 [&&>button]:rounded-lg [&&>button]:border-panel-border [&&>button]:bg-surface-raised [&&>button]:p-2 sm:[&&>button]:p-3 [&&>button]:font-timing [&&>button]:text-lg sm:[&&>button]:text-xl [&&>button]:text-content [&&>button:hover]:border-highlight [&&>button:hover]:bg-surface-hover [&&>button:active]:bg-page [&&>button:focus-visible]:outline-highlight"></div>
         </section>
       </main>
 
