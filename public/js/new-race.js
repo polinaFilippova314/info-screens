@@ -9,9 +9,9 @@ socket.on("state", (state) => {
 
 	const padlock = document.getElementById("active-session-heading");
 	state.race?.status === "ended"
-		? padlock.textContent = "Proceed to the paddock."
-		: padlock.textContent = "Get ready to race.";
-	
+		? (padlock.textContent = "Proceed to the paddock.")
+		: (padlock.textContent = "Get ready to race.");
+
 	renderNextSession(state.sessions[0], status);
 });
 

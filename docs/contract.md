@@ -107,7 +107,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 | Page             | Shows                                                                                                                                                    |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | front-desk       | `sessions`                                                                                                                                               |
-| next-race        | `sessions[0]`; "Proceed to the paddock." when race status is `"ended"`; "Get ready to race." otherwise |
+| next-race        | `sessions[0]`; "Proceed to the paddock." when race status is `"ended"`; "Get ready to race." otherwise                                                   |
 | race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                                                                 |
 | lap-line-tracker | car buttons or an Automate button, drivers, lap counts, selected map and remaining time; a message replaces the controls when there is no active session |
 | leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                                                              |

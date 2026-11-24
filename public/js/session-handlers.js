@@ -14,7 +14,6 @@ Authentication("front-desk", "Front desk access", (socket) => {
 
 function renderRaceInfo(state) {
 	const info = document.getElementById("race-info-content");
-	console.log(state.race);
 	info.replaceChildren();
 
 	const flagInfo = document.createElement("p");
@@ -124,7 +123,7 @@ function showDrivers(session, socket) {
 	};
 
 	const list = document.createElement("div");
-
+	let lastCars = null;
 	function fillList(session) {
 		list.replaceChildren();
 		for (const driver of session.drivers) {
@@ -174,18 +173,21 @@ function showDrivers(session, socket) {
 		}
 
 		const cars = freeCar(session);
-		select.replaceChildren();
-
-		const option = document.createElement("option");
-		option.textContent = `Choose a car`;
-		select.appendChild(option);
-		for (const car of cars) {
+		if (lastCars === null || cars.toString() !== lastCars.toString()) {
+			console.log(lastCars, ">>", cars);
+			select.replaceChildren();
 			const option = document.createElement("option");
-			option.value = car;
-			option.textContent = `Car - ${car}`;
-
+			option.textContent = `Choose a car`;
 			select.appendChild(option);
+			for (const car of cars) {
+				const option = document.createElement("option");
+				option.value = car;
+				option.textContent = `Car - ${car}`;
+
+				select.appendChild(option);
+			}
 		}
+		lastCars = cars;
 	}
 
 	fillList(session);
