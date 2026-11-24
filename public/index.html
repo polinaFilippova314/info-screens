@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Info screens</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="app-theme flex min-h-screen items-center justify-center p-4">
+    <main
+      class="w-full max-w-2xl rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface p-6 sm:p-10"
+    >
+      <div class="flex items-center gap-4">
+        <svg class="block h-auto w-12 shrink-0 sm:w-16" viewBox="8 12 64 52" aria-hidden="true">
+          <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
+          <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
+        </svg>
+        <div>
+          <p class="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-content-muted sm:text-sm">
+            Beachside Racetrack
+          </p>
+          <h1 class="text-3xl leading-none font-extrabold italic uppercase tracking-[-0.04em] sm:text-5xl">
+            Info screens
+          </h1>
+        </div>
+      </div>
+
+      <div
+        class="mt-8 grid gap-6 sm:grid-cols-2 [&_h2]:mb-3 [&_h2]:flex [&_h2]:items-center [&_h2]:gap-3 [&_h2]:text-sm [&_h2]:font-bold [&_h2]:uppercase [&_h2]:tracking-[0.1em] [&_h2]:before:h-[18px] [&_h2]:before:w-[5px] [&_h2]:before:-skew-x-[15deg] [&_h2]:before:bg-accent [&_h2]:before:content-[''] [&_ul]:grid [&_ul]:gap-2 [&_a]:block [&_a]:rounded [&_a]:border [&_a]:border-panel-border [&_a]:bg-surface-raised [&_a]:px-4 [&_a]:py-3 [&_a]:font-semibold [&_a:hover]:bg-surface-hover [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-highlight [&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:text-content-muted"
+      >
+        <section>
+          <h2>Staff (access key)</h2>
+          <ul>
+            <li><a href="/front-desk">Front Desk <small>Receptionist</small></a></li>
+            <li><a href="/race-control">Race Control <small>Safety Official</small></a></li>
+            <li><a href="/lap-line-tracker">Lap-line Tracker <small>Lap-line Observer</small></a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Public screens</h2>
+          <ul>
+            <li><a href="/leader-board">Leader Board <small>Spectators</small></a></li>
+            <li><a href="/next-race">Next Race <small>Race drivers</small></a></li>
+            <li><a href="/race-countdown">Race Countdown <small>Race drivers</small></a></li>
+            <li><a href="/race-flags">Race Flags <small>Race drivers</small></a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -83,7 +83,7 @@ io.of("/race-control").on("connection", (socket) => {
 });
 
 app.get("/", (_req, res) => {
-	res.send("Server works");
+	res.sendFile(path.join(import.meta.dirname, "public", "index.html"));
 });
 for (const page of pages) {
 	app.get(`/${page}`, (_req, res) => {
@@ -97,6 +97,11 @@ if (isRecords) {
 		res.sendFile(path.join(import.meta.dirname, "public", "records.html"));
 	});
 }
+
+// 404: must be the last handler, after static files and all routes (also /records)
+app.use((_req, res) => {
+	res.status(404).sendFile(path.join(import.meta.dirname, "public", "404.html"));
+});
 
 server.listen(PORT, () => {
 	console.log(`Server running on http://localhost:${PORT}`);

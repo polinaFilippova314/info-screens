@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Info screens/Page not found</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="app-theme flex min-h-screen items-center justify-center p-4">
+    <main
+      class="w-full max-w-lg rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface p-6 sm:p-10"
+    >
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-content-muted">
+        Beachside Racetrack
+      </p>
+      <h1 class="font-timing text-7xl font-bold text-highlight">404</h1>
+      <p class="mt-2 text-2xl font-extrabold italic uppercase">Off track</p>
+      <p class="mt-4 text-content-muted">This page doesn't exist. Choose one of the screens:</p>
+      <ul
+        class="mt-4 grid grid-cols-2 gap-2 [&_a]:block [&_a]:rounded [&_a]:border [&_a]:border-panel-border [&_a]:bg-surface-raised [&_a]:px-3 [&_a]:py-2 [&_a]:font-semibold [&_a:hover]:bg-surface-hover [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-highlight"
+      >
+        <li><a href="/front-desk">Front Desk</a></li>
+        <li><a href="/race-control">Race Control</a></li>
+        <li><a href="/lap-line-tracker">Lap-line Tracker</a></li>
+        <li><a href="/leader-board">Leader Board</a></li>
+        <li><a href="/next-race">Next Race</a></li>
+        <li><a href="/race-countdown">Race Countdown</a></li>
+        <li><a href="/race-flags">Race Flags</a></li>
+      </ul>
+    </main>
+  </body>
+</html>
