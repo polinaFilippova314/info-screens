@@ -79,13 +79,17 @@ Each entry is committed together with the code it describes.
 - **Kept:** AI created styles
 - **Changed or rejected:** -
 
-### P12. Asked to check my check on 0 drivers on session
+### P12. Asked to write reademe
+
+- **Asked:** Asked to write readme
+- **Kept:** AI wrote
+### P13. Asked to check my check on 0 drivers on session
 
 - **Asked:** -||-
 - **Kept:** AI wrote that everything is fine but i needed to change the text of error message and i changed.
 - **Changed or rejected:** -
 
-### P13. 404 and front page
+### P14. 404 and front page
 
 - **Asked:** to help write styles for 404 and front page
 - **Kept:** I took style that AI wrote
