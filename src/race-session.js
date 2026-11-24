@@ -18,41 +18,45 @@ export function raceSessionHandler(io) {
 			broadcastState(io);
 		});
 		socket.on("driver:add", (sessionid, value, car, handle) => {
+			if (
+				typeof value !== "string" ||
+				typeof car !== "string" ||
+				typeof handle !== "function"
+			) {
+				socket.emit("action:error", { message: "Something went wrong." });
+				return;
+			}
 			value = value.toString().trim();
 			const result = addDriver(sessionid, value, Number(car));
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
 				return;
 			}
-			if (typeof handle !== "function") {
-				socket.emit("action:error", { message: "Something went wrong." });
-				return;
-			}
 			handle(result);
 			broadcastState(io);
 		});
 		socket.on("driver:edit", (sessionid, car, value, handle) => {
+			if (typeof value !== "string" || typeof handle !== "function") {
+				socket.emit("action:error", { message: "Something went wrong." });
+				return;
+			}
 			value = value.toString().trim();
 			const result = editDriver(sessionid, car, value);
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
 				return;
 			}
-			if (typeof handle !== "function") {
-				socket.emit("action:error", { message: "Something went wrong." });
-				return;
-			}
 			handle(result);
 			broadcastState(io);
 		});
 		socket.on("driver:remove", (sessionid, car, handle) => {
+			if (typeof handle !== "function") {
+				socket.emit("action:error", { message: "Something went wrong." });
+				return;
+			}
 			const result = deleteDriver(sessionid, car);
 			if (result.error) {
 				socket.emit("action:error", { message: result.error });
-				return;
-			}
-			if (typeof handle !== "function") {
-				socket.emit("action:error", { message: "Something went wrong." });
 				return;
 			}
 			handle(result);
@@ -98,6 +102,8 @@ export function addDriver(sessionid, driverName, car) {
 	if (!session) return { error: "Session is not found." };
 	const foundCar = nextFreeCar(session);
 	if (!foundCar) return { error: "Session is full." };
+	if (session.drivers.some((d) => d.car === car))
+		return { error: "Car already taken." };
 	if (!Number.isInteger(car) || car < 1 || car > 8)
 		return { error: "Select a Car." };
 

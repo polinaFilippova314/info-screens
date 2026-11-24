@@ -152,3 +152,9 @@ Each entry is committed together with the code it describes.
 - **Asked:** Asked AI what it thought of the reviewer’s comment about missed clicks, asked for feedback on my changes, and asked it to fix the space below the timer.
 - **Kept:** Feedback on when the buttons refresh and the layout fix that puts the lap controls directly below the timer.
 - **Changed or rejected:** -
+
+### A10. Next Race and Front Desk review fixes
+
+- **Asked:** Asked AI to check my fixes then update the documentation.
+- **Kept:** Feedback on when to show the paddock message and how to validate driver names and car assignments, plus updates to the contract and Front Desk guide.
+- **Changed or rejected:** -

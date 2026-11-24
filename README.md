@@ -17,15 +17,15 @@ When the Lap-line Observer taps a car, the leader board updates for everyone.
 
 ## Interfaces
 
-| Interface | Who uses it | Route | Access key |
-|---|---|---|---|
-| Front Desk | Receptionist | `/front-desk` | `RECEPTIONIST_KEY` |
-| Race Control | Safety Official (phone) | `/race-control` | `SAFETY_KEY` |
-| Lap-line Tracker | Lap-line Observer (tablet) | `/lap-line-tracker` | `OBSERVER_KEY` |
-| Leader Board | Spectators | `/leader-board` | — |
-| Next Race | Race drivers | `/next-race` | — |
-| Race Countdown | Race drivers | `/race-countdown` | — |
-| Race Flags | Race drivers | `/race-flags` | — |
+| Interface        | Who uses it                | Route               | Access key         |
+| ---------------- | -------------------------- | ------------------- | ------------------ |
+| Front Desk       | Receptionist               | `/front-desk`       | `RECEPTIONIST_KEY` |
+| Race Control     | Safety Official (phone)    | `/race-control`     | `SAFETY_KEY`       |
+| Lap-line Tracker | Lap-line Observer (tablet) | `/lap-line-tracker` | `OBSERVER_KEY`     |
+| Leader Board     | Spectators                 | `/leader-board`     | —                  |
+| Next Race        | Race drivers               | `/next-race`        | —                  |
+| Race Countdown   | Race drivers               | `/race-countdown`   | —                  |
+| Race Flags       | Race drivers               | `/race-flags`       | —                  |
 
 The employee interfaces ask for an access key. The public screens are open and have a **Fullscreen** button.
 
@@ -52,10 +52,10 @@ export OBSERVER_KEY=333
 
 With the example above, the keys to type in the interfaces are:
 
-| Interface | Key |
-|---|---|
-| Front Desk | `111` |
-| Race Control | `222` |
+| Interface        | Key   |
+| ---------------- | ----- |
+| Front Desk       | `111` |
+| Race Control     | `222` |
 | Lap-line Tracker | `333` |
 
 If a key is missing, the server prints which one and how to set it, and exits.
@@ -185,16 +185,16 @@ To start from scratch, stop the server and delete `data/state.json`.
 
 ## Tech stack and why we chose it
 
-| Technology | Why |
-|---|---|
-| **Node.js** | Required by the brief for the server. |
-| **Socket.IO** | Required by the brief. It keeps an open connection to every screen, so the server can push changes at once, without polling. **Namespaces** give each employee interface its own room with its own access key. |
-| **Express** | A small, simple way to serve the pages and static files. |
-| **Plain HTML + JavaScript** | The pages are small and only show data from the server, so a framework would add more than it gives. It also helped us learn the DOM directly. |
-| **Tailwind CSS** | Styles as classes in the HTML, no separate CSS file per page. A shared colour theme in `styles/input.css` keeps all pages in the same style. |
-| **JSON file** for persistence | The whole state is one small object (max 8 cars per race), so one file is enough. A database would need tables and more code. |
-| **Biome** | One tool for linting and formatting, so the code looks the same for both of us. |
-| **ngrok** | Makes the local server reachable from phones and tablets on other networks. |
+| Technology                    | Why                                                                                                                                                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Node.js**                   | Required by the brief for the server.                                                                                                                                                                          |
+| **Socket.IO**                 | Required by the brief. It keeps an open connection to every screen, so the server can push changes at once, without polling. **Namespaces** give each employee interface its own room with its own access key. |
+| **Express**                   | A small, simple way to serve the pages and static files.                                                                                                                                                       |
+| **Plain HTML + JavaScript**   | The pages are small and only show data from the server, so a framework would add more than it gives. It also helped us learn the DOM directly.                                                                 |
+| **Tailwind CSS**              | Styles as classes in the HTML, no separate CSS file per page. A shared colour theme in `styles/input.css` keeps all pages in the same style.                                                                   |
+| **JSON file** for persistence | The whole state is one small object (max 8 cars per race), so one file is enough. A database would need tables and more code.                                                                                  |
+| **Biome**                     | One tool for linting and formatting, so the code looks the same for both of us.                                                                                                                                |
+| **ngrok**                     | Makes the local server reachable from phones and tablets on other networks.                                                                                                                                    |
 
 ### How it works
 

@@ -7,10 +7,11 @@ socket.on("state", (state) => {
 			? `Current race · ${str} remaining`
 			: "Waiting for race control";
 
-	// document.getElementById("next-race").onclick = () => {
-	//    if (state.race.status === "finished" || !state.race?.status) {
-	//     }
-	// }
+	const padlock = document.getElementById("active-session-heading");
+	state.race?.status === "ended"
+		? padlock.textContent = "Proceed to the paddock."
+		: padlock.textContent = "Get ready to race.";
+	
 	renderNextSession(state.sessions[0], status);
 });
 
