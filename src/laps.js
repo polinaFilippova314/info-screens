@@ -89,7 +89,6 @@ function randomDriver(race) {
 	if (cars.length === 0)
 		return { error: "Impossible finish time, did the car teleport?" };
 	const car = Math.floor(Math.random() * cars.length);
-	console.log(cars[car].car);
 	return cars[car].car;
 }
 function remainingMin(race, carNum) {

@@ -14,7 +14,6 @@ Authentication("lap-line-tracker", "lap line tracker access", (socket) => {
 		automationEnabled = isAutomatic;
 		if (latestState) renderControls();
 	});
-	console.log(isAuto, automationEnabled);
 	socket.on("state", (state) => {
 		const sessionChanged =
 			latestState?.race?.session.id !== state.race?.session.id;
@@ -125,7 +124,7 @@ function renderAutomatedTracker(race, socket) {
 		sessionMsg.textContent = "No active session";
 		return;
 	}
-	sessionMsg.textContent = "Automatic lap tracking"
+	sessionMsg.textContent = "Automatic lap tracking";
 	const btn = document.createElement("button");
 	btn.textContent = "Automate";
 	btn.addEventListener("click", () => {

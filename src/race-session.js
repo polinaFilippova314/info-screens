@@ -4,8 +4,13 @@ import { broadcastState, state } from "./state.js";
 export function raceSessionHandler(io) {
 	io.of("/front-desk").on("connection", (socket) => {
 		broadcastState(io);
-		socket.on("session:add", () => {
-			addNewSession();
+		socket.on("session:add", (openDiolog) => {
+			const session = addNewSession();
+			if (typeof openDiolog !== "function") {
+				socket.emit("action:error", { message: "Something went wrong." });
+				return;
+			}
+			openDiolog(session);
 			broadcastState(io);
 		});
 		socket.on("session:remove", (sessionid) => {
@@ -61,6 +66,7 @@ export function addNewSession() {
 		drivers: [],
 	};
 	state.sessions.push(session);
+	return session;
 }
 
 export function deleteSession(sessionID) {
