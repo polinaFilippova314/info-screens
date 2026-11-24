@@ -4,12 +4,28 @@ Authentication("front-desk", "Front desk access", (socket) => {
 	socket.on("state", (state) => {
 		renderSessions(state.sessions, socket);
 		renderActiveSession(state.race);
+		renderRaceInfo(state);
 	});
 
 	document.getElementById("new-session").onclick = () => {
 		createNewSession(socket);
 	};
 });
+
+function renderRaceInfo(state) {
+	const info = document.getElementById("race-info-content");
+	console.log(state.race);
+	info.replaceChildren();
+
+	const flagInfo = document.createElement("p");
+	const sessionid = document.createElement("p");
+	const raceTimer = document.createElement("p");
+
+	flagInfo.textContent = `Race state:${state.mode}`;
+	sessionid.textContent = `Session id:${state.race?.session.id}`;
+	raceTimer.textContent = `Time left:${formatTime(state.remainingMs ?? 0)}`;
+	info.append(sessionid, raceTimer, flagInfo);
+}
 
 // this renders the list of active sessions and the active session status on the front desk page.
 function renderActiveSession(race) {
@@ -67,10 +83,11 @@ function renderSessions(sessions, socket) {
 		del.textContent = "Delete session";
 		del.setAttribute("aria-label", `Delete Session ${index + 1}`);
 		del.onclick = () => {
-			if (!window.confirm(`Delete Session ${index + 1} and all its drivers?`)) {
-				return;
-			}
-			deleteSession(socket, session.id);
+			const deleteRace = () => deleteSession(socket, session.id);
+			areYouSure(
+				deleteRace,
+				`Delete Session ${index + 1} and all its drivers?`,
+			);
 		};
 
 		item.append(title, manage, del);
@@ -85,6 +102,11 @@ function renderSessions(sessions, socket) {
 function showDrivers(session, socket) {
 	const dialog = document.createElement("dialog");
 	const input = document.createElement("input");
+
+	const select = document.createElement("select");
+	select.className =
+		"min-h-11 w-full min-w-0 cursor-pointer rounded border border-panel-border bg-page px-3.5 py-2.5 font-race text-base text-content transition-colors hover:border-content-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none";
+	select.setAttribute("aria-label", "Car number");
 	const addBtn = document.createElement("button");
 	const error = document.createElement("p");
 	error.setAttribute("role", "alert");
@@ -96,7 +118,7 @@ function showDrivers(session, socket) {
 	addBtn.textContent = "Add driver";
 	addBtn.onclick = () => {
 		error.textContent = "";
-		socket.emit("driver:add", session.id, input.value, () => {
+		socket.emit("driver:add", session.id, input.value, select.value, () => {
 			input.value = "";
 		});
 	};
@@ -113,34 +135,56 @@ function showDrivers(session, socket) {
 			const edit = document.createElement("button");
 			edit.textContent = "Edit";
 			edit.onclick = () => {
-				if (
-					!window.confirm(
-						`Rename "${driver.name}" (Car ${driver.car}) to "${input.value}"?`,
-					)
-				) {
-					return;
-				}
-				error.textContent = "";
-				socket.emit("driver:edit", session.id, driver.car, input.value, () => {
-					input.value = "";
-				});
+				const editDriver = () => {
+					error.textContent = "";
+					socket.emit(
+						"driver:edit",
+						session.id,
+						driver.car,
+						input.value,
+						() => {
+							input.value = "";
+						},
+					);
+				};
+				areYouSure(
+					editDriver,
+					`Rename "${driver.name}" (Car ${driver.car}) to "${input.value}"?`,
+				);
 			};
 
 			//remove :>
 			const remove = document.createElement("button");
 			remove.textContent = "Delete";
 			remove.onclick = () => {
-				if (!window.confirm(`Delete "${driver.name}" (Car ${driver.car})?`)) {
-					return;
-				}
-				error.textContent = "";
-				socket.emit("driver:remove", session.id, driver.car, () => {
-					input.value = "";
-				});
+				const deleteDriver = () => {
+					error.textContent = "";
+					socket.emit("driver:remove", session.id, driver.car, () => {
+						input.value = "";
+					});
+				};
+				areYouSure(
+					deleteDriver,
+					`Delete "${driver.name}" (Car ${driver.car})?`,
+				);
 			};
 
 			row.append(edit, remove);
 			list.append(row);
+		}
+
+		const cars = freeCar(session);
+		select.replaceChildren();
+
+		const option = document.createElement("option");
+		option.textContent = `Choose a car`;
+		select.appendChild(option);
+		for (const car of cars) {
+			const option = document.createElement("option");
+			option.value = car;
+			option.textContent = `Car - ${car}`;
+
+			select.appendChild(option);
 		}
 	}
 
@@ -162,13 +206,25 @@ function showDrivers(session, socket) {
 		dialog.remove();
 	});
 
-	dialog.append(input, addBtn, error, list, close);
+	dialog.append(input, select, addBtn, error, list, close);
 	document.body.appendChild(dialog);
 	dialog.showModal();
 }
+function freeCar(session) {
+	const used = new Set(session.drivers.map((d) => d.car));
+	const cars = [];
+	for (let car = 1; car <= 8; car++) {
+		if (!used.has(car)) {
+			cars.push(car);
+		}
+	}
+	return cars;
+}
 
 function createNewSession(socket) {
-	socket.emit("session:add");
+	socket.emit("session:add", (session) => {
+		showDrivers(session, socket);
+	});
 }
 function deleteSession(socket, sessionID) {
 	socket.emit("session:remove", sessionID);

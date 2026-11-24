@@ -1,5 +1,8 @@
-import { RACE_DURATION_MS } from "../config.js";
+import { isRecords, RACE_DURATION_MS } from "../config.js";
+// AI addition (written by AI): monthly records
+import { addRaceResults, broadcastRecords } from "./records.js";
 import { broadcastState, state } from "./state.js";
+import { randomTrack } from "./track.js";
 
 const modes = ["safe", "hazard", "danger", "finish"];
 
@@ -16,12 +19,20 @@ export function registerRaceHandlers(io, socket) {
 			});
 			return;
 		}
+		if (state.sessions[0].drivers.length === 0) {
+			socket.emit("action:error", {
+				message:
+					"The next session has no drivers. Add drivers on the front desk.",
+			});
+			return;
+		}
 		const session = state.sessions.shift();
 		state.race = {
 			session,
 			status: "running",
 			endsAt: Date.now() + RACE_DURATION_MS,
 			laps: {},
+			trackId: randomTrack(),
 		};
 		startTimer(io);
 		state.mode = "safe";
@@ -62,6 +73,11 @@ export function registerRaceHandlers(io, socket) {
 		state.mode = "danger";
 		state.race.status = "ended";
 		broadcastState(io);
+		// AI addition (written by AI): save the finished race to the monthly records
+		if (isRecords) {
+			addRaceResults(state.race);
+			broadcastRecords(io);
+		}
 	});
 }
 function finishRace(io) {

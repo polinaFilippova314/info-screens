@@ -83,6 +83,16 @@ Each entry is committed together with the code it describes.
 
 - **Asked:** Asked to write readme
 - **Kept:** AI wrote
+### P13. Asked to check my check on 0 drivers on session
+
+- **Asked:** -||-
+- **Kept:** AI wrote that everything is fine but i needed to change the text of error message and i changed.
+- **Changed or rejected:** -
+
+### P14. 404 and front page
+
+- **Asked:** to help write styles for 404 and front page
+- **Kept:** I took style that AI wrote
 - **Changed or rejected:** -
 
 ---
@@ -100,3 +110,45 @@ Each entry is committed together with the code it describes.
 - **Asked:** Convert Front desk and Next race styling to Tailwind without changing functionality.
 - **Kept:** Tailwind utility classes, removal of the separate page stylesheets, and larger timer text.
 - **Changed or rejected:** Requested existing Tailwind utilities instead of unnecessary custom values, and adjusted the timer to text-lg md:text-xl.
+
+### A3. Lap counting logic
+
+- **Asked:** Asked AI to review my lap-counting code and check it against the contract.
+- **Kept:** Explanations and suggestions for lap timing, fastest laps and validation.
+- **Changed or rejected:** I revised the logic myself based on the feedback.
+
+### A4. Lap-line Tracker styling and maps
+
+- **Asked:** Asked AI to style the tracker and create SVG track maps.
+- **Kept:** Tailwind styles, error display, current map and timer.
+- **Changed or rejected:** Kept track data in src/track.js and requested simpler red circuit maps.
+
+### A5. Lap-line Tracker documentation
+
+- **Asked:** Asked AI to update documentation for the tracker.
+- **Kept:** The tracker guide and updates to the contract and README.
+- **Changed or rejected:** Left persistence fixes outside this task.
+
+### A6. Automated lap tracking
+
+- **Asked:** Asked AI to review my automation code and explain sockets, timers and minimum lap times.
+- **Kept:** Suggestions to use a shared server timer, validate the automation flag and stop when the session ends or changes.
+- **Changed or rejected:** I revised the automation myself and left disconnect cleanup for later.
+
+### A7. Receptionist car selection
+
+- **Asked:** Asked AI to review car selection, style the dropdown and update documentation.
+- **Kept:** Dropdown styling, integer validation for cars 1–8, and contract and sessions documentation updates.
+- **Changed or rejected:** Kept the dropdown resetting on state updates and left duplicate-car validation unchanged.
+
+### A8. Lap-line Tracker sizing
+
+- **Asked:** Asked AI to make the track map and buttons smaller, including on phones.
+- **Kept:** Smaller map, more compact car and Automate buttons, responsive text and spacing, and four car-button columns on larger screens.
+- **Changed or rejected:** Kept the existing tracking and automation logic unchanged.
+
+### A9. Lap-line Tracker button refresh and layout
+
+- **Asked:** Asked AI what it thought of the reviewer’s comment about missed clicks, asked for feedback on my changes, and asked it to fix the space below the timer.
+- **Kept:** Feedback on when the buttons refresh and the layout fix that puts the lap controls directly below the timer.
+- **Changed or rejected:** -

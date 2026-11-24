@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+<title id="title">Track 5: Spa-inspired layout</title>
+<desc id="description">Stylized Spa-inspired circuit outline, drawn as an illustrative adaptation rather than a surveyed replica. Red route and checker start line.</desc>
+<defs><pattern id="start-checks" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><path d="M0 0h4v4H0Zm4 4h4v4H4Z" fill="#111"/></pattern></defs>
+<rect width="640" height="360" fill="#202632"/>
+<path d="M116 105L195 88Q210 85 206 72Q202 58 187 62L110 82Q95 86 107 100L148 142Q155 149 165 144L185 133Q195 127 205 135L227 153Q235 160 246 151L433 46Q443 40 450 50L463 70Q469 78 462 85L451 97Q445 104 454 109L476 121Q484 126 479 137L467 163Q462 173 474 180L505 197Q521 207 511 221L489 249Q480 261 466 254L415 231Q401 224 391 237L351 289Q344 299 332 294L296 279Q285 274 277 281L255 300Q247 307 237 300L197 272Q187 265 177 273L159 288Q148 297 140 284L115 242Q107 229 119 219L133 207Q140 201 133 194L114 176Q107 169 111 159L126 130Q131 119 116 105Z" fill="none" stroke="#ff343f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(159 96) rotate(-12)"><rect x="-6" y="-12" width="12" height="24" rx="1" fill="url(#start-checks)" stroke="#fff" stroke-width="1"/></g>
+</svg>

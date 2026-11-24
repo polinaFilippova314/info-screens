@@ -15,10 +15,15 @@
 		"watch:css": "tailwindcss -i ./styles/input.css -o ./public/css/style.css --watch",
 		"prestart": "npm run build:css",
 		"predev": "npm run build:css",
+		"auto": "node server.js --auto",
+		"records": "node server.js --records",
+		"records:dev": "node server.js --dev --records",
+		"prerecords": "npm run build:css",
+		"prerecords:dev": "npm run build:css",
 		"test:flags": "node server.js --dev --test-flags",
 		"test:race": "node server.js --dev --test-sessions",
 		"test:leaders": "node server.js --dev --test-leaders",
-		"test:newrace": "node server.js --dev --test-new-race"
+		"test:nextrace": "node server.js --dev --test-new-race"
 	},
 	"repository": {
 		"type": "git",

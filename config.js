@@ -1,4 +1,7 @@
 const isDev = process.argv.includes("--dev");
+const isAuto = process.argv.includes("--auto");
+// AI addition (written by AI): monthly lap records, only with --records
+const isRecords = process.argv.includes("--records");
 //tests flags
 const testFlag = process.argv.includes("--test-flags");
 const testSessions = process.argv.includes("--test-sessions");
@@ -34,7 +37,9 @@ const keys = {
 };
 
 export {
+	isAuto,
 	isDev,
+	isRecords,
 	keys,
 	RACE_DURATION_MS,
 	testFlag,
