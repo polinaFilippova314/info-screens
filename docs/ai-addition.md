@@ -100,8 +100,5 @@ All new code is marked with `written by AI` comments.
 
 ## Working with AI
 
-<!-- TODO: fill in yourselves, honestly — this is what the review asks about -->
-
-- **Where AI helped the most:**
-- **Where it fell short:**
-- **Parts we don't fully understand:**
+We talk about where AI helped, where it fell short and which parts we don't fully understand
+in the review. Examples of our work with AI are in [`AI_LOG.md`](../AI_LOG.md).

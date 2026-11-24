@@ -100,7 +100,9 @@ if (isRecords) {
 
 // 404: must be the last handler, after static files and all routes (also /records)
 app.use((_req, res) => {
-	res.status(404).sendFile(path.join(import.meta.dirname, "public", "404.html"));
+	res
+		.status(404)
+		.sendFile(path.join(import.meta.dirname, "public", "404.html"));
 });
 
 server.listen(PORT, () => {
