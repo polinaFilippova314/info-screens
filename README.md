@@ -1,5 +1,14 @@
 # Racetrack info-screens
 
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?logo=socketdotio&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Biome](https://img.shields.io/badge/Biome-60A5FA?logo=biome&logoColor=white)
+![ngrok](https://img.shields.io/badge/ngrok-1F1E37?logo=ngrok&logoColor=white)
+
 A real-time system for **Beachside Racetrack**: the staff prepare and control races,
 and screens around the track show drivers and spectators what is happening right now.
 
@@ -110,12 +119,20 @@ on a laptop in real time.
 
 1. Open `/front-desk` and enter the receptionist key.
 2. Click **+ New session** to add a race session to the queue.
-3. Click **Manage drivers** on a session, type a name and click **Add driver**.
-   Each driver gets a car automatically (the lowest free number, 1–8).
+   The driver window of the new session opens automatically.
+3. Type the driver's name, **choose a car** from the list and click **Add driver**.
+   The list shows only the cars that are still free in this session (1–8).
+   To open the window again later, click **Manage drivers** on the session.
 4. To rename a driver, type the new name and click **Edit** next to the driver.
    **Delete** removes a driver. **Delete session** removes the whole session.
+5. Actions that change or delete something ask for confirmation first
+   ("Are you sure?" with a short description of the action).
 
-Rules: up to 8 drivers in a session, and driver names must be unique in a session.
+The **Current session** panel shows the drivers of the race on the track,
+and the **Race info** panel shows the flag, the remaining time and the session ID.
+
+Rules: up to 8 drivers in a session, driver names must be unique in a session,
+and each car can be used only once in a session.
 A session that has started leaves the list and can no longer be edited.
 
 ### 2. Call the drivers (Next Race)
@@ -190,9 +207,24 @@ To start from scratch, stop the server and delete `data/state.json`.
 
 More details: [`docs/`](docs/) (`contract.md` — data and events, `race.md` — race and timer, `sessions.md` — Front Desk).
 
-## AI addition
+## AI addition: Records of the month
 
-<!-- TODO: what it is, who it is for, why it matters to them, how to run it -->
+The system remembers the **10 best lap times of the month** and shows them on a new
+`/records` screen and as "Record of the month" on the leader board.
+
+- **Who it is for:** race drivers (a reason to come back and beat their time),
+  the racetrack (guests return to compete in the monthly ranking) and spectators
+  (they can compare the current race with the best lap of the month).
+- **How to run:** it is switched on only with a flag, so the base project is not changed:
+
+  ```bash
+  npm run records       # 10-minute races, with records
+  npm run records:dev   # 1-minute races, with records
+  ```
+
+  Then open `http://localhost:3000/records`.
+
+Details, our decisions and how to test: [docs/ai-addition.md](docs/ai-addition.md)
 
 ## Authors
 
