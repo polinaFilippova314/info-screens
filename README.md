@@ -34,7 +34,7 @@ The employee interfaces ask for an access key. The public screens are open and h
 You need [Node.js](https://nodejs.org) (version 20.11 or newer).
 
 ```bash
-git clone <repository-url>
+git clone https://gitea.kood.tech/polinafilippova/info-screens
 cd info-screens
 npm install
 ```
