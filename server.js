@@ -4,6 +4,7 @@ import express from "express";
 import { Server } from "socket.io";
 import {
 	isDev,
+	isRecords,
 	RACE_DURATION_MS,
 	testFlag,
 	testLeaders,
@@ -19,6 +20,8 @@ import { authenticateEmployee } from "./src/authenticate.js";
 import { lapTrackerHandler } from "./src/laps.js";
 import { registerRaceHandlers, resumeRace } from "./src/race.js";
 import { raceSessionHandler } from "./src/race-session.js";
+// AI addition (written by AI): monthly records
+import { getRecordsForClients, loadRecords } from "./src/records.js";
 import { getStateForClients, loadState } from "./src/state.js";
 
 const app = express();
@@ -43,6 +46,10 @@ authenticateEmployee(io);
 raceSessionHandler(io);
 lapTrackerHandler(io);
 loadState();
+// AI addition (written by AI): load the monthly records only with --records
+if (isRecords) {
+	loadRecords();
+}
 resumeRace(io);
 
 if (testFlag) {
@@ -62,6 +69,10 @@ if (testNewRace) {
 io.on("connection", (socket) => {
 	console.log(`connection success, ${socket.id}`);
 	socket.emit("state", getStateForClients());
+	// AI addition (written by AI): send the monthly records to a new public page
+	if (isRecords) {
+		socket.emit("records", getRecordsForClients());
+	}
 });
 
 //only for registered
@@ -77,6 +88,13 @@ app.get("/", (_req, res) => {
 for (const page of pages) {
 	app.get(`/${page}`, (_req, res) => {
 		res.sendFile(path.join(import.meta.dirname, "public", `${page}.html`));
+	});
+}
+
+// AI addition (written by AI): the records page exists only with --records
+if (isRecords) {
+	app.get("/records", (_req, res) => {
+		res.sendFile(path.join(import.meta.dirname, "public", "records.html"));
 	});
 }
 

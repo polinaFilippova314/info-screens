@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- AI addition: monthly records page. Written by AI. Works only with --records. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Info screens/Monthly records</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="app-theme min-h-screen p-8 max-[600px]:p-3">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-6">
+      <header
+        class="flex flex-wrap items-center justify-between gap-6 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface px-8 py-6"
+      >
+        <div class="flex items-center gap-4">
+          <svg class="block h-auto w-16 shrink-0" viewBox="8 12 64 52" aria-hidden="true">
+            <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
+            <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
+          </svg>
+          <div>
+            <p class="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-content-muted">
+              Beachside Racetrack
+            </p>
+            <h1 class="text-5xl leading-none font-extrabold italic uppercase tracking-[-0.04em] max-[600px]:text-3xl">
+              Records of the month
+            </h1>
+          </div>
+        </div>
+        <p id="records-month" class="font-timing text-4xl font-bold text-highlight"></p>
+      </header>
+
+      <main class="overflow-hidden rounded-br-[14px] border border-panel-border bg-surface">
+        <div
+          class="grid grid-cols-[4rem_1fr_6rem_10rem_10rem] gap-6 border-b border-panel-border bg-page px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-content-muted max-[800px]:grid-cols-[3rem_1fr_8rem] [&>.wide]:max-[800px]:hidden"
+        >
+          <span>#</span>
+          <span>Driver</span>
+          <span class="wide">Car</span>
+          <span class="wide">Date</span>
+          <span class="text-right">Best lap</span>
+        </div>
+
+        <ol
+          id="records-list"
+          class="text-3xl max-[800px]:text-xl [&>li]:grid [&>li]:grid-cols-[4rem_1fr_6rem_10rem_10rem] [&>li]:items-center [&>li]:gap-6 [&>li]:border-b [&>li]:border-panel-border [&>li]:px-6 [&>li]:py-4 [&>li]:max-[800px]:grid-cols-[3rem_1fr_8rem] [&>li:nth-child(even)]:bg-surface-raised [&>li:first-child]:border-l-4 [&>li:first-child]:border-l-highlight [&>li:first-child]:font-bold [&_.wide]:max-[800px]:hidden [&_.time]:text-right [&_.time]:font-timing [&_.time]:text-highlight [&_.date]:text-xl [&_.date]:text-content-muted"
+        ></ol>
+        <p id="records-empty" class="hidden p-6 text-xl text-content-muted">
+          No records this month yet. Be the first!
+        </p>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/records.js"></script>
+  </body>
+</html>
