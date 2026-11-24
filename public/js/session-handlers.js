@@ -173,8 +173,8 @@ function showDrivers(session, socket) {
 		}
 
 		const cars = freeCar(session);
-	if (lastCars === null || cars.toString() !== lastCars.toString()){
-			console.log(lastCars, ">>", cars)
+		if (lastCars === null || cars.toString() !== lastCars.toString()) {
+			console.log(lastCars, ">>", cars);
 			select.replaceChildren();
 			const option = document.createElement("option");
 			option.textContent = `Choose a car`;
@@ -187,8 +187,7 @@ function showDrivers(session, socket) {
 				select.appendChild(option);
 			}
 		}
-		lastCars = cars
-		
+		lastCars = cars;
 	}
 
 	fillList(session);
