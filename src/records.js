@@ -45,10 +45,16 @@ function saveRecords() {
 	if (json === lastSavedJson) {
 		return;
 	}
-	mkdirSync(DATA_DIR, { recursive: true });
-	writeFileSync(TMP_FILE, json);
-	renameSync(TMP_FILE, RECORDS_FILE);
-	lastSavedJson = json;
+	// written by AI: if saving fails (disk full, no rights, file busy), log it and keep running;
+	// lastSavedJson is not updated, so the next change tries to save again
+	try {
+		mkdirSync(DATA_DIR, { recursive: true });
+		writeFileSync(TMP_FILE, json);
+		renameSync(TMP_FILE, RECORDS_FILE);
+		lastSavedJson = json;
+	} catch (err) {
+		console.error("Could not save records: " + err.message);
+	}
 }
 
 // written by AI: load records.json when the server starts; no file or broken file -> start empty

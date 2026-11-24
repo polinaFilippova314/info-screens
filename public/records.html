@@ -7,31 +7,31 @@
     <title>Info screens/Monthly records</title>
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body class="app-theme min-h-screen p-8 max-[600px]:p-3">
-    <div class="mx-auto flex max-w-[1600px] flex-col gap-6">
+  <body class="app-theme min-h-screen p-3 sm:p-8">
+    <div class="mx-auto flex max-w-[1600px] flex-col gap-4 sm:gap-6">
       <header
-        class="flex flex-wrap items-center justify-between gap-6 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface px-8 py-6"
+        class="flex flex-wrap items-center justify-between gap-4 rounded-br-2xl border border-panel-border border-t-4 border-t-accent bg-surface px-4 py-4 sm:gap-6 sm:px-8 sm:py-6"
       >
-        <div class="flex items-center gap-4">
-          <svg class="block h-auto w-16 shrink-0" viewBox="8 12 64 52" aria-hidden="true">
+        <div class="flex min-w-0 items-center gap-3 sm:gap-4">
+          <svg class="block h-auto w-10 shrink-0 sm:w-16" viewBox="8 12 64 52" aria-hidden="true">
             <path d="M8 64 40 12 72 64H53L40 42 27 64Z" fill="currentColor" />
             <path d="m35 64 9-15h17l9 15Z" fill="var(--color-accent)" />
           </svg>
-          <div>
-            <p class="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-content-muted">
+          <div class="min-w-0">
+            <p class="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-content-muted sm:mb-2 sm:text-sm">
               Beachside Racetrack
             </p>
-            <h1 class="text-5xl leading-none font-extrabold italic uppercase tracking-[-0.04em] max-[600px]:text-3xl">
+            <h1 class="text-2xl leading-none font-extrabold italic uppercase tracking-[-0.04em] sm:text-5xl">
               Records of the month
             </h1>
           </div>
         </div>
-        <p id="records-month" class="font-timing text-4xl font-bold text-highlight"></p>
+        <p id="records-month" class="font-timing text-2xl font-bold text-highlight sm:text-4xl"></p>
       </header>
 
       <main class="overflow-hidden rounded-br-[14px] border border-panel-border bg-surface">
         <div
-          class="grid grid-cols-[4rem_1fr_6rem_10rem_10rem] gap-6 border-b border-panel-border bg-page px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-content-muted max-[800px]:grid-cols-[3rem_1fr_8rem] [&>.wide]:max-[800px]:hidden"
+          class="grid grid-cols-[2rem_minmax(0,1fr)_auto] gap-3 border-b border-panel-border bg-page px-3 py-3 text-xs font-bold uppercase tracking-[0.12em] text-content-muted md:grid-cols-[4rem_minmax(0,1fr)_6rem_10rem_10rem] md:gap-6 md:px-6 md:text-sm [&>.wide]:hidden md:[&>.wide]:block"
         >
           <span>#</span>
           <span>Driver</span>
@@ -42,9 +42,9 @@
 
         <ol
           id="records-list"
-          class="text-3xl max-[800px]:text-xl [&>li]:grid [&>li]:grid-cols-[4rem_1fr_6rem_10rem_10rem] [&>li]:items-center [&>li]:gap-6 [&>li]:border-b [&>li]:border-panel-border [&>li]:px-6 [&>li]:py-4 [&>li]:max-[800px]:grid-cols-[3rem_1fr_8rem] [&>li:nth-child(even)]:bg-surface-raised [&>li:first-child]:border-l-4 [&>li:first-child]:border-l-highlight [&>li:first-child]:font-bold [&_.wide]:max-[800px]:hidden [&_.time]:text-right [&_.time]:font-timing [&_.time]:text-highlight [&_.date]:text-xl [&_.date]:text-content-muted"
+          class="text-lg md:text-3xl [&>li]:grid [&>li]:grid-cols-[2rem_minmax(0,1fr)_auto] [&>li]:items-center [&>li]:gap-3 [&>li]:border-b [&>li]:border-panel-border [&>li]:px-3 [&>li]:py-3 md:[&>li]:grid-cols-[4rem_minmax(0,1fr)_6rem_10rem_10rem] md:[&>li]:gap-6 md:[&>li]:px-6 md:[&>li]:py-4 [&>li:nth-child(even)]:bg-surface-raised [&>li:first-child]:border-l-4 [&>li:first-child]:border-l-highlight [&>li:first-child]:font-bold [&>li>span]:[overflow-wrap:anywhere] [&_.wide]:hidden md:[&_.wide]:block [&_.time]:text-right [&_.time]:font-timing [&_.time]:text-highlight [&_.date]:text-content-muted md:[&_.date]:text-xl"
         ></ol>
-        <p id="records-empty" class="hidden p-6 text-xl text-content-muted">
+        <p id="records-empty" class="hidden p-4 text-lg text-content-muted md:p-6 md:text-xl">
           No records this month yet. Be the first!
         </p>
       </main>
