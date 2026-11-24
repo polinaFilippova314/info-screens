@@ -32,12 +32,17 @@ export function getStateForClients() {
 function saveState() {
 	const savedState = JSON.stringify(state, null, 2);
 	if (savedState !== lastSavedJson) {
-		mkdirSync(DATA_DIR, {
-			recursive: true,
-		});
-		writeFileSync(TMP_FILE, savedState);
-		renameSync(TMP_FILE, STATE_FILE);
-		lastSavedJson = savedState;
+		try {
+			mkdirSync(DATA_DIR, {
+				recursive: true,
+			});
+			writeFileSync(TMP_FILE, savedState);
+
+			renameSync(TMP_FILE, STATE_FILE);
+			lastSavedJson = savedState;
+		} catch (err) {
+			console.error("Could not save race: " + err.message);
+		}
 	}
 }
 //load the saved state when the server starts
