@@ -107,7 +107,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 | Page             | Shows                                                                                                                                                    |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | front-desk       | `sessions`                                                                                                                                               |
-| next-race        | `sessions[0]`; "proceed to the paddock" when `race` is null or status `"ended"`                                                                          |
+| next-race        | `sessions[0]`; "Proceed to the paddock." when race status is `"ended"`; "Get ready to race." otherwise |
 | race-control     | before start: `sessions[0]`; during race: mode buttons; after finish: End session button                                                                 |
 | lap-line-tracker | car buttons or an Automate button, drivers, lap counts, selected map and remaining time; a message replaces the controls when there is no active session |
 | leader-board     | `race` laps sorted by `fastestLapMs`, `remainingMs`, `mode`                                                                                              |
@@ -122,7 +122,7 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 
 | Action                    | Page             | Event            | Data                          |
 | ------------------------- | ---------------- | ---------------- | ----------------------------- |
-| Add session               | front-desk       | `session:add`    | no arguments                  |
+| Add session               | front-desk       | `session:add`    | `reply`                       |
 | Remove session            | front-desk       | `session:remove` | `sessionId`                   |
 | Add driver                | front-desk       | `driver:add`     | `sessionId, name, car, reply` |
 | Edit driver               | front-desk       | `driver:edit`    | `sessionId, car, name, reply` |
@@ -138,15 +138,15 @@ See [Lap-line Tracker](lap-line-tracker.md) for details and verification steps.
 Front Desk emits on the authenticated `/front-desk` namespace. Arguments above are
 positional, not a single object. Stored car numbers are numeric; names are editable labels.
 For `driver:add`, the browser sends the selected dropdown value as a string and
-the server converts it to a number, requiring an integer from 1 through 8.
-Edit/remove continue to send the stored numeric car number. The dropdown lists
-only available cars; duplicate-car validation on the server remains a known gap
-(see [Sessions and Front Desk](sessions.md)).
+the server converts it to a number. The server requires a string name and an
+unassigned integer car number from 1 through 8. Edit and remove send the stored
+numeric car number.
 Driver actions require a success acknowledgement callback (`reply`). It receives the added/edited
 `{ car, name }` or `{}` after deletion. On failure, the server sends `action:error`
 with `{ message }` only to the requester and does not call the success callback.
-Invalid driver actions leave state unchanged and do not broadcast. Session creation/deletion
-have no acknowledgement. See [Sessions and Front Desk](sessions.md).
+Invalid driver actions leave state unchanged and do not broadcast. Session creation
+acknowledges the new session so Front Desk can open its driver dialog. Session
+deletion has no acknowledgement. See [Sessions and Front Desk](sessions.md).
 
 `broadcastState(io)` sends to `/`, `/front-desk`, `/race-control`, and `/lap-line-tracker`.
 Front Desk and Lap-line Tracker trigger a broadcast on connection to load existing state.

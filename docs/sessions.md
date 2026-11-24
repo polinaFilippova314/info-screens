@@ -41,7 +41,7 @@ These events use the authenticated `/front-desk` namespace and positional argume
 
 | Event            | Arguments                     | Result                                                     |
 | ---------------- | ----------------------------- | ---------------------------------------------------------- |
-| `session:add`    | none                          | Append an empty session, then broadcast state              |
+| `session:add`    | `reply`                       | Acknowledge the new session, then broadcast state          |
 | `session:remove` | `sessionId`                   | Remove the matching upcoming session, then broadcast state |
 | `driver:add`     | `sessionId, name, car, reply` | Acknowledge `{ car, name }` on success                     |
 | `driver:edit`    | `sessionId, car, name, reply` | Acknowledge `{ car, name }` on success                     |
@@ -54,24 +54,21 @@ or call the success acknowledgement. The open dialog has one error listener that
 displays the message; failed actions preserve the input. Success acknowledgements
 clear the input. Connecting Front Desk triggers an initial broadcast.
 
-The selected `car` is sent as the dropdown's string value. The server converts it
-with `Number(car)` and stores it as a number. Edit/remove use the stored numeric
-car number; their arguments have not changed.
+Front Desk opens the driver dialog for the session returned by `session:add`.
 
-## Known limitation
-
-The dropdown excludes already assigned cars, but `addDriver()` does not yet reject
-an already-used car number on the server. Two receptionist tabs with stale options
-can therefore assign the same car twice. Unique car numbers remain a contract
-requirement; the dropdown alone does not enforce it across clients.
+The selected car is sent as the dropdown's string value. The server converts it
+to a number and requires an unassigned integer from 1 through 8. It also requires
+a string driver name and rejects names that are empty after trimming. Edit and
+remove use the stored numeric car number.
 
 ## Manual verification
 
-- Open Front Desk, authenticate, create two sessions, and confirm queue numbering.
+- Open Front Desk, authenticate, and create two sessions. Confirm that each creation opens its driver dialog and that the queue numbering is correct.
 - Add a driver with a chosen available car; confirm that exact number is assigned.
 - Rename and remove a driver; verify the open dialog updates without reloading.
 - Submit without selecting a car; expect a visible error and no added driver.
 - Try car values outside 1–8 and fractional values; expect rejection without state changes.
+- Try assigning a car already used in the session; expect an error and no added driver.
 - Try an empty name, a case-insensitive duplicate, and a ninth driver; expect visible errors.
 - Rename a driver without changing spelling, then change only capitalization; both should work.
 - Remove a driver; verify the freed number reappears in the dropdown and can be selected.
