@@ -83,6 +83,7 @@ Each entry is committed together with the code it describes.
 
 - **Asked:** Asked to write readme
 - **Kept:** AI wrote
+
 ### P13. Asked to check my check on 0 drivers on session
 
 - **Asked:** -||-
@@ -93,6 +94,12 @@ Each entry is committed together with the code it describes.
 
 - **Asked:** to help write styles for 404 and front page
 - **Kept:** I took style that AI wrote
+- **Changed or rejected:** -
+
+### P14. Readme
+
+- **Asked:** asked to paste screenshots
+- **Kept:** AI pasted it to readme
 - **Changed or rejected:** -
 
 ---

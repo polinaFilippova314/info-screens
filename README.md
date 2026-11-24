@@ -17,15 +17,15 @@ When the Lap-line Observer taps a car, the leader board updates for everyone.
 
 ## Interfaces
 
-| Interface | Who uses it | Route | Access key |
-|---|---|---|---|
-| Front Desk | Receptionist | `/front-desk` | `RECEPTIONIST_KEY` |
-| Race Control | Safety Official (phone) | `/race-control` | `SAFETY_KEY` |
-| Lap-line Tracker | Lap-line Observer (tablet) | `/lap-line-tracker` | `OBSERVER_KEY` |
-| Leader Board | Spectators | `/leader-board` | — |
-| Next Race | Race drivers | `/next-race` | — |
-| Race Countdown | Race drivers | `/race-countdown` | — |
-| Race Flags | Race drivers | `/race-flags` | — |
+| Interface        | Who uses it                | Route               | Access key         |
+| ---------------- | -------------------------- | ------------------- | ------------------ |
+| Front Desk       | Receptionist               | `/front-desk`       | `RECEPTIONIST_KEY` |
+| Race Control     | Safety Official (phone)    | `/race-control`     | `SAFETY_KEY`       |
+| Lap-line Tracker | Lap-line Observer (tablet) | `/lap-line-tracker` | `OBSERVER_KEY`     |
+| Leader Board     | Spectators                 | `/leader-board`     | —                  |
+| Next Race        | Race drivers               | `/next-race`        | —                  |
+| Race Countdown   | Race drivers               | `/race-countdown`   | —                  |
+| Race Flags       | Race drivers               | `/race-flags`       | —                  |
 
 The employee interfaces ask for an access key. The public screens are open and have a **Fullscreen** button.
 
@@ -52,10 +52,10 @@ export OBSERVER_KEY=333
 
 With the example above, the keys to type in the interfaces are:
 
-| Interface | Key |
-|---|---|
-| Front Desk | `111` |
-| Race Control | `222` |
+| Interface        | Key   |
+| ---------------- | ----- |
+| Front Desk       | `111` |
+| Race Control     | `222` |
 | Lap-line Tracker | `333` |
 
 If a key is missing, the server prints which one and how to set it, and exits.
@@ -113,8 +113,6 @@ on a laptop in real time.
 
 ## User guide
 
-<!-- TODO: add screenshots for each step -->
-
 ### 1. Prepare the races (Front Desk)
 
 1. Open `/front-desk` and enter the receptionist key.
@@ -135,10 +133,14 @@ Rules: up to 8 drivers in a session, driver names must be unique in a session,
 and each car can be used only once in a session.
 A session that has started leaves the list and can no longer be edited.
 
+![Front Desk: upcoming sessions, current session and race info](docs/screenshots/front-desk.png)
+
 ### 2. Call the drivers (Next Race)
 
 `/next-race` shows the next session: each driver's name and car.
 After the Safety Official ends a session, the screen also tells the next drivers to proceed to the paddock.
+
+![Next Race: drivers and cars of the next session](docs/screenshots/next-race.png)
 
 ### 3. Run the race (Race Control)
 
@@ -151,6 +153,12 @@ After the Safety Official ends a session, the screen also tells the next drivers
 6. When all cars are back in the pit lane, press **End session** (confirm with **Approve**).
    The flag turns red and the next session appears for the briefing.
 
+<p>
+  <img src="docs/screenshots/race-control-start.png" alt="Race Control before the race: next session and Start race" width="260">
+  <img src="docs/screenshots/race-control-modes.png" alt="Race Control during the race: four mode buttons" width="260">
+  <img src="docs/screenshots/race-control-end.png" alt="Race Control after Finish: End session" width="260">
+</p>
+
 ### 4. Record laps (Lap-line Tracker)
 
 1. Open `/lap-line-tracker` on a tablet (portrait or landscape) and enter the observer key.
@@ -159,6 +167,8 @@ After the Safety Official ends a session, the screen also tells the next drivers
    The first tap starts lap 1; every next tap finishes a lap and records its time.
 4. Cars can still cross the line during the chequered flag.
    After the session is ended, the buttons disappear and a message is shown.
+
+![Lap-line Tracker: current session, track and one button per car](docs/screenshots/lap-line-tracker.png)
 
 ### 5. Screens for drivers and spectators
 
@@ -169,6 +179,10 @@ After the Safety Official ends a session, the screen also tells the next drivers
   the time left and the flag. The last race stays on the board until the next race starts.
 
 Click **Fullscreen** on any public screen to hide the browser bars. Press `Esc` to leave full screen.
+
+![Leader Board: drivers ordered by fastest lap, time left and flag](docs/screenshots/leader-board.png)
+
+![Race Countdown: the time left in the race](docs/screenshots/race-countdown.png)
 
 ## Saved state (persistence)
 
@@ -185,16 +199,16 @@ To start from scratch, stop the server and delete `data/state.json`.
 
 ## Tech stack and why we chose it
 
-| Technology | Why |
-|---|---|
-| **Node.js** | Required by the brief for the server. |
-| **Socket.IO** | Required by the brief. It keeps an open connection to every screen, so the server can push changes at once, without polling. **Namespaces** give each employee interface its own room with its own access key. |
-| **Express** | A small, simple way to serve the pages and static files. |
-| **Plain HTML + JavaScript** | The pages are small and only show data from the server, so a framework would add more than it gives. It also helped us learn the DOM directly. |
-| **Tailwind CSS** | Styles as classes in the HTML, no separate CSS file per page. A shared colour theme in `styles/input.css` keeps all pages in the same style. |
-| **JSON file** for persistence | The whole state is one small object (max 8 cars per race), so one file is enough. A database would need tables and more code. |
-| **Biome** | One tool for linting and formatting, so the code looks the same for both of us. |
-| **ngrok** | Makes the local server reachable from phones and tablets on other networks. |
+| Technology                    | Why                                                                                                                                                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Node.js**                   | Required by the brief for the server.                                                                                                                                                                          |
+| **Socket.IO**                 | Required by the brief. It keeps an open connection to every screen, so the server can push changes at once, without polling. **Namespaces** give each employee interface its own room with its own access key. |
+| **Express**                   | A small, simple way to serve the pages and static files.                                                                                                                                                       |
+| **Plain HTML + JavaScript**   | The pages are small and only show data from the server, so a framework would add more than it gives. It also helped us learn the DOM directly.                                                                 |
+| **Tailwind CSS**              | Styles as classes in the HTML, no separate CSS file per page. A shared colour theme in `styles/input.css` keeps all pages in the same style.                                                                   |
+| **JSON file** for persistence | The whole state is one small object (max 8 cars per race), so one file is enough. A database would need tables and more code.                                                                                  |
+| **Biome**                     | One tool for linting and formatting, so the code looks the same for both of us.                                                                                                                                |
+| **ngrok**                     | Makes the local server reachable from phones and tablets on other networks.                                                                                                                                    |
 
 ### How it works
 
