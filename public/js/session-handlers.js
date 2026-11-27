@@ -101,7 +101,10 @@ function renderSessions(sessions, socket) {
 function showDrivers(session, socket) {
 	const dialog = document.createElement("dialog");
 	const input = document.createElement("input");
-
+	input.placeholder = "Add/Edit driver name";
+	const desc = document.createElement("span")
+	desc.className = "block px-3 py-1 text-md text-gray-400"
+	desc.textContent = "Select Add to create a new driver, or select Edit to an existing driver to update it."
 	const select = document.createElement("select");
 	select.className =
 		"min-h-11 w-full min-w-0 cursor-pointer rounded border border-panel-border bg-page px-3.5 py-2.5 font-race text-base text-content transition-colors hover:border-content-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none";
@@ -208,7 +211,7 @@ function showDrivers(session, socket) {
 		dialog.remove();
 	});
 
-	dialog.append(input, select, addBtn, error, list, close);
+	dialog.append(input, desc, select, addBtn, error, list, close);
 	document.body.appendChild(dialog);
 	dialog.showModal();
 }
