@@ -165,3 +165,9 @@ Each entry is committed together with the code it describes.
 - **Asked:** Asked AI to check my fixes then update the documentation.
 - **Kept:** Feedback on when to show the paddock message and how to validate driver names and car assignments, plus updates to the contract and Front Desk guide.
 - **Changed or rejected:** -
+
+### A11. Home navigation and header layout
+
+- **Asked:** Asked AI to fix the oversized headers on Lap-line Tracker and Next Race.
+- **Kept:** AI's grid fix, which lets both headers size to their content.
+- **Changed or rejected:** -
